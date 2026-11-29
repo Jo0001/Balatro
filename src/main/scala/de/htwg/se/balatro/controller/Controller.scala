@@ -26,7 +26,8 @@ class Controller(startGame: Game = Game.start(), gameStorage: GameStorageStrateg
     handName = currentGame.currentRound.currentHand().hand.toString,
     handcards = createHandCards(),
     phase = currentState.phase,
-    lastError = lastError
+    lastError = lastError,
+    money = currentGame.player.money
   )
 
   def handle(action: Action): Unit = {

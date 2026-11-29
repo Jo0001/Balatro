@@ -1,0 +1,89 @@
+.root {
+    -color-blue: #009eff;
+    -color-red: #c65252;
+    -color-orange: #ff9300;
+    -color-yellow: #ffdd00;
+    -color-black: black;
+    -color-white: white;
+    -fx-background-color: #acacac;
+
+}
+
+* {
+    -fx-text-fill: -color-white;
+    -fx-spacing: 10;
+}
+
+.button {
+    -fx-font-size: 14px;
+    -fx-background-radius: 6;
+    -fx-font-family: "serif";
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+#playButton {
+    -fx-background-color: -color-blue;
+}
+
+#playButton:hover {
+    -fx-background-color: derive(-color-blue, 20%);
+}
+
+#discardButton {
+    -fx-background-color: -color-red;
+}
+
+#discardButton:hover {
+    -fx-background-color: derive(-color-red, 20%);
+}
+
+#sortRankButton {
+    -fx-background-color: -color-orange;
+}
+
+#sortRankButton:hover {
+    -fx-background-color: derive(-color-orange, 20%);
+}
+
+#sortSuitButton {
+    -fx-background-color: -color-orange;
+}
+
+#sortSuitButton:hover {
+    -fx-background-color: derive(-color-orange, 20%);
+}
+
+#blindLabel {
+    -fx-font-weight: 900;
+    -fx-font-size: 28px;
+    -fx-alignment: center;
+    -fx-max-width: infinity;
+    -fx-background-color: derive(-color-blue, -40%);
+}
+
+#scoreLabel {
+    -fx-text-fill: -color-red;
+}
+
+#rewardLabel {
+    -fx-text-fill: -color-orange;
+}
+
+#cardHolderBox {
+    -fx-pref-height: 50;
+    -fx-alignment: bottom-center;
+}
+
+.card {
+    -fx-spacing: 100;
+}
+
+.button:focus-visible {
+    -fx-border-color: -color-white;
+    -fx-border-radius: 0;
+}
+
+.selected {
+    -fx-translate-y: -10;
+}
