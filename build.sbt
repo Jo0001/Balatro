@@ -5,7 +5,7 @@ lazy val root = rootProject
     name := "Balatro",
     libraryDependencies ++= Seq(
       "org.scalactic" %% "scalactic" % "3.2.14",
-      "org.scalatest" %% "scalatest" % "3.2.14" % "test",
+      "org.scalatest" %% "scalatest" % "3.2.20" % "test",
       "org.scalafx" %% "scalafx" % "27.0.0-R39"
     ),
     coverageExcludedPackages :=
