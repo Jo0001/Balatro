@@ -4,7 +4,7 @@ import de.htwg.se.balatro.controller.Controller
 import de.htwg.se.balatro.util.CardColor.*
 import de.htwg.se.balatro.util.CardSymbol.*
 import de.htwg.se.balatro.model.{Card, CardRank}
-import de.htwg.se.balatro.util.Phase.{GameOver, Playing, RoundWon}
+import de.htwg.se.balatro.util.Phase.{GameOver, GameWon, Playing, RoundWon}
 import de.htwg.se.balatro.util.{CardColor, CardSnapshot, CardSymbol, GameSnapshot, RoundError}
 import de.htwg.se.balatro.view.TUI
 import org.scalatest.matchers.should.Matchers.*
@@ -232,6 +232,13 @@ class TUISpec extends AnyWordSpec {
     val rendered = tui.createRender(snapshot.copy(phase = RoundWon))
     "show Round Won message if in RoundWon state" in {
       rendered should be("You have won this round. Start the next round with 'next'")
+    }
+  }
+  "TUI.createRender" should {
+    val tui = TUI(controller)
+    val rendered = tui.createRender(snapshot.copy(phase = GameWon))
+    "show Game Won message if in GameWon state" in {
+      rendered should be(s"${Console.GREEN}You have won the game! Congratulations!${Console.RESET} Start a new run with the 'restart' command")
     }
   }
 

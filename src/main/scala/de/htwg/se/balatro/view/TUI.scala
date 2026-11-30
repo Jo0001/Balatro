@@ -25,6 +25,7 @@ class TUI(controller: Controller) extends Observer {
       }
       case RoundWon => createRoundWonMessage()
       case GameOver => createGameOverMessage()
+      case GameWon => createGameWonMessage()
     }
   }
 
@@ -70,6 +71,9 @@ class TUI(controller: Controller) extends Observer {
 
   def createGameOverMessage(): String =
     "Game over :( Restart with the 'restart' command"
+
+  def createGameWonMessage(): String =
+    s"${Console.GREEN}You have won the game! Congratulations!${Console.RESET} Start a new run with the 'restart' command"
 
   def useSpace(length: Int, elements: List[String]): String =
     val ansiRegex = "\u001B\\[[0-?]*[ -/]*[@-~]"
@@ -133,5 +137,3 @@ class TUI(controller: Controller) extends Observer {
 }
 
 // $COVERAGE-ON$
-  
-

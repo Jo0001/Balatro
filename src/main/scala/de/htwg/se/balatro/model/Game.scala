@@ -21,13 +21,16 @@ case class Game(player: Player = Player(0),
     currentRound.play().map(round => copy(currentRound = round))
   }
 
+  def isFinalBlind: Boolean =
+    currentRound.blind.blindType == Boss && currentRound.blind.ante >= ante
+
   def nextRound(): Game = {
     val blind = currentRound.blind
     val (nextType, nextAnte) = blind.blindType match
       case Small => (Big, blind.ante)
       case Big => (Boss, blind.ante)
       case Boss => (Small, blind.ante + 1)
-    val newRound = Round.start(Deck(), Blind(nextType, blind.reward + 1, (blind.goal * 1.5).toInt, nextAnte), currentRound.rand)
+    val newRound = Round.start(Deck(), Blind(nextType, blind.reward + 1, (blind.goal * 1.06).toInt, nextAnte), currentRound.rand)
     copy(player = Player(player.money + blind.reward), currentRound = newRound, roundCounter = roundCounter + 1)
   }
 }

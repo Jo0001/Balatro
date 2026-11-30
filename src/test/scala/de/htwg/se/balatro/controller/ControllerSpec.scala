@@ -1,8 +1,8 @@
 package de.htwg.se.balatro.controller
 
-import de.htwg.se.balatro.model.Game
+import de.htwg.se.balatro.model.*
 import de.htwg.se.balatro.util.Action.*
-import de.htwg.se.balatro.util.{Action, Observer, Phase, RoundError}
+import de.htwg.se.balatro.util.{Action, CardSymbol, Observer, Phase, RoundError}
 import org.scalatest.matchers.should.Matchers.*
 import org.scalatest.wordspec.AnyWordSpec
 
@@ -94,6 +94,37 @@ class ControllerSpec extends AnyWordSpec {
       val controller = new Controller()
       controller.exit(true)
       alive shouldBe true
+    }
+  }
+
+  "A Controller" should {
+    def winningGame(blind: Blind): Game =
+      Game(currentRound = Round(
+        handcards = List(
+          Card(CardSymbol.SPADES, CardRank.ACE),
+          Card(CardSymbol.HEARTS, CardRank.ACE),
+          Card(CardSymbol.CLUBS, CardRank.TWO),
+          Card(CardSymbol.DIAMONDS, CardRank.FIVE),
+          Card(CardSymbol.SPADES, CardRank.SEVEN),
+          Card(CardSymbol.HEARTS, CardRank.NINE),
+          Card(CardSymbol.CLUBS, CardRank.JACK),
+          Card(CardSymbol.DIAMONDS, CardRank.KING)),
+        selected = List(0, 1),
+        blind = blind,
+        rand = new Random(1)))
+    "reach the GameWon phase after beating the final boss and support undo and restart" in {
+      val controller = Controller(winningGame(Blind(BlindType.Boss, 10, 1, 8)))
+
+      controller.handle(Action.Play)
+      controller.gameSnapshot.phase shouldBe Phase.GameWon
+
+      controller.handle(Action.Undo)
+      controller.gameSnapshot.phase shouldBe Phase.Playing
+
+      controller.handle(Action.Redo)
+      controller.handle(Action.Restart)
+      controller.gameSnapshot.phase shouldBe Phase.Playing
+      controller.gameSnapshot.roundCounter shouldBe 1
     }
   }
 

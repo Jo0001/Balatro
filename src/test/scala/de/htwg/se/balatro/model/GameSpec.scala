@@ -54,5 +54,27 @@ class GameSpec extends AnyWordSpec {
       game.ante shouldBe 8
     }
   }
+
+  "isFinalBlind" should {
+    def gameWith(blindType: BlindType, ante: Int): Game =
+      Game(currentRound = Round(handcards = Nil, blind = Blind(blindType, 1, 1, ante)))
+
+    "be true for the boss blind of the last ante" in {
+      gameWith(BlindType.Boss, 8).isFinalBlind shouldBe true
+    }
+
+    "be true for a boss blind beyond the last ante" in {
+      gameWith(BlindType.Boss, 9).isFinalBlind shouldBe true
+    }
+
+    "be false for a boss blind before the last ante" in {
+      gameWith(BlindType.Boss, 7).isFinalBlind shouldBe false
+    }
+
+    "be false for small and big blinds, even on the last ante" in {
+      gameWith(BlindType.Small, 8).isFinalBlind shouldBe false
+      gameWith(BlindType.Big, 8).isFinalBlind shouldBe false
+    }
+  }
   
 }

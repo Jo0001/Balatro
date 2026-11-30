@@ -2,13 +2,16 @@ package de.htwg.se.balatro.controller
 
 import de.htwg.se.balatro.model.BlindType.Small
 import de.htwg.se.balatro.model.CardRank.ACE
-import de.htwg.se.balatro.model.{Blind, Card, Game, Round}
+import de.htwg.se.balatro.model.*
 import de.htwg.se.balatro.util.Action.Play
+import de.htwg.se.balatro.util.*
 import de.htwg.se.balatro.util.CardSymbol.DIAMONDS
 import de.htwg.se.balatro.util.Phase.*
 import org.scalatest.matchers.must.Matchers.be
 import org.scalatest.matchers.should.Matchers.{a, should, shouldBe}
 import org.scalatest.wordspec.AnyWordSpec
+
+import scala.util.Random
 
 class PlayingStateSpec extends AnyWordSpec {
   "PlayingState" should {
@@ -48,6 +51,42 @@ class PlayingStateSpec extends AnyWordSpec {
     val game = Game(currentRound = round)
     "stay in playing if the goal is not reached and plays remain" in {
       state.handle(Play, game).get._2 shouldBe state
+    }
+  }
+  
+  def winningGame(blind: Blind): Game =
+    Game(currentRound = Round(
+      handcards = List(
+        Card(CardSymbol.SPADES, CardRank.ACE),
+        Card(CardSymbol.HEARTS, CardRank.ACE),
+        Card(CardSymbol.CLUBS, CardRank.TWO),
+        Card(CardSymbol.DIAMONDS, CardRank.FIVE),
+        Card(CardSymbol.SPADES, CardRank.SEVEN),
+        Card(CardSymbol.HEARTS, CardRank.NINE),
+        Card(CardSymbol.CLUBS, CardRank.JACK),
+        Card(CardSymbol.DIAMONDS, CardRank.KING)),
+      selected = List(0, 1),
+      blind = blind,
+      rand = new Random(1)))
+
+  "A PlayingState on the final blind" should {
+    "switch to GameWonState when the boss blind of the last ante is beaten" in {
+      val result = PlayingState().handle(Action.Play, winningGame(Blind(BlindType.Boss, 10, 1, 8)))
+      result.isSuccess shouldBe true
+      result.get._2 shouldBe a[GameWonState]
+      result.get._1.currentRound.score should be >= 1
+    }
+
+    "switch to RoundWonState when a boss blind below the last ante is beaten" in {
+      val result = PlayingState().handle(Action.Play, winningGame(Blind(BlindType.Boss, 10, 1, 7)))
+      result.get._2 shouldBe a[RoundWonState]
+    }
+
+    "switch to RoundWonState when a non-boss blind of the last ante is beaten" in {
+      val small = PlayingState().handle(Action.Play, winningGame(Blind(BlindType.Small, 3, 1, 8)))
+      val big = PlayingState().handle(Action.Play, winningGame(Blind(BlindType.Big, 4, 1, 8)))
+      small.get._2 shouldBe a[RoundWonState]
+      big.get._2 shouldBe a[RoundWonState]
     }
   }
 }

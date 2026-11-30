@@ -8,14 +8,16 @@ import scala.util.{Success, Try}
 
 class PlayingState extends GameState {
   def phase: Phase = Phase.Playing
-  
+
   def handle(action: Action, game: Game): Try[(Game, GameState)] = action match {
     case Select(indices) => Success((game.select(indices), this))
     case Discard => game.discard().map(next => (next, this))
     case Play =>
       game.play().map { next =>
         val round = next.currentRound
-        if round.score >= round.blind.goal then (next, RoundWonState())
+        if round.score >= round.blind.goal then
+          if next.isFinalBlind then (next, GameWonState())
+          else (next, RoundWonState())
         else if round.remainingPlays == 0 then (next, GameOverState())
         else (next, this)
       }
