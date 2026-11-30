@@ -87,3 +87,20 @@
 .selected {
     -fx-translate-y: -10;
 }
+
+#overlay {
+    -fx-background-color: rgba(0, 0, 0, 0.8);
+}
+
+#overlayTitle {
+    -fx-font-size: 36px;
+    -fx-text-fill: -color-blue;
+}
+
+#overlaySub {
+    -fx-text-fill: -color-white;
+}
+
+#overlayButton {
+    -fx-background-color: -color-blue;
+}

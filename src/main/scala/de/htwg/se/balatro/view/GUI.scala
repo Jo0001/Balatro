@@ -1,15 +1,16 @@
 package de.htwg.se.balatro.view
 
 import de.htwg.se.balatro.controller.Controller
-import de.htwg.se.balatro.util.Action.{Discard, Play, Select}
-import de.htwg.se.balatro.util.{CardSnapshot, Observer}
+import de.htwg.se.balatro.util.Action.*
+import de.htwg.se.balatro.util.{CardSnapshot, GameSnapshot, Observer, Phase}
+import javafx.geometry.Pos
 import scalafx.Includes.*
 import scalafx.application.JFXApp3.PrimaryStage
 import scalafx.application.{JFXApp3, Platform}
 import scalafx.scene.Scene
 import scalafx.scene.control.{Button, Label, Labeled}
 import scalafx.scene.input.{KeyCode, KeyEvent}
-import scalafx.scene.layout.{BorderPane, ColumnConstraints, GridPane, HBox, VBox}
+import scalafx.scene.layout.{BorderPane, ColumnConstraints, GridPane, HBox, StackPane, VBox}
 
 class GUI(controller: Controller) extends JFXApp3 with Observer {
 
@@ -78,6 +79,23 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
     id = "cardHolderBox"
   }
 
+  lazy val overlayTitle = new Label {
+    id = "overlayTitle"
+  }
+  lazy val overlaySub = new Label {
+    id = "overlaySub"
+  }
+  lazy val overlayButton = new Button {
+    id = "overlayButton"
+  }
+  lazy val overlay = new VBox {
+    id = "overlay"
+    alignment = Pos.CENTER
+    spacing = 15
+    visible = false
+    children = Seq(overlayTitle, overlaySub, overlayButton)
+  }
+
 
   override def start(): Unit = {
     stage = new PrimaryStage {
@@ -95,7 +113,8 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
           chipsLabel, multiplyerLabel, handLabel, discardLabel, moneyLabel,
           anteLabel, roundLabel,
           playButton, sortRankButton, sortSuitButton, discardButton)
-        root = new BorderPane {
+
+        val gamePane = new BorderPane {
           left = new GridPane {
             hgap = 10;
             vgap = 10
@@ -127,6 +146,10 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
             }
           }
         }
+
+        root = new StackPane {
+          children = Seq(gamePane, overlay)//left to right = bottom to top layer
+        }
         onKeyPressed = (e: KeyEvent) => {
           e.code match {
             case KeyCode.P => controller.handle(Play)
@@ -149,24 +172,46 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
   }
 
   override def update(): Unit = {
+    def renderButtons(snap: GameSnapshot): Unit = {
+      val anySelected = snap.handcards.exists(_.selected)
+      val playing = snap.phase == Phase.Playing
+      playButton.disable = !playing || !anySelected || snap.hands == 0
+      discardButton.disable = !playing || !anySelected || snap.discards == 0
+    }
+
+    def renderOverlay(snap: GameSnapshot): Unit = {
+      overlay.visible = snap.phase != Phase.Playing
+      val (title, sub, btn, action) = snap.phase match
+        case Phase.RoundWon => ("Round won!", s"Reward: ${snap.reward}$$", "Next round", Next)
+        case Phase.GameOver => ("Game over", s"Score ${snap.score}/${snap.goal}", "Restart", Restart)
+        case Phase.GameWon => ("You won the game!", s"${snap.roundCounter} rounds", "New run", Restart)
+        case Phase.Playing => ("", "", "", UnknownCommand)
+      overlayTitle.text = title
+      overlaySub.text = sub
+      overlayButton.text = btn
+      overlayButton.onAction = _ => controller.handle(action)
+    }
+
     Platform.runLater {
-      blindLabel.text = controller.gameSnapshot.blindName
-      scoreLabel.text = controller.gameSnapshot.goal.toString
-      rewardLabel.text = controller.gameSnapshot.reward.toString
-      currentScoreLabel.text = controller.gameSnapshot.score.toString
-      handTypeLabel.text = controller.gameSnapshot.handName
-      chipsLabel.text = controller.gameSnapshot.chips.toString
-      multiplyerLabel.text = controller.gameSnapshot.multiplier.toString
-      handLabel.text = controller.gameSnapshot.hands.toString
-      discardLabel.text = controller.gameSnapshot.discards.toString
-      moneyLabel.text = controller.gameSnapshot.money.toString
-      anteLabel.text = controller.gameSnapshot.ante.toString
-      roundLabel.text = controller.gameSnapshot.roundCounter.toString
+      val snap = controller.gameSnapshot
+      blindLabel.text = snap.blindName
+      scoreLabel.text = snap.goal.toString
+      rewardLabel.text = snap.reward.toString
+      currentScoreLabel.text = snap.score.toString
+      handTypeLabel.text = snap.handName
+      chipsLabel.text = snap.chips.toString
+      multiplyerLabel.text = snap.multiplier.toString
+      handLabel.text = snap.hands.toString
+      discardLabel.text = snap.discards.toString
+      moneyLabel.text = snap.money.toString
+      anteLabel.text = snap.ante.toString
+      roundLabel.text = snap.roundCounter.toString
       cardHolderBox.children.clear()
-      controller.gameSnapshot.handcards.zipWithIndex.foreach { case (card, index) =>
+      snap.handcards.zipWithIndex.foreach { case (card, index) =>
         cardHolderBox.children += createCard(card, index)
       }
-
+      renderButtons(snap)
+      renderOverlay(snap)
     }
   }
 
