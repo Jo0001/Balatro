@@ -11,6 +11,8 @@ import scalafx.scene.Scene
 import scalafx.scene.control.{Button, Label, Labeled}
 import scalafx.scene.input.{KeyCode, KeyEvent}
 import scalafx.scene.layout.{BorderPane, ColumnConstraints, GridPane, HBox, StackPane, VBox}
+import scalafx.animation.FadeTransition
+import scalafx.util.Duration
 
 class GUI(controller: Controller) extends JFXApp3 with Observer {
 
@@ -88,6 +90,11 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
   lazy val overlayButton = new Button {
     id = "overlayButton"
   }
+  lazy val toastLabel = new Label {
+    id = "toastLabel"
+    opacity = 0
+    mouseTransparent = true
+  }
   lazy val overlay = new VBox {
     id = "overlay"
     alignment = Pos.CENTER
@@ -145,10 +152,11 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
               add(discardButton, 4, 0, 2, 1)
             }
           }
+          bottom = toastLabel
         }
 
         root = new StackPane {
-          children = Seq(gamePane, overlay)//left to right = bottom to top layer
+          children = Seq(gamePane, overlay) //left to right = bottom to top layer
         }
         onKeyPressed = (e: KeyEvent) => {
           e.code match {
@@ -192,6 +200,18 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
       overlayButton.onAction = _ => controller.handle(action)
     }
 
+
+    lazy val toastFade = new FadeTransition(Duration(5000), toastLabel) {
+      fromValue = 1.0
+      toValue = 0.0
+    }
+
+    def renderToast(snap: GameSnapshot): Unit =
+      snap.lastError.foreach { e =>
+        toastLabel.text = e.getMessage
+        toastFade.playFromStart()
+      }
+
     Platform.runLater {
       val snap = controller.gameSnapshot
       blindLabel.text = snap.blindName
@@ -212,6 +232,7 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
       }
       renderButtons(snap)
       renderOverlay(snap)
+      renderToast(snap)
     }
   }
 

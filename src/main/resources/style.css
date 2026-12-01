@@ -104,3 +104,14 @@
 #overlayButton {
     -fx-background-color: -color-blue;
 }
+
+#toastLabel {
+    -fx-background-color: rgb(221 221 221 / 0.8);
+    -fx-text-fill: -color-red;
+    -fx-font-size: 20px;
+    -fx-background-radius: 6;
+    -fx-alignment: center;
+    -fx-text-alignment: center;
+    -fx-max-width: infinity;
+    -fx-padding: 8 16 16 16;
+}
