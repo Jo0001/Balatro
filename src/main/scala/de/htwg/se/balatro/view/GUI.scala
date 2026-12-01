@@ -30,49 +30,58 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
   }
   lazy val currentScoreLabel = new Label {
     text = "CURRENTSCORELABEL"
+    id = "currentScoreLabel"
   }
   lazy val handTypeLabel = new Label {
     text = "handTypeLabel"
+    id = "handTypeLabel"
   }
   lazy val chipsLabel = new Label {
     text = "chipsLabel"
+    id = "chipsLabel"
   }
   lazy val multiplyerLabel = new Label {
     text = "multiplyerLabel"
+    id = "multiplyerLabel"
   }
   lazy val handLabel = new Label {
     text = "handLabel"
+    id = "handLabel"
   }
   lazy val discardLabel = new Label {
     text = "discardLabel"
+    id = "discardLabel"
   }
   lazy val moneyLabel = new Label {
     text = "moneyLabel"
+    id = "moneyLabel"
   }
   lazy val anteLabel = new Label {
     text = "anteLabel"
+    id = "anteLabel"
   }
   lazy val roundLabel = new Label {
     text = "roundLabel"
+    id = "roundLabel"
   }
 
   lazy val playButton = new Button {
-    text = "playBtn"
+    text = "Play"
     id = "playButton"
     onAction = _ => controller.handle(Play)
   }
   lazy val sortRankButton = new Button {
-    text = "sortRankbtn"
+    text = "Sort (Rank)"
     id = "sortRankButton"
     //todo action
   }
   lazy val sortSuitButton = new Button {
-    text = "sortSuitbtn"
+    text = "Sort (Suit)"
     id = "sortSuitButton"
     //todo action
   }
   lazy val discardButton = new Button {
-    text = "discardbtn"
+    text = "Discard"
     id = "discardButton"
     onAction = _ => controller.handle(Discard)
   }
@@ -121,11 +130,16 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
           anteLabel, roundLabel,
           playButton, sortRankButton, sortSuitButton, discardButton)
 
+        Seq(blindLabel, scoreLabel, rewardLabel, currentScoreLabel, handTypeLabel,
+          chipsLabel, multiplyerLabel, handLabel, discardLabel, moneyLabel,
+          anteLabel, roundLabel).foreach(_.styleClass += "stat")
+
         val gamePane = new BorderPane {
           left = new GridPane {
-            hgap = 10;
-            vgap = 10
-            prefWidth = 80
+            id = "leftPane"
+            columnConstraints = Seq.fill(2)(new ColumnConstraints {
+              percentWidth = 50
+            })
             add(blindLabel, 0, 0, 2, 1)
             add(scoreLabel, 0, 1)
             add(rewardLabel, 1, 1)
@@ -151,8 +165,8 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
               add(sortSuitButton, 3, 0, 1, 1)
               add(discardButton, 4, 0, 2, 1)
             }
+            children += toastLabel
           }
-          bottom = toastLabel
         }
 
         root = new StackPane {
@@ -214,17 +228,17 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
 
     Platform.runLater {
       val snap = controller.gameSnapshot
-      blindLabel.text = snap.blindName
+      blindLabel.text = s"${snap.blindName} Blind"
       scoreLabel.text = snap.goal.toString
-      rewardLabel.text = snap.reward.toString
+      rewardLabel.text = money2Dollar(snap.reward)
       currentScoreLabel.text = snap.score.toString
-      handTypeLabel.text = snap.handName
+      handTypeLabel.text = if (snap.handName == "EMPTY") "" else snap.handName
       chipsLabel.text = snap.chips.toString
       multiplyerLabel.text = snap.multiplier.toString
       handLabel.text = snap.hands.toString
       discardLabel.text = snap.discards.toString
-      moneyLabel.text = snap.money.toString
-      anteLabel.text = snap.ante.toString
+      moneyLabel.text = money2Dollar(snap.money)
+      anteLabel.text = s"${snap.ante} / ${snap.maxAnte}"
       roundLabel.text = snap.roundCounter.toString
       cardHolderBox.children.clear()
       snap.handcards.zipWithIndex.foreach { case (card, index) =>
@@ -248,4 +262,14 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
     }
     btn
   }
+
+  def money2Dollar(money: Int): String =
+    if (money > 5) {
+      money.toString
+    } else if (money == 0) {
+      "0"
+    }
+    else {
+      "$" * money
+    }
 }
