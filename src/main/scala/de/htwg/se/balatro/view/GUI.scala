@@ -220,11 +220,65 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
       initModality(Modality.ApplicationModal)
     }
     val returnButton = new Button("Back") {
+      id = "backButton"
       onAction = _ => second.close()
     }
-    second.scene = new Scene(800, 400) {
+    val snap = controller.gameSnapshot
+    val spadesBox = new GridPane() {
+      id = "spadesBox"
+      hgap = 10
+      columnConstraints = Seq.fill(13)(new ColumnConstraints {percentWidth = 100.0 / 13 })
+      styleClass += "card"
+      style = s"-fx-background-color: -color-${snap.deckView(0)._1.color.toString.toLowerCase()};"
+      for (i <- 0 to 12)
+        if (snap.deckView(i)._2 == 1)
+          add(new Label(s"[${snap.deckView(i)._1.rank} ${snap.deckView(i)._1.symbol}]"), i, 0)
+        else
+          add(new Label(s"${snap.deckView(i)._1.rank} ${snap.deckView(i)._1.symbol}"), i, 0)
+    }
+    val heartsBox = new GridPane() {
+      id = "heartsBox"
+      hgap = 10
+      columnConstraints = Seq.fill(13)(new ColumnConstraints {percentWidth = 100.0 / 13 })
+      styleClass += "card"
+      style = s"-fx-background-color: -color-${snap.deckView(13)._1.color.toString.toLowerCase()};"
+      for (i <- 13 to 25)
+        if (snap.deckView(i)._2 == 1)
+          add(new Label(s"[${snap.deckView(i)._1.rank} ${snap.deckView(i)._1.symbol}]"), i - 13, 0)
+        else
+          add(new Label(s"${snap.deckView(i)._1.rank} ${snap.deckView(i)._1.symbol}"), i - 13, 0)
+    }
+    val clubsBox = new GridPane() {
+      id = "clubsBox"
+      hgap = 10
+      columnConstraints = Seq.fill(13)(new ColumnConstraints {percentWidth = 100.0 / 13 })
+      styleClass += "card"
+      style = s"-fx-background-color: -color-${snap.deckView(26)._1.color.toString.toLowerCase()};"
+      for (i <- 26 to 38)
+        if (snap.deckView(i)._2 == 1)
+          add(new Label(s"[${snap.deckView(i)._1.rank} ${snap.deckView(i)._1.symbol}]"), i - 26, 0)
+        else
+          add(new Label(s"${snap.deckView(i)._1.rank} ${snap.deckView(i)._1.symbol}"), i - 26, 0)
+    }
+    val diamondsBox = new GridPane() {
+      id = "diamondsBox"
+      hgap = 10
+      columnConstraints = Seq.fill(13)(new ColumnConstraints {percentWidth = 100.0 / 13 })
+      styleClass += "card"
+      style = s"-fx-background-color: -color-${snap.deckView(39)._1.color.toString.toLowerCase()};"
+      for (i <- 39 to 51)
+        if (snap.deckView(i)._2 == 1)
+          add(new Label(s"[${snap.deckView(i)._1.rank} ${snap.deckView(i)._1.symbol}]"), i - 39, 0)
+        else
+          add(new Label(s"${snap.deckView(i)._1.rank} ${snap.deckView(i)._1.symbol}"), i - 39, 0)
+    }
+    second.scene = new Scene(1600, 800) {
       stylesheets += getClass.getResource("/style.css").toExternalForm
       root = new GridPane {
+        add(spadesBox, 0, 0, 13, 1)
+        add(heartsBox, 0, 1, 13, 1)
+        add(clubsBox, 0, 2, 13, 1)
+        add(diamondsBox, 0, 3, 13, 1)
         add(returnButton, 0, 4, 13, 1)
       }
     }
