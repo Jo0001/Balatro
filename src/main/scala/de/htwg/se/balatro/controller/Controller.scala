@@ -27,7 +27,8 @@ class Controller(startGame: Game = Game.start(), gameStorage: GameStorageStrateg
     handcards = createHandCards(),
     phase = currentState.phase,
     lastError = lastError,
-    money = currentGame.player.money
+    money = currentGame.player.money,
+    deckView = currentGame.cardAvailable()
   )
 
   def handle(action: Action): Unit = {
@@ -37,6 +38,8 @@ class Controller(startGame: Game = Game.start(), gameStorage: GameStorageStrateg
       case Action.Redo =>
         undoManager.redoStep()
       case Action.Select(_) =>
+        applyDirectly(action)
+      case Action.ViewDeck =>
         applyDirectly(action)
       case Action.Restart =>
         applyDirectly(action)

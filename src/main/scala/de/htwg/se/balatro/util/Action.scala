@@ -9,4 +9,5 @@ enum Action:
   case Undo
   case Redo
   case Exit
+  case ViewDeck
   case UnknownCommand

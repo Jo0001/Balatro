@@ -1,6 +1,7 @@
 package de.htwg.se.balatro.model
 
 import de.htwg.se.balatro.model.BlindType.*
+import de.htwg.se.balatro.util.CardSnapshot
 
 import scala.util.{Random, Try}
 
@@ -20,6 +21,13 @@ case class Game(player: Player = Player(0),
   def play(): Try[Game] = {
     currentRound.play().map(round => copy(currentRound = round))
   }
+
+  def cardAvailable(): List[(CardSnapshot, Int)] =
+    val fulldeck = Deck()
+    val sortedFullDeck = fulldeck.deck.sortBy(c => (c.symbol.ordinal, c.rank.ordinal))
+    for {
+      c <- sortedFullDeck
+    } yield (CardSnapshot(false, c.rank.toString, c.color, c.symbol), if currentRound.deck.deck.contains(c) then 1 else 0)
 
   def isFinalBlind: Boolean =
     currentRound.blind.blindType == Boss && currentRound.blind.ante >= ante

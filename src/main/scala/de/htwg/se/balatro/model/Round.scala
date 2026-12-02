@@ -69,7 +69,7 @@ case class Round(handcards: List[Card], discardCounter: Int = 0, handCounter: In
     current.zipWithIndex
       .filter { case (_, index) => !indices.contains(index) }
       .map { case (card, _) => card }
-
+  
 }
 
 object Round:
