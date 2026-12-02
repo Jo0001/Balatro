@@ -166,6 +166,7 @@
 #roundLabel {
     -fx-text-fill: -color-orange;
 }
+
 /* ---------- end left pane ---------- */
 
 #cardHolderBox {
@@ -204,7 +205,6 @@
 }
 
 #toastLabel {
-    -fx-background-color: rgb(221 221 221 / 0.8);
     -fx-text-fill: -color-red;
     -fx-font-size: 20px;
     -fx-background-radius: 6;
