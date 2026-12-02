@@ -74,6 +74,31 @@
     -fx-font-size: 20px;
 }
 
+/* tile = caption + value */
+.tile {
+    -fx-background-color: rgba(0, 0, 0, 0.35);
+    -fx-background-radius: 6;
+    -fx-border-color: rgba(255, 255, 255, 0.15);
+    -fx-border-radius: 6;
+    -fx-alignment: center;
+    -fx-spacing: 0;
+    -fx-padding: 4 8;
+}
+
+.tile .stat {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.caption {
+    -fx-font-family: "serif";
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-text-fill: derive(-color-white, -30%);
+    -fx-alignment: center;
+    -fx-max-width: infinity;
+}
+
 #blindLabel {
     -fx-font-weight: 900;
     -fx-font-size: 28px;
@@ -99,6 +124,19 @@
 #handTypeLabel {
     -fx-font-size: 22px;
     -fx-background-color: transparent;
+}
+
+/* chips X mult */
+#calcPane {
+    -fx-hgap: 4;
+}
+
+#multiplySign {
+    -fx-text-fill: -color-red;
+    -fx-font-family: "serif";
+    -fx-font-weight: bold;
+    -fx-font-size: 20px;
+    -fx-alignment: center;
 }
 
 #chipsLabel {

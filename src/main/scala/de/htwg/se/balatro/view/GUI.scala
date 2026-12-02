@@ -46,6 +46,10 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
     text = "multiplyerLabel"
     id = "multiplyerLabel"
   }
+  lazy val multiplySign = new Label {
+    text = "X"
+    id = "multiplySign"
+  }
   lazy val handLabel = new Label {
     text = "handLabel"
     id = "handLabel"
@@ -91,6 +95,15 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
   lazy val cardHolderBox = new HBox {
     id = "cardHolderBox"
   }
+  lazy val calcPane = new GridPane {
+    id = "calcPane"
+    columnConstraints = Seq(45.0, 10.0, 45.0).map(w => new ColumnConstraints {
+      percentWidth = w
+    })
+    add(chipsLabel, 0, 0)
+    add(multiplySign, 1, 0)
+    add(multiplyerLabel, 2, 0)
+  }
 
   lazy val overlayTitle = new Label {
     id = "overlayTitle"
@@ -119,12 +132,11 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
     onAction = _ => openSecondWindow()
   }
 
-
   override def start(): Unit = {
     stage = new PrimaryStage {
       title = "Balatro"
       alwaysOnTop = true
-      scene = new Scene(1100, 400) {
+      scene = new Scene(1100, 500) {
         stylesheets += getClass.getResource("/style.css").toExternalForm
 
         def fill(nodes: Labeled*): Unit = nodes.foreach { n =>
@@ -133,7 +145,7 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
         }
 
         fill(blindLabel, scoreLabel, rewardLabel, currentScoreLabel, handTypeLabel,
-          chipsLabel, multiplyerLabel, handLabel, discardLabel, moneyLabel,
+          chipsLabel, multiplySign, multiplyerLabel, handLabel, discardLabel, moneyLabel,
           anteLabel, roundLabel,
           playButton, sortRankButton, sortSuitButton, discardButton, deckViewButton)
 
@@ -148,17 +160,16 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
               percentWidth = 50
             })
             add(blindLabel, 0, 0, 2, 1)
-            add(scoreLabel, 0, 1)
-            add(rewardLabel, 1, 1)
-            add(currentScoreLabel, 0, 2, 2, 1)
+            add(tile("Score at least", scoreLabel), 0, 1)
+            add(tile("Reward", rewardLabel), 1, 1)
+            add(tile("Round score", currentScoreLabel), 0, 2, 2, 1)
             add(handTypeLabel, 0, 3, 2, 1)
-            add(chipsLabel, 0, 4)
-            add(multiplyerLabel, 1, 4)
-            add(handLabel, 0, 5)
-            add(discardLabel, 1, 5)
+            add(calcPane, 0, 4, 2, 1)
+            add(tile("Hands", handLabel), 0, 5)
+            add(tile("Discards", discardLabel), 1, 5)
             add(moneyLabel, 0, 6, 2, 1)
-            add(anteLabel, 0, 7)
-            add(roundLabel, 1, 7)
+            add(tile("Ante", anteLabel), 0, 7)
+            add(tile("Round", roundLabel), 1, 7)
           }
           center = new VBox {
             children += cardHolderBox
@@ -278,6 +289,16 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
     }
   }
 
+  def caption(captionText: String): Label = new Label {
+    text = captionText
+    styleClass += "caption"
+  }
+
+  def tile(captionText: String, value: Label): VBox = new VBox {
+    styleClass += "tile"
+    children = Seq(caption(captionText), value)
+  }
+
   def createCard(cardSnapshot: CardSnapshot, index: Int): Button = {
     val btn = new Button {
       styleClass += "card"
@@ -291,11 +312,15 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
     btn
   }
 
+  def prettyHandType(handtype: String):String = {
+    ""
+  }
+
   def money2Dollar(money: Int): String =
     if (money >= 5) {
       money.toString + "$"
     } else if (money == 0) {
-      "0"
+      "0$"
     }
     else {
       "$" * money
