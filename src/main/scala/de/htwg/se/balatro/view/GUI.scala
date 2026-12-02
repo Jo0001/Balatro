@@ -312,10 +312,6 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
     btn
   }
 
-  def prettyHandType(handtype: String):String = {
-    ""
-  }
-
   def money2Dollar(money: Int): String =
     if (money >= 5) {
       money.toString + "$"
