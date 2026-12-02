@@ -23,7 +23,7 @@ class Controller(startGame: Game = Game.start(), gameStorage: GameStorageStrateg
     chips = currentGame.currentRound.currentHand().chips,
     multiplier = currentGame.currentRound.currentHand().mult,
     chipsTotal = currentGame.currentRound.currentHand().chipsTotal,
-    handName = currentGame.currentRound.currentHand().hand.toString,
+    handName = createHandName(),
     handcards = createHandCards(),
     phase = currentState.phase,
     lastError = lastError,
@@ -66,6 +66,11 @@ class Controller(startGame: Game = Game.start(), gameStorage: GameStorageStrateg
     currentGame.currentRound.handcards.zipWithIndex.map { (card, index) =>
       CardSnapshot(selected = currentGame.currentRound.selected.contains(index), rank = card.rank.toString, symbol = card.symbol, color = card.color)
     }
+  }
+
+  def createHandName(): String = {
+    val hand = currentGame.currentRound.currentHand().hand.toString
+    if (hand == "EMPTY") "" else hand.toLowerCase.split("_").map(_.capitalize).mkString(" ")
   }
 
   def exit(fake: Boolean): Unit = {

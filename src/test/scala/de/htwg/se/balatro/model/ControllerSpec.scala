@@ -106,7 +106,6 @@ class ControllerSpec extends AnyWordSpec with Matchers {
       val controller = freshController()
       val initial = controller.currentGame
 
-      // Bewusst Werte verwenden, die nicht den Startwerten entsprechen.
       controller.currentGame = initial.copy(
         roundCounter = 3,
         currentRound = initial.currentRound.copy(
@@ -134,7 +133,7 @@ class ControllerSpec extends AnyWordSpec with Matchers {
       snapshot.chips shouldBe 0
       snapshot.multiplier shouldBe 0
       snapshot.chipsTotal shouldBe 0
-      snapshot.handName shouldBe "EMPTY"
+      snapshot.handName shouldBe ""
     }
 
     "card information and selection transmitted into snapshot" in {
@@ -153,6 +152,23 @@ class ControllerSpec extends AnyWordSpec with Matchers {
 
       controller.createHandCards() shouldBe expected
       controller.gameSnapshot.handcards shouldBe expected
+    }
+
+    "format a multi-word hand name" in {
+      val controller = freshController()
+      val game = controller.currentGame
+
+      val cards = List(
+        Card(CardSymbol.SPADES, CardRank.KING),
+        Card(CardSymbol.HEARTS, CardRank.KING),
+        Card(CardSymbol.CLUBS, CardRank.KING)
+      )
+
+      controller.currentGame = game.copy(
+        currentRound = game.currentRound.copy(handcards = cards, selected = List(0, 1, 2))
+      )
+
+      controller.createHandName() shouldBe "Three Of A Kind"
     }
   }
 }
