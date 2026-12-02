@@ -6,6 +6,7 @@ import de.htwg.se.balatro.util.{CardSnapshot, GameSnapshot, Observer, Phase}
 import javafx.geometry.Pos
 import scalafx.Includes.*
 import scalafx.application.JFXApp3.PrimaryStage
+import scalafx.stage.Stage
 import scalafx.application.{JFXApp3, Platform}
 import scalafx.scene.Scene
 import scalafx.scene.control.{Button, Label, Labeled}
@@ -13,6 +14,7 @@ import scalafx.scene.input.{KeyCode, KeyEvent}
 import scalafx.scene.layout.{BorderPane, ColumnConstraints, GridPane, HBox, StackPane, VBox}
 import scalafx.animation.FadeTransition
 import scalafx.util.Duration
+import scalafx.stage.Modality
 
 class GUI(controller: Controller) extends JFXApp3 with Observer {
 
@@ -111,6 +113,11 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
     visible = false
     children = Seq(overlayTitle, overlaySub, overlayButton)
   }
+  lazy val deckViewButton = new Button {
+    text = "View Deck"
+    id = "viewDeck"
+    onAction = _ => openSecondWindow()
+  }
 
 
   override def start(): Unit = {
@@ -128,7 +135,7 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
         fill(blindLabel, scoreLabel, rewardLabel, currentScoreLabel, handTypeLabel,
           chipsLabel, multiplyerLabel, handLabel, discardLabel, moneyLabel,
           anteLabel, roundLabel,
-          playButton, sortRankButton, sortSuitButton, discardButton)
+          playButton, sortRankButton, sortSuitButton, discardButton, deckViewButton)
 
         Seq(blindLabel, scoreLabel, rewardLabel, currentScoreLabel, handTypeLabel,
           chipsLabel, multiplyerLabel, handLabel, discardLabel, moneyLabel,
@@ -157,13 +164,14 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
             children += cardHolderBox
             children += new GridPane {
               hgap = 10
-              columnConstraints = Seq.fill(6)(new ColumnConstraints {
-                percentWidth = 100.0 / 6
+              columnConstraints = Seq.fill(8)(new ColumnConstraints {
+                percentWidth = 100.0 / 8
               })
               add(playButton, 0, 0, 2, 1)
               add(sortRankButton, 2, 0, 1, 1)
               add(sortSuitButton, 3, 0, 1, 1)
               add(discardButton, 4, 0, 2, 1)
+              add(deckViewButton, 6, 0, 2, 1)
             }
             children += toastLabel
           }
@@ -193,6 +201,26 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
     controller.notifyObservers()
   }
 
+  def openSecondWindow(): Unit = {
+    val second = new Stage {
+      title = "Remaining Deck"
+      initOwner(stage)
+      resizable = false
+      initModality(Modality.ApplicationModal)
+    }
+    val returnButton = new Button("Back") {
+      onAction = _ => second.close()
+    }
+    second.scene = new Scene(800, 400) {
+      stylesheets += getClass.getResource("/style.css").toExternalForm
+      root = new GridPane {
+        add(returnButton, 0, 4, 13, 1)
+      }
+    }
+    second.show()
+  }
+
+
   override def update(): Unit = {
     def renderButtons(snap: GameSnapshot): Unit = {
       val anySelected = snap.handcards.exists(_.selected)
@@ -206,7 +234,7 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
       val (title, sub, btn, action) = snap.phase match
         case Phase.RoundWon => ("Round won!", s"Reward: ${snap.reward}$$", "Next round", Next)
         case Phase.GameOver => ("Game over", s"Score ${snap.score}/${snap.goal}", "Restart", Restart)
-        case Phase.GameWon => ("You won the game!", s"${snap.roundCounter} rounds", "New run", Restart)
+        case Phase.GameWon => ("Congratulations!", "You won the Game", "New run", Restart)
         case Phase.Playing => ("", "", "", UnknownCommand)
       overlayTitle.text = title
       overlaySub.text = sub
@@ -264,8 +292,8 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
   }
 
   def money2Dollar(money: Int): String =
-    if (money > 5) {
-      money.toString
+    if (money >= 5) {
+      money.toString + "$"
     } else if (money == 0) {
       "0"
     }
