@@ -3,8 +3,8 @@ package de.htwg.se.balatro.view
 import de.htwg.se.balatro.controller.Controller
 import de.htwg.se.balatro.util.Action.*
 import de.htwg.se.balatro.util.Phase.DeckView
+import de.htwg.se.balatro.util.CardSymbol
 import de.htwg.se.balatro.util.{CardSnapshot, GameSnapshot, Observer, Phase}
-import javafx.geometry.Pos
 import scalafx.Includes.*
 import scalafx.application.JFXApp3.PrimaryStage
 import scalafx.stage.Stage
@@ -16,6 +16,9 @@ import scalafx.scene.layout.{BorderPane, ColumnConstraints, GridPane, HBox, Stac
 import scalafx.animation.FadeTransition
 import scalafx.util.Duration
 import scalafx.stage.Modality
+import scalafx.geometry.Pos
+import scalafx.scene.layout.Priority
+
 
 class GUI(controller: Controller) extends JFXApp3 with Observer {
 
@@ -122,7 +125,7 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
   }
   lazy val overlay = new VBox {
     id = "overlay"
-    alignment = Pos.CENTER
+    alignment = Pos.Center
     spacing = 15
     visible = false
     children = Seq(overlayTitle, overlaySub, overlayButton)
@@ -138,8 +141,8 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
   override def start(): Unit = {
     stage = new PrimaryStage {
       title = "Balatro"
-      alwaysOnTop = true
-      scene = new Scene(1100, 500) {
+      resizable = false
+      scene = new Scene(1220, 450) {
         stylesheets += getClass.getResource("/style.css").toExternalForm
 
         def fill(nodes: Labeled*): Unit = nodes.foreach { n =>
@@ -175,6 +178,7 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
             add(tile("Round", roundLabel), 1, 7)
           }
           center = new VBox {
+            VBox.setVgrow(cardHolderBox, Priority.Always)
             children += cardHolderBox
             children += new GridPane {
               hgap = 10
@@ -226,58 +230,61 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
     val snap = controller.gameSnapshot
     val returnButton = new Button("Back") {
       id = "backButton"
+      maxWidth = Double.MaxValue
       onAction = _ =>
         controller.handle(Back)
     }
+    val widthX = 90
+    val heightX = 126
     val spadesBox = new GridPane() {
       id = "spadesBox"
       hgap = 10
       columnConstraints = Seq.fill(13)(new ColumnConstraints {percentWidth = 100.0 / 13 })
       styleClass += "card"
-      style = s"-fx-background-color: -color-${snap.deckView(0)._1.color.toString.toLowerCase()};"
+      style = s"-fx-background-color: -color-bg-gray"
       for (i <- 0 to 12)
         if (snap.deckView(i)._2 == 1)
-          add(new Label(s"[${snap.deckView(i)._1.rank} ${snap.deckView(i)._1.symbol}]"), i, 0)
+          add(createCard(snap.deckView(i)._1, 0, widthX, heightX), i, 0)
         else
-          add(new Label(s"${snap.deckView(i)._1.rank} ${snap.deckView(i)._1.symbol}"), i, 0)
+          add(createCard(snap.deckView(i)._1, 0, widthX, heightX), i, 0)
     }
     val heartsBox = new GridPane() {
       id = "heartsBox"
       hgap = 10
       columnConstraints = Seq.fill(13)(new ColumnConstraints {percentWidth = 100.0 / 13 })
       styleClass += "card"
-      style = s"-fx-background-color: -color-${snap.deckView(13)._1.color.toString.toLowerCase()};"
+      style = s"-fx-background-color: -color-bg-gray"
       for (i <- 13 to 25)
         if (snap.deckView(i)._2 == 1)
-          add(new Label(s"[${snap.deckView(i)._1.rank} ${snap.deckView(i)._1.symbol}]"), i - 13, 0)
+          add(createCard(snap.deckView(i)._1, 0, widthX, heightX), i - 13, 0)
         else
-          add(new Label(s"${snap.deckView(i)._1.rank} ${snap.deckView(i)._1.symbol}"), i - 13, 0)
+          add(createCard(snap.deckView(i)._1, 0, widthX, heightX), i - 13, 0)
     }
     val clubsBox = new GridPane() {
       id = "clubsBox"
       hgap = 10
       columnConstraints = Seq.fill(13)(new ColumnConstraints {percentWidth = 100.0 / 13 })
       styleClass += "card"
-      style = s"-fx-background-color: -color-${snap.deckView(26)._1.color.toString.toLowerCase()};"
+      style = s"-fx-background-color: -color-bg-gray"
       for (i <- 26 to 38)
         if (snap.deckView(i)._2 == 1)
-          add(new Label(s"[${snap.deckView(i)._1.rank} ${snap.deckView(i)._1.symbol}]"), i - 26, 0)
+          add(createCard(snap.deckView(i)._1, 0, widthX, heightX), i - 26, 0)
         else
-          add(new Label(s"${snap.deckView(i)._1.rank} ${snap.deckView(i)._1.symbol}"), i - 26, 0)
+          add(createCard(snap.deckView(i)._1, 0, widthX, heightX), i - 26, 0)
     }
     val diamondsBox = new GridPane() {
       id = "diamondsBox"
       hgap = 10
       columnConstraints = Seq.fill(13)(new ColumnConstraints {percentWidth = 100.0 / 13 })
       styleClass += "card"
-      style = s"-fx-background-color: -color-${snap.deckView(39)._1.color.toString.toLowerCase()};"
+      style = s"-fx-background-color: -color-bg-gray"
       for (i <- 39 to 51)
         if (snap.deckView(i)._2 == 1)
-          add(new Label(s"[${snap.deckView(i)._1.rank} ${snap.deckView(i)._1.symbol}]"), i - 39, 0)
+          add(createCard(snap.deckView(i)._1, 0, widthX, heightX), i - 39, 0)
         else
-          add(new Label(s"${snap.deckView(i)._1.rank} ${snap.deckView(i)._1.symbol}"), i - 39, 0)
+          add(createCard(snap.deckView(i)._1, 0, widthX, heightX), i - 39, 0)
     }
-    second.scene = new Scene(1600, 800) {
+    second.scene = new Scene(1310, 620) {
       stylesheets += getClass.getResource("/style.css").toExternalForm
       root = new GridPane {
         add(spadesBox, 0, 0, 13, 1)
@@ -348,7 +355,7 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
       }
       cardHolderBox.children.clear()
       snap.handcards.zipWithIndex.foreach { case (card, index) =>
-        cardHolderBox.children += createCard(card, index)
+        cardHolderBox.children += createCard(card, index, 112.5, 157.5)
       }
       renderButtons(snap)
       renderOverlay(snap)
@@ -366,17 +373,73 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
     children = Seq(caption(captionText), value)
   }
 
-  def createCard(cardSnapshot: CardSnapshot, index: Int): Button = {
-    val btn = new Button {
+  private def rankText(rank: String): String = rank.toUpperCase match {
+    case "ACE" => "A"
+    case "KING" => "K"
+    case "QUEEN" => "Q"
+    case "JACK" => "J"
+    case "TWO" => "2";
+    case "THREE" => "3";
+    case "FOUR" => "4"
+    case "FIVE" => "5";
+    case "SIX" => "6";
+    case "SEVEN" => "7"
+    case "EIGHT" => "8";
+    case "NINE" => "9";
+    case "TEN" => "10"
+    case other => other
+  }
+
+  private def suitText(symbol: CardSymbol): String = {
+    symbol match {
+      case CardSymbol.SPADES =>  "♠"
+      case CardSymbol.HEARTS =>  "♥"
+      case CardSymbol.DIAMONDS =>  "♦"
+      case CardSymbol.CLUBS =>  "♣"
+    }
+  }
+
+  def createCard(cardSnapshot: CardSnapshot, index: Int, width: Double, height: Double): StackPane = {
+    val colorClass = s"suit-${cardSnapshot.color.toString.toLowerCase}"
+
+    def rankLabel() = new Label(rankText(cardSnapshot.rank)) {
+      styleClass ++= Seq("card-rank", colorClass)
+    }
+    val rankTopLeft = rankLabel()
+    val rankBottomRight = rankLabel()
+
+    val suitLabel = new Label(suitText(cardSnapshot.symbol)) {
+      styleClass ++= Seq("card-suit", colorClass)
+    }
+
+    StackPane.setAlignment(rankTopLeft, Pos.TopLeft)
+    StackPane.setAlignment(rankBottomRight, Pos.BottomRight)
+    StackPane.setAlignment(suitLabel, Pos.Center)
+
+    val pane = new StackPane {
+      children = Seq(rankTopLeft, rankBottomRight, suitLabel)
       styleClass += "card"
-      style = s"-fx-background-color: -color-${cardSnapshot.color.toString.toLowerCase()};"
       if (cardSnapshot.selected) {
         styleClass += "selected"
       }
-      text = s"${cardSnapshot.rank} ${cardSnapshot.symbol}"
-      onAction = _ => controller.handle(Select(List(index)))
+      onMouseClicked = _ => controller.handle(Select(List(index)))
+      onKeyPressed = _ => controller.handle(Select(List(index)))
     }
-    btn
+
+    val cardWidth = width
+    val cardHeight = height // Seitenverhältnis ca. 5:7
+
+    pane.minWidth = cardWidth
+    pane.prefWidth = cardWidth
+    pane.maxWidth = cardWidth
+    pane.minHeight = cardHeight
+    pane.prefHeight = cardHeight
+    pane.maxHeight = cardHeight
+
+    rankTopLeft.style = s"-fx-font-size: ${cardHeight * 0.14}px;"
+    rankBottomRight.style = s"-fx-font-size: ${cardHeight * 0.14}px;"
+    suitLabel.style = s"-fx-font-size: ${cardHeight * 0.40}px;"
+    pane
   }
 
   def money2Dollar(money: Int): String =
