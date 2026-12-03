@@ -1,0 +1,287 @@
+.root {
+    /* ---------- grayscale palette ---------- */
+    -g-0: #0a0a0a;
+    -g-1: #161616;
+    -g-2: #232323;
+    -g-3: #343434;
+    -g-4: #555555;
+    -g-5: #858585;
+    -g-6: #b8b8b8;
+    -g-7: #e6e6e6;
+    -g-8: #ffffff;
+
+    /* ---------- the only color in the theme: card suits ---------- */
+    /* muted and darkened so they sit on dark card faces without glaring */
+    -suit-black: #cfcfcf; /* "black" suit is light gray on a dark card so it stays readable */
+    -suit-red: #b84545;
+    -suit-blue: #3f78b5;
+    -suit-yellow: #b8941f;
+
+    -card-face: #2e2e2e;
+    -card-edge: #7a7a7a;
+
+    -fx-background-color: #0f0f0f;
+}
+
+* {
+    -fx-text-fill: -g-8;
+}
+
+/* ---------- buttons ---------- */
+.button {
+    -fx-font-size: 14px;
+    -fx-background-radius: 6;
+    -fx-font-family: "serif";
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-alignment: center;
+}
+
+/* play: bright, the primary action */
+#playButton {
+    -fx-background-color: -g-8;
+    -fx-text-fill: -g-0;
+}
+
+#playButton:hover {
+    -fx-background-color: -g-7;
+}
+
+/* discard: dark with a light outline so it reads as the "risky" action */
+/* outline drawn as a second background layer so it doesn't change the button's size */
+#discardButton {
+    -fx-background-color: -g-6, -g-1;
+    -fx-background-insets: 0, 2;
+    -fx-background-radius: 6, 4;
+}
+
+#discardButton:hover {
+    -fx-background-color: -g-6, -g-3;
+}
+
+/* sort: mid gray */
+#sortRankButton,
+#sortSuitButton {
+    -fx-background-color: -g-5;
+    -fx-text-fill: -g-0;
+}
+
+#sortRankButton:hover,
+#sortSuitButton:hover {
+    -fx-background-color: -g-6;
+}
+
+#centerBox,
+#secondCardsGridPane {
+    /* dark grayscale "felt" with a soft vignette; replaces the photo background */
+    -fx-background-color: radial-gradient(center 50% 45%, radius 80%, #2b2b2b 0%, #171717 60%, #080808 100%);
+
+    /* to bring the image back, uncomment these (and desaturate/darken the file):
+    -fx-background-image: url("background.jpg");
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center center;
+    -fx-background-size: cover;
+    */
+}
+
+#secondCardsGridPane > .card {
+    -fx-background-color: transparent;
+}
+
+/* ---------- left pane ---------- */
+#leftPane {
+    -fx-background-color: #0b0b0b;
+    -fx-border-color: -g-3;
+    -fx-border-width: 0 2 0 0;
+}
+
+.stat {
+    -fx-background-color: rgba(0, 0, 0, 0.5);
+    -fx-background-radius: 6;
+    -fx-font-family: "serif";
+    -fx-font-weight: bold;
+    -fx-font-size: 20px;
+}
+
+.tile {
+    -fx-background-color: rgba(0, 0, 0, 0.5);
+    -fx-background-radius: 6;
+    -fx-border-color: rgba(255, 255, 255, 0.18);
+    -fx-border-radius: 6;
+}
+
+.tile .stat {
+    -fx-background-color: transparent;
+}
+
+.caption {
+    -fx-font-family: "serif";
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+    -fx-text-fill: -g-5;
+}
+
+#blindLabel {
+    -fx-font-weight: 900;
+    -fx-font-size: 28px;
+}
+
+#scoreLabel {
+    -fx-text-fill: -g-8;
+    -fx-font-size: 26px;
+}
+
+#rewardLabel {
+    -fx-text-fill: -g-6;
+}
+
+#currentScoreLabel {
+    -fx-font-size: 26px;
+}
+
+#handTypeLabel {
+    -fx-font-size: 22px;
+    -fx-background-color: transparent;
+}
+
+/* chips x multiplier: light vs dark so the two still read as a pair */
+#multiplySign {
+    -fx-text-fill: -g-6;
+    -fx-font-family: "serif";
+    -fx-font-weight: bold;
+    -fx-font-size: 20px;
+}
+
+#chipsLabel {
+    -fx-background-color: -g-7;
+    -fx-text-fill: -g-0;
+}
+
+#multiplyerLabel {
+    -fx-background-color: -g-0;
+    -fx-border-color: -g-6;
+    -fx-border-radius: 6;
+}
+
+#handLabel {
+    -fx-text-fill: -g-8;
+}
+
+#discardLabel {
+    -fx-text-fill: -g-6;
+}
+
+#moneyLabel {
+    -fx-text-fill: -g-8;
+    -fx-font-size: 28px;
+}
+
+#anteLabel,
+#roundLabel {
+    -fx-text-fill: -g-6;
+}
+
+/* ---------- cards (keep their color) ---------- */
+.card {
+    -fx-background-color: -card-face;
+    -fx-background-radius: 10;
+    -fx-border-color: -card-edge;
+    -fx-border-width: 2;
+    -fx-border-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.85), 10, 0, 0, 4);
+}
+
+.card-rank {
+    -fx-font-family: "serif";
+    -fx-font-weight: bold;
+}
+
+.card-suit {
+    -fx-font-family: "serif";
+}
+
+.suit-black {
+    -fx-text-fill: -suit-black;
+}
+
+.suit-red {
+    -fx-text-fill: -suit-red;
+}
+
+.suit-blue {
+    -fx-text-fill: -suit-blue;
+}
+
+.suit-yellow {
+    -fx-text-fill: -suit-yellow;
+}
+
+/* focus ring drawn as an effect, so focusing never changes the button's size */
+.button:focus-visible {
+    -fx-effect: dropshadow(three-pass-box, white, 0, 1, 0, 0);
+}
+
+/* ---------- overlays and labels ---------- */
+#overlay {
+    -fx-background-color: rgba(0, 0, 0, 0.85);
+}
+
+#overlayTitle {
+    -fx-font-size: 36px;
+    -fx-text-fill: -g-8;
+}
+
+#overlaySub {
+    -fx-text-fill: -g-6;
+}
+
+#overlayButton {
+    -fx-background-color: -g-8;
+    -fx-text-fill: -g-0;
+}
+
+#overlayButton:hover {
+    -fx-background-color: -g-7;
+}
+
+#toastLabel {
+    -fx-text-fill: -g-8;
+    -fx-background-color: rgba(0, 0, 0, 0.85);
+    -fx-border-color: -g-6;
+    -fx-border-radius: 6;
+    -fx-font-size: 20px;
+    -fx-background-radius: 6;
+}
+
+/* ---------- blinds and buttons ---------- */
+/* progression: lighter = easier, darker with an outline = boss */
+.blind-small {
+    -fx-background-color: -g-4;
+}
+
+.blind-big {
+    -fx-background-color: -g-3;
+}
+
+.blind-boss {
+    -fx-background-color: -g-0;
+    -fx-border-color: -g-6;
+    -fx-border-radius: 6;
+}
+
+#backButton {
+    -fx-background-color: -g-5;
+    -fx-text-fill: -g-0;
+    -fx-font-size: 22px;
+    -fx-padding: 0 16 0 16;
+    -fx-min-height: 44px;
+    -fx-alignment: center;
+}
+
+#backButton:hover {
+    -fx-background-color: -g-6;
+}
+
+#deckViewButton {
+    -fx-background-color: -g-3;
+}

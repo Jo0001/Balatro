@@ -1,0 +1,347 @@
+/* =====================================================
+   NEON THEME
+   Dark base, glowing borders, bright accent colors.
+   Same selectors/ids as the original, only the look changes.
+   ===================================================== */
+
+.root {
+    -color-cyan: #00f0ff;
+    -color-blue: #00f0ff; /* kept as "blue" so existing references still work */
+    -color-pink: #ff2bd6;
+    -color-red: #ff2a6d;
+    -color-orange: #ff9a00;
+    -color-yellow: #fcff3d;
+    -color-green: #39ff14;
+    -color-purple: #b026ff;
+    -color-black: #05050a;
+    -color-white: #f2f7ff;
+    -color-bg: #0a0a18;
+    -color-panel: #12122a;
+    -fx-background-color: -color-bg;
+}
+
+* {
+    -fx-text-fill: -color-white;
+}
+
+/* ---------- buttons ---------- */
+.button {
+    -fx-font-size: 14px;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-width: 2;
+    -fx-font-family: "Consolas", "Monospaced";
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+#playButton {
+    -fx-background-color: derive(-color-cyan, -85%);
+    -fx-border-color: -color-cyan;
+    -fx-text-fill: -color-cyan;
+    -fx-effect: dropshadow(gaussian, -color-cyan, 12, 0.25, 0, 0);
+}
+
+#playButton:hover {
+    -fx-background-color: -color-cyan;
+    -fx-text-fill: -color-black;
+    -fx-effect: dropshadow(gaussian, -color-cyan, 22, 0.5, 0, 0);
+}
+
+#discardButton {
+    -fx-background-color: derive(-color-red, -85%);
+    -fx-border-color: -color-red;
+    -fx-text-fill: -color-red;
+    -fx-effect: dropshadow(gaussian, -color-red, 12, 0.25, 0, 0);
+}
+
+#discardButton:hover {
+    -fx-background-color: -color-red;
+    -fx-text-fill: -color-black;
+    -fx-effect: dropshadow(gaussian, -color-red, 22, 0.5, 0, 0);
+}
+
+#sortRankButton,
+#sortSuitButton {
+    -fx-background-color: derive(-color-orange, -85%);
+    -fx-border-color: -color-orange;
+    -fx-text-fill: -color-orange;
+    -fx-effect: dropshadow(gaussian, -color-orange, 12, 0.25, 0, 0);
+}
+
+#sortRankButton:hover,
+#sortSuitButton:hover {
+    -fx-background-color: -color-orange;
+    -fx-text-fill: -color-black;
+    -fx-effect: dropshadow(gaussian, -color-orange, 22, 0.5, 0, 0);
+}
+
+/* ---------- play area ---------- */
+/* Dark radial "spotlight" table. To use the image instead, swap in the
+   commented lines below. */
+#centerBox,
+#secondCardsGridPane {
+    -fx-background-color: radial-gradient(center 50% 50%, radius 75%, #1a0f3a 0%, #0a0a18 100%);
+    /*
+    -fx-background-image: url("background.jpg");
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center center;
+    -fx-background-size: cover;
+    */
+}
+
+#secondCardsGridPane > .card {
+    -fx-background-color: transparent;
+}
+
+/* ---------- left pane ---------- */
+#leftPane {
+    -fx-background-color: linear-gradient(to bottom, #0d0d26, #07071a);
+    -fx-border-color: transparent -color-purple transparent transparent;
+    -fx-border-width: 0 2 0 0;
+    -fx-effect: dropshadow(gaussian, rgba(176, 38, 255, 0.55), 18, 0.2, 0, 0);
+}
+
+.stat {
+    -fx-background-color: rgba(0, 240, 255, 0.07);
+    -fx-background-radius: 6;
+    -fx-font-family: "Consolas", "Monospaced";
+    -fx-font-weight: bold;
+    -fx-font-size: 20px;
+}
+
+.tile {
+    -fx-background-color: -color-panel;
+    -fx-background-radius: 6;
+    -fx-border-color: rgba(0, 240, 255, 0.45);
+    -fx-border-radius: 6;
+    -fx-border-width: 1.5;
+    -fx-effect: dropshadow(gaussian, rgba(0, 240, 255, 0.25), 10, 0.1, 0, 0);
+}
+
+.tile .stat {
+    -fx-background-color: transparent;
+}
+
+.caption {
+    -fx-font-family: "Consolas", "Monospaced";
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-text-fill: derive(-color-cyan, -20%);
+    -fx-label-padding: 0;
+    -fx-wrap-text: true;
+    -fx-text-alignment: center;
+}
+
+#blindLabel {
+    -fx-font-weight: 900;
+    -fx-font-size: 28px;
+    -fx-text-fill: -color-pink;
+    -fx-effect: dropshadow(gaussian, -color-pink, 10, 0.4, 0, 0);
+}
+
+#scoreLabel {
+    -fx-text-fill: -color-red;
+    -fx-font-size: 26px;
+    -fx-effect: dropshadow(gaussian, rgba(255, 42, 109, 0.7), 7, 0.2, 0, 0);
+}
+
+#rewardLabel {
+    -fx-text-fill: -color-yellow;
+    -fx-effect: dropshadow(gaussian, rgba(252, 255, 61, 0.6), 6, 0.2, 0, 0);
+}
+
+#currentScoreLabel {
+    -fx-font-size: 26px;
+    -fx-text-fill: -color-white;
+    -fx-effect: dropshadow(gaussian, rgba(242, 247, 255, 0.5), 6, 0.15, 0, 0);
+}
+
+#handTypeLabel {
+    -fx-font-size: 22px;
+    -fx-background-color: transparent;
+    -fx-text-fill: -color-green;
+    -fx-effect: dropshadow(gaussian, -color-green, 10, 0.4, 0, 0);
+}
+
+/* chips × multiplier */
+#multiplySign {
+    -fx-text-fill: -color-pink;
+    -fx-font-family: "Consolas", "Monospaced";
+    -fx-font-weight: bold;
+    -fx-font-size: 20px;
+    -fx-effect: dropshadow(gaussian, -color-pink, 8, 0.4, 0, 0);
+}
+
+#chipsLabel {
+    -fx-background-color: derive(-color-cyan, -70%);
+    -fx-border-color: -color-cyan;
+    -fx-border-radius: 6;
+    -fx-text-fill: -color-cyan;
+    -fx-effect: dropshadow(gaussian, -color-cyan, 10, 0.25, 0, 0);
+}
+
+#multiplyerLabel {
+    -fx-background-color: derive(-color-red, -70%);
+    -fx-border-color: -color-red;
+    -fx-border-radius: 6;
+    -fx-text-fill: -color-red;
+    -fx-effect: dropshadow(gaussian, -color-red, 10, 0.25, 0, 0);
+}
+
+#handLabel {
+    -fx-text-fill: -color-cyan;
+    -fx-effect: dropshadow(gaussian, -color-cyan, 8, 0.3, 0, 0);
+}
+
+#discardLabel {
+    -fx-text-fill: -color-red;
+    -fx-effect: dropshadow(gaussian, -color-red, 8, 0.3, 0, 0);
+}
+
+#moneyLabel {
+    -fx-text-fill: -color-yellow;
+    -fx-font-size: 28px;
+    -fx-effect: dropshadow(gaussian, rgba(252, 255, 61, 0.6), 7, 0.2, 0, 0);
+}
+
+#anteLabel,
+#roundLabel {
+    -fx-text-fill: -color-orange;
+    -fx-effect: dropshadow(gaussian, -color-orange, 8, 0.3, 0, 0);
+}
+
+/* ---------- cards ---------- */
+.card {
+    -fx-background-color: linear-gradient(to bottom right, #181838, #0c0c20);
+    -fx-background-radius: 10;
+    -fx-border-color: -color-cyan;
+    -fx-border-width: 2;
+    -fx-border-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0, 240, 255, 0.55), 14, 0.15, 0, 0);
+}
+
+.card:hover {
+    -fx-border-color: -color-pink;
+    -fx-effect: dropshadow(gaussian, rgba(255, 43, 214, 0.8), 20, 0.3, 0, 0);
+}
+
+.card-rank {
+    -fx-font-family: "Consolas", "Monospaced";
+    -fx-font-weight: bold;
+}
+
+.card-suit {
+    -fx-font-family: "Consolas", "Monospaced";
+}
+
+/* "black" suits become light, since the card is now dark */
+.suit-black {
+    -fx-text-fill: #e8f7ff;
+}
+
+.suit-red {
+    -fx-text-fill: -color-red;
+}
+
+.suit-blue {
+    -fx-text-fill: -color-cyan;
+}
+
+.suit-yellow {
+    -fx-text-fill: -color-yellow;
+}
+
+.button:focus-visible {
+    -fx-border-color: -color-white;
+    -fx-border-radius: 6;
+}
+
+/* ---------- overlays and labels ---------- */
+#overlay {
+    -fx-background-color: rgba(5, 5, 15, 0.88);
+}
+
+#overlayTitle {
+    -fx-font-size: 36px;
+    -fx-text-fill: -color-cyan;
+    -fx-effect: dropshadow(gaussian, -color-cyan, 18, 0.5, 0, 0);
+}
+
+#overlaySub {
+    -fx-text-fill: -color-white;
+}
+
+#overlayButton {
+    -fx-background-color: derive(-color-cyan, -85%);
+    -fx-border-color: -color-cyan;
+    -fx-text-fill: -color-cyan;
+    -fx-effect: dropshadow(gaussian, -color-cyan, 14, 0.3, 0, 0);
+}
+
+#overlayButton:hover {
+    -fx-background-color: -color-cyan;
+    -fx-text-fill: -color-black;
+}
+
+#toastLabel {
+    -fx-text-fill: -color-red;
+    -fx-font-size: 20px;
+    -fx-background-color: rgba(255, 42, 109, 0.12);
+    -fx-border-color: -color-red;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-effect: dropshadow(gaussian, -color-red, 12, 0.3, 0, 0);
+}
+
+/* ---------- blinds and buttons ---------- */
+.blind-small {
+    -fx-background-color: derive(-color-cyan, -80%);
+    -fx-border-color: -color-cyan;
+    -fx-border-radius: 6;
+    -fx-effect: dropshadow(gaussian, -color-cyan, 10, 0.2, 0, 0);
+}
+
+.blind-big {
+    -fx-background-color: derive(-color-yellow, -80%);
+    -fx-border-color: -color-yellow;
+    -fx-border-radius: 6;
+    -fx-effect: dropshadow(gaussian, -color-yellow, 10, 0.2, 0, 0);
+}
+
+.blind-boss {
+    -fx-background-color: derive(-color-red, -80%);
+    -fx-border-color: -color-red;
+    -fx-border-radius: 6;
+    -fx-effect: dropshadow(gaussian, -color-red, 12, 0.3, 0, 0);
+}
+
+#backButton {
+    -fx-background-color: derive(-color-orange, -85%);
+    -fx-border-color: -color-orange;
+    -fx-text-fill: -color-orange;
+    -fx-font-size: 20px;
+    -fx-padding: 0 16 0 16;
+    -fx-alignment: center;
+    -fx-min-height: 44px;
+    -fx-pref-height: 44px;
+    -fx-border-width: 1.5;
+    -fx-effect: dropshadow(gaussian, rgba(255, 154, 0, 0.6), 6, 0.1, 0, 0);
+}
+
+#backButton:hover {
+    -fx-background-color: -color-orange;
+    -fx-text-fill: -color-black;
+}
+
+#deckViewButton {
+    -fx-background-color: derive(-color-purple, -80%);
+    -fx-border-color: -color-purple;
+    -fx-text-fill: -color-purple;
+    -fx-effect: dropshadow(gaussian, -color-purple, 12, 0.3, 0, 0);
+}
+
+#deckViewButton:hover {
+    -fx-background-color: -color-purple;
+    -fx-text-fill: -color-white;
+}

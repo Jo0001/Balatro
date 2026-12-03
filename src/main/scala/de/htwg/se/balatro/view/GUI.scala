@@ -10,8 +10,9 @@ import scalafx.application.JFXApp3.PrimaryStage
 import scalafx.stage.Stage
 import scalafx.application.{JFXApp3, Platform}
 import scalafx.scene.Scene
-import scalafx.scene.control.{Button, Label, Labeled}
-import scalafx.scene.input.{KeyCode, KeyEvent}
+import scalafx.Includes.*
+import scalafx.scene.control.{Button, CheckMenuItem, ContextMenu, Label, Labeled, MenuItem}
+import scalafx.scene.input.{ContextMenuEvent, KeyCode, KeyEvent}
 import scalafx.scene.layout.{BorderPane, ColumnConstraints, GridPane, HBox, StackPane, VBox}
 import scalafx.animation.FadeTransition
 import scalafx.scene.image.Image
@@ -22,6 +23,8 @@ import scalafx.scene.layout.Priority
 
 
 class GUI(controller: Controller) extends JFXApp3 with Observer {
+
+  private var currentThemeUrl: String = getClass.getResource("/default.css").toExternalForm
 
   lazy val blindLabel = new Label {
     text = "BLINDLABEL"
@@ -146,6 +149,42 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
       icons += new Image(getClass.getResourceAsStream("/icon.jpeg"))
       scene = new Scene(1220, 450) {
         stylesheets += getClass.getResource("/style.css").toExternalForm
+        stylesheets += getClass.getResource("/default.css").toExternalForm
+
+        val cssFiles = Seq("/default.css", "/neon.css", "/gray.css")
+
+        val menu = new ContextMenu()
+
+        val themes = cssFiles.map { resourcePath =>
+          val cssUrl = Option(getClass.getResource(resourcePath))
+            .getOrElse(throw new IllegalArgumentException(s"CSS resource not found: $resourcePath"))
+            .toExternalForm
+
+          val name = resourcePath.split('/').last.stripSuffix(".css")
+
+          val item = new MenuItem() {
+            style = "-fx-text-fill: black;"
+          }
+
+          (cssUrl, name, item)
+        }
+
+        def refresh(): Unit = themes.foreach { case (cssUrl, name, item) =>
+          item.text = (if (stylesheets.contains(cssUrl)) "✓ " else "    ") + name
+        }
+
+        themes.foreach { case (cssUrl, _, item) =>
+          item.onAction = _ => {
+            themes.foreach { case (otherUrl, _, _) => stylesheets -= otherUrl }
+            stylesheets += cssUrl
+            currentThemeUrl = cssUrl
+            refresh()
+          }
+          menu.items.add(item)
+        }
+
+        refresh()
+
 
         def fill(nodes: Labeled*): Unit = nodes.foreach { n =>
           n.maxWidth = Double.MaxValue
@@ -201,9 +240,16 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
           }
         }
 
-        root = new StackPane {
+        val rootPane = new StackPane {
           children = Seq(gamePane, overlay) //left to right = bottom to top layer
         }
+        root = rootPane
+
+        rootPane.onContextMenuRequested = (event: ContextMenuEvent) => {
+          menu.show(rootPane, event.screenX, event.screenY)
+          event.consume()
+        }
+
         onKeyPressed = (e: KeyEvent) => {
           e.code match {
             case KeyCode.P => controller.handle(Play)
@@ -313,6 +359,7 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
     }
     second.scene = new Scene(1310, 620) {
       stylesheets += getClass.getResource("/style.css").toExternalForm
+      stylesheets += currentThemeUrl
       root = new GridPane {
         id = "secondCardsGridPane"
         add(spadesBox, 0, 0, 13, 1)
