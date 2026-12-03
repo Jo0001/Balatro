@@ -79,16 +79,15 @@ class TUI(controller: Controller) extends Observer {
     
   def createDeckView(): String =
     val snap = controller.gameSnapshot
-    val spadesPortion = for (i <- 0 to 12)
-      yield if snap.deckView(i)._2 == 1 then s"[${createCardRender(snap.deckView(i)._1)}]" else s"${createCardRender(snap.deckView(i)._1)}"
-    val heartsPortion = for (i <- 13 to 25)
-      yield if snap.deckView(i)._2 == 1 then s"[${createCardRender(snap.deckView(i)._1)}]" else s"${createCardRender(snap.deckView(i)._1)}"
-    val diamondsPortion = for (i <- 26 to 38)
-      yield if snap.deckView(i)._2 == 1 then s"[${createCardRender(snap.deckView(i)._1)}]" else s"${createCardRender(snap.deckView(i)._1)}"
-    val clubsPortion = for (i <- 39 to 51)
-      yield if snap.deckView(i)._2 == 1 then s"[${createCardRender(snap.deckView(i)._1)}]" else s"${createCardRender(snap.deckView(i)._1)}"
-    val instruct = "use 'back' to return to the game"
-    s"${spadesPortion}\n ${heartsPortion}\n ${diamondsPortion}\n ${clubsPortion}\n ${instruct}"
+    val karten = snap.deckView
+      .map { case (card, available) =>
+        val t = s"${createCardRender(card)}"
+        if available == 1 then s"[$t]" else s" $t "
+      }
+      .grouped(13)
+      .map(_.mkString(" "))
+      .mkString("\n")
+    karten + "\n" + "Use 'view deck' to view the remaining cards in the deck"
     
 
   def useSpace(length: Int, elements: List[String]): String =

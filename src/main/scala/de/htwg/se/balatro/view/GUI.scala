@@ -130,7 +130,9 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
   lazy val deckViewButton = new Button {
     text = "View Deck"
     id = "viewDeck"
-    onAction = _ => openSecondWindow()
+    onAction = _ => {
+      controller.handle(ViewDeck)
+    }
   }
 
   override def start(): Unit = {
@@ -213,20 +215,19 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
     controller.notifyObservers()
   }
 
+ lazy val second = new Stage {
+    title = "Remaining Deck"
+    initOwner(stage)
+    resizable = false
+    initModality(Modality.ApplicationModal)
+  }
+
   def openSecondWindow(): Unit = {
-    val second = new Stage {
-      title = "Remaining Deck"
-      initOwner(stage)
-      resizable = false
-      initModality(Modality.ApplicationModal)
-    }
-    controller.handle(ViewDeck)
     val snap = controller.gameSnapshot
     val returnButton = new Button("Back") {
       id = "backButton"
       onAction = _ =>
         controller.handle(Back)
-        second.close()
     }
     val spadesBox = new GridPane() {
       id = "spadesBox"
@@ -340,6 +341,11 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
       moneyLabel.text = money2Dollar(snap.money)
       anteLabel.text = s"${snap.ante} / ${snap.maxAnte}"
       roundLabel.text = snap.roundCounter.toString
+      if(snap.phase == DeckView) {
+        openSecondWindow()
+      } else {
+        second.close()
+      }
       cardHolderBox.children.clear()
       snap.handcards.zipWithIndex.foreach { case (card, index) =>
         cardHolderBox.children += createCard(card, index)

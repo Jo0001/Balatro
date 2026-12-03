@@ -38,19 +38,11 @@
     -fx-background-color: derive(-color-red, 20%);
 }
 
-#sortRankButton {
+#sortRankButton, #sortSuitButton {
     -fx-background-color: -color-orange;
 }
 
-#sortRankButton:hover {
-    -fx-background-color: derive(-color-orange, 20%);
-}
-
-#sortSuitButton {
-    -fx-background-color: -color-orange;
-}
-
-#sortSuitButton:hover {
+#sortRankButton:hover, +sortSuitButton:hover {
     -fx-background-color: derive(-color-orange, 20%);
 }
 
