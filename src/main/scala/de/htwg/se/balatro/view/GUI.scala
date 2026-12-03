@@ -253,7 +253,6 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
         percentWidth = 100.0 / 13
       })
       styleClass += "card"
-      for (i <- 0 to 12)
       for (i <- 0 to 12) {
         val card = createCard(snap.deckView(i)._1, 0, widthX, heightX)
         if (snap.deckView(i)._2 == 1)
