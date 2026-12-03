@@ -9,7 +9,7 @@ import dev.firstdark.rpc.models.{DiscordRichPresence, User}
 
 
 class DiscordPresence(controller: Controller) extends Observer {
-  private val applicationId = "1577992680414122004"
+  private val applicationId = "1578079413956902922"
   private val startTimestamp = System.currentTimeMillis() / 1000
   private lazy val rpc = new DiscordRpc()
   private var rpcReady = false
@@ -45,6 +45,8 @@ class DiscordPresence(controller: Controller) extends Observer {
       .details(s"Round ${snap.roundCounter}")
       .state(s"Ante ${snap.ante}/${snap.maxAnte}")
       .largeImageKey("logo")
+      .smallImageKey(snap.blindName.toLowerCase)
+      .smallImageText(s"${snap.blindName} Blind")
       .activityType(ActivityType.PLAYING)
       .startTimestamp(startTimestamp)
       .build()

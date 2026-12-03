@@ -14,6 +14,7 @@ import scalafx.scene.control.{Button, Label, Labeled}
 import scalafx.scene.input.{KeyCode, KeyEvent}
 import scalafx.scene.layout.{BorderPane, ColumnConstraints, GridPane, HBox, StackPane, VBox}
 import scalafx.animation.FadeTransition
+import scalafx.scene.image.Image
 import scalafx.util.Duration
 import scalafx.stage.Modality
 
@@ -139,6 +140,7 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
     stage = new PrimaryStage {
       title = "Balatro"
       alwaysOnTop = true
+      icons += new Image(getClass.getResourceAsStream("/icon.jpeg"))
       scene = new Scene(1100, 500) {
         stylesheets += getClass.getResource("/style.css").toExternalForm
 
