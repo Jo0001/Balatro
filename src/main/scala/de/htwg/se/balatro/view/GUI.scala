@@ -84,12 +84,12 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
   lazy val sortRankButton = new Button {
     text = "Sort (Rank)"
     id = "sortRankButton"
-    //todo action
+    onAction = _ => controller.handle(SortRank)
   }
   lazy val sortSuitButton = new Button {
     text = "Sort (Suit)"
     id = "sortSuitButton"
-    //todo action
+    onAction = _ => controller.handle(SortSuit)
   }
   lazy val discardButton = new Button {
     text = "Discard"
@@ -246,11 +246,15 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
       })
       styleClass += "card"
       style = s"-fx-background-color: -color-bg-gray"
-      for (i <- 0 to 12)
+      for (i <- 0 to 12) {
+        val card = createCard(snap.deckView(i)._1, 0, widthX, heightX)
         if (snap.deckView(i)._2 == 1)
-          add(createCard(snap.deckView(i)._1, 0, widthX, heightX), i, 0)
-        else
-          add(createCard(snap.deckView(i)._1, 0, widthX, heightX), i, 0)
+          card.style = "-fx-opacity: 1.0;"
+        else {
+          card.style = "-fx-opacity: 0.4;"
+        }
+        add(card, i, 0)
+      }
     }
     val heartsBox = new GridPane() {
       id = "heartsBox"
@@ -261,10 +265,13 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
       styleClass += "card"
       style = s"-fx-background-color: -color-bg-gray"
       for (i <- 13 to 25)
+        val card = createCard(snap.deckView(i)._1, 0, widthX, heightX)
         if (snap.deckView(i)._2 == 1)
-          add(createCard(snap.deckView(i)._1, 0, widthX, heightX), i - 13, 0)
-        else
-          add(createCard(snap.deckView(i)._1, 0, widthX, heightX), i - 13, 0)
+          card.style = "-fx-opacity: 1.0;"
+        else {
+          card.style = "-fx-opacity: 0.4;"
+        }
+        add(card, i - 13, 0)
     }
     val clubsBox = new GridPane() {
       id = "clubsBox"
@@ -275,10 +282,13 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
       styleClass += "card"
       style = s"-fx-background-color: -color-bg-gray"
       for (i <- 26 to 38)
+        val card = createCard(snap.deckView(i)._1, 0, widthX, heightX)
         if (snap.deckView(i)._2 == 1)
-          add(createCard(snap.deckView(i)._1, 0, widthX, heightX), i - 26, 0)
-        else
-          add(createCard(snap.deckView(i)._1, 0, widthX, heightX), i - 26, 0)
+          card.style = "-fx-opacity: 1.0;"
+        else {
+          card.style = "-fx-opacity: 0.4;"
+        }
+        add(card, i - 26, 0)
     }
     val diamondsBox = new GridPane() {
       id = "diamondsBox"
@@ -289,10 +299,13 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
       styleClass += "card"
       style = s"-fx-background-color: -color-bg-gray"
       for (i <- 39 to 51)
+        val card = createCard(snap.deckView(i)._1, 0, widthX, heightX)
         if (snap.deckView(i)._2 == 1)
-          add(createCard(snap.deckView(i)._1, 0, widthX, heightX), i - 39, 0)
-        else
-          add(createCard(snap.deckView(i)._1, 0, widthX, heightX), i - 39, 0)
+          card.style = "-fx-opacity: 1.0;"
+        else {
+          card.style = "-fx-opacity: 0.4;"
+        }
+        add(card, i - 39, 0)
     }
     second.scene = new Scene(1310, 620) {
       stylesheets += getClass.getResource("/style.css").toExternalForm
