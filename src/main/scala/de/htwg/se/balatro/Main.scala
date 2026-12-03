@@ -3,7 +3,7 @@ package de.htwg.se.balatro
 import de.htwg.se.balatro.controller.Controller
 import de.htwg.se.balatro.model.Game
 import de.htwg.se.balatro.util.FileGameStorageStrategy
-import de.htwg.se.balatro.view.{GUI, TUI}
+import de.htwg.se.balatro.view.{DiscordPresence, GUI, TUI}
 
 object Main {
   def main(args: Array[String]): Unit = {
@@ -21,6 +21,10 @@ object Main {
      })
      guiThread.start()*/
     tuiThread.start()
+    
+    val discordPresence = DiscordPresence(controller)
+    discordPresence.start()
+   
     val gui = GUI(controller)
     gui.main(args)
   }
