@@ -299,7 +299,7 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
     }
 
     def renderOverlay(snap: GameSnapshot): Unit = {
-      overlay.visible = snap.phase != Phase.Playing
+      overlay.visible = snap.phase != Phase.Playing && snap.phase != Phase.DeckView
       val (title, sub, btn, action) = snap.phase match
         case Phase.RoundWon => ("Round won!", s"Reward: ${snap.reward}$$", "Next round", Next)
         case Phase.GameOver => ("Game over", s"Score ${snap.score}/${snap.goal}", "Restart", Restart)
