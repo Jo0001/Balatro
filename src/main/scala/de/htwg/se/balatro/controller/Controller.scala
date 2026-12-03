@@ -37,11 +37,7 @@ class Controller(startGame: Game = Game.start(), gameStorage: GameStorageStrateg
         undoManager.undoStep()
       case Action.Redo =>
         undoManager.redoStep()
-      case Action.Select(_) =>
-        applyDirectly(action)
-      case Action.ViewDeck =>
-        applyDirectly(action)
-      case Action.Back =>
+      case Action.Select(_) | Action.ViewDeck | Action.Back =>
         applyDirectly(action)
       case Action.Restart =>
         applyDirectly(action)

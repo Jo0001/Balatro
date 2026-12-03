@@ -3,7 +3,7 @@ package de.htwg.se.balatro.controller
 import de.htwg.se.balatro.model.BlindType.Small
 import de.htwg.se.balatro.model.CardRank.ACE
 import de.htwg.se.balatro.model.*
-import de.htwg.se.balatro.util.Action.Play
+import de.htwg.se.balatro.util.Action.{Play, ViewDeck}
 import de.htwg.se.balatro.util.*
 import de.htwg.se.balatro.util.CardSymbol.DIAMONDS
 import de.htwg.se.balatro.util.Phase.*
@@ -53,7 +53,16 @@ class PlayingStateSpec extends AnyWordSpec {
       state.handle(Play, game).get._2 shouldBe state
     }
   }
-  
+
+  "PlayingState" should {
+    val state = PlayingState()
+    val round = Round(handcards = List(Card(DIAMONDS, ACE)), blind = Blind(Small, reward = 3, goal = 1000, ante = 1), selected = List(0))
+    val game = Game(currentRound = round)
+    "switch to DeckView on command" in {
+      state.handle(ViewDeck, game).get._2.phase shouldBe DeckView
+    }
+  }
+
   def winningGame(blind: Blind): Game =
     Game(currentRound = Round(
       handcards = List(
