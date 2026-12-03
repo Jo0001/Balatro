@@ -43,8 +43,19 @@
     -fx-background-color: -color-orange;
 }
 
-#sortRankButton:hover, sortSuitButton:hover {
+#sortRankButton:hover, #sortSuitButton:hover {
     -fx-background-color: derive(-color-orange, 20%);
+}
+
+#centerBox, #secondCardsGridPane {
+    -fx-background-image: url("background.jpg");
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center center;
+    -fx-background-size: cover;
+}
+
+#secondCardsGridPane > .card {
+    -fx-background-color: transparent;
 }
 
 /* ---------- left pane ---------- */
@@ -189,16 +200,12 @@
 .suit-yellow { -fx-text-fill: #e0b800; }
 
 .selected {
-    -fx-translate-y: -20;
+    -fx-translate-y: -30;
 }
 
 .button:focus-visible {
     -fx-border-color: -color-white;
     -fx-border-radius: 0;
-}
-
-.selected {
-    -fx-translate-y: -10;
 }
 
 #overlay {

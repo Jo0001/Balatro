@@ -180,10 +180,14 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
             add(tile("Round", roundLabel), 1, 7)
           }
           center = new VBox {
+            id = "centerBox"
             VBox.setVgrow(cardHolderBox, Priority.Always)
             children += cardHolderBox
+            alignment = Pos.Center
             children += new GridPane {
               hgap = 10
+              maxWidth = 1160
+              alignment = Pos.Center
               columnConstraints = Seq.fill(8)(new ColumnConstraints {
                 percentWidth = 100.0 / 8
               })
@@ -249,7 +253,6 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
         percentWidth = 100.0 / 13
       })
       styleClass += "card"
-      style = s"-fx-background-color: -color-bg-gray"
       for (i <- 0 to 12)
         if (snap.deckView(i)._2 == 1)
           add(createCard(snap.deckView(i)._1, 0, widthX, heightX), i, 0)
@@ -263,7 +266,6 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
         percentWidth = 100.0 / 13
       })
       styleClass += "card"
-      style = s"-fx-background-color: -color-bg-gray"
       for (i <- 13 to 25)
         if (snap.deckView(i)._2 == 1)
           add(createCard(snap.deckView(i)._1, 0, widthX, heightX), i - 13, 0)
@@ -277,7 +279,6 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
         percentWidth = 100.0 / 13
       })
       styleClass += "card"
-      style = s"-fx-background-color: -color-bg-gray"
       for (i <- 26 to 38)
         if (snap.deckView(i)._2 == 1)
           add(createCard(snap.deckView(i)._1, 0, widthX, heightX), i - 26, 0)
@@ -291,7 +292,6 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
         percentWidth = 100.0 / 13
       })
       styleClass += "card"
-      style = s"-fx-background-color: -color-bg-gray"
       for (i <- 39 to 51)
         if (snap.deckView(i)._2 == 1)
           add(createCard(snap.deckView(i)._1, 0, widthX, heightX), i - 39, 0)
@@ -301,6 +301,7 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
     second.scene = new Scene(1310, 620) {
       stylesheets += getClass.getResource("/style.css").toExternalForm
       root = new GridPane {
+        id = "secondCardsGridPane"
         add(spadesBox, 0, 0, 13, 1)
         add(heartsBox, 0, 1, 13, 1)
         add(clubsBox, 0, 2, 13, 1)
