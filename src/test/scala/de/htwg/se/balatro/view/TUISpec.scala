@@ -3,7 +3,7 @@ package de.htwg.se.balatro.view
 import de.htwg.se.balatro.controller.Controller
 import de.htwg.se.balatro.util.CardColor.*
 import de.htwg.se.balatro.util.CardSymbol.*
-import de.htwg.se.balatro.model.{Card, CardRank}
+import de.htwg.se.balatro.model.{Card, CardRank, Game, Round}
 import de.htwg.se.balatro.util.Phase.{GameOver, GameWon, Playing, RoundWon}
 import de.htwg.se.balatro.util.{CardColor, CardSnapshot, CardSymbol, GameSnapshot, RoundError}
 import de.htwg.se.balatro.view.TUI
@@ -60,7 +60,8 @@ class TUISpec extends AnyWordSpec {
            |Use 'play' to ... well play your selected cards
            |Use 'discard' to discard your selected cards
            |Use 'undo' to take back your last action
-           |Use 'redo' to repeat what you took back""".stripMargin)
+           |Use 'redo' to repeat what you took back
+           |Use 'view deck' to view the remaining cards in the deck""".stripMargin)
     }
   }
   "TUI" should {
@@ -175,7 +176,8 @@ class TUISpec extends AnyWordSpec {
     handcards = List(
       CardSnapshot(selected = false, rank = "ACE", color = CardColor.BLACK, symbol = CardSymbol.SPADES),
       CardSnapshot(selected = true, rank = "KING", color = CardColor.RED, symbol = CardSymbol.HEARTS)
-    ), phase = Playing
+    ), phase = Playing,
+    deckView = controller.gameSnapshot.deckView
   )
 
   // ---------- createRender ----------
