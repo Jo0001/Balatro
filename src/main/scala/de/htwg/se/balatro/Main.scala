@@ -15,16 +15,15 @@ object Main {
       tui.run()
     })
     tuiThread.setDaemon(true)
-    /* val guiThread = new Thread(() => {
-       val gui = GUI(controller)
-       gui.main(args)
-     })
-     guiThread.start()*/
     tuiThread.start()
-    
-    val discordPresence = DiscordPresence(controller)
-    discordPresence.start()
-   
+
+    val discordThread = new Thread(() => {
+      val discordPresence = DiscordPresence(controller)
+      discordPresence.start()
+    })
+    discordThread.setDaemon(true)
+    discordThread.start()
+
     val gui = GUI(controller)
     gui.main(args)
   }
