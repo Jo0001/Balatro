@@ -61,7 +61,9 @@ class TUISpec extends AnyWordSpec {
            |Use 'discard' to discard your selected cards
            |Use 'undo' to take back your last action
            |Use 'redo' to repeat what you took back
-           |Use 'view deck' to view the remaining cards in the deck""".stripMargin)
+           |Use 'view deck' to view the remaining cards in the deck
+           |Use 'sort by rank' to sort the hand cards by rank
+           |use 'sort by suit' to sort the hand cards by suit""".stripMargin)
     }
   }
   "TUI" should {

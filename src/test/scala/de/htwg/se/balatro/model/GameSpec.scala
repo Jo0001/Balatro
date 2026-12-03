@@ -2,6 +2,7 @@ package de.htwg.se.balatro.model
 
 import BlindType.*
 import de.htwg.se.balatro.model.Game
+import de.htwg.se.balatro.util.CardSymbol
 import de.htwg.se.balatro.util.CardSnapshot
 import org.scalatest.matchers.should.Matchers.*
 import org.scalatest.wordspec.AnyWordSpec
@@ -17,6 +18,38 @@ class GameSpec extends AnyWordSpec {
     "start with round 1" in {
       val game = Game.start()
       game.roundCounter shouldBe 1
+    }
+  }
+
+  "Game.sort" should {
+    val cards = List(
+      Card(CardSymbol.SPADES, CardRank.KING),
+      Card(CardSymbol.HEARTS, CardRank.TWO),
+      Card(CardSymbol.CLUBS, CardRank.ACE),
+      Card(CardSymbol.DIAMONDS, CardRank.FIVE)
+    )
+    val game = Game(currentRound = Round(handcards = cards, blind = blind), roundCounter = 3)
+
+    "succeed and wrap the sorted round for both sort modes" in {
+      List(true, false).foreach { isRank =>
+        val expected = game.currentRound.sort(isRank)
+        val result = game.sort(isRank)
+        result.isSuccess shouldBe true
+        result.get.currentRound shouldBe expected.get
+      }
+    }
+
+    "keep exactly the same cards in the hand" in {
+      List(true, false).foreach { isRank =>
+        game.sort(isRank).get.currentRound.handcards should contain theSameElementsAs cards
+      }
+    }
+
+    "leave the rest of the game untouched" in {
+      val result = game.sort(true).get
+      result.player shouldBe game.player
+      result.roundCounter shouldBe 3
+      result.ante shouldBe game.ante
     }
   }
 

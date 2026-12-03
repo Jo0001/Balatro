@@ -63,6 +63,29 @@ class PlayingStateSpec extends AnyWordSpec {
     }
   }
 
+  "PlayingState" should {
+    val state = PlayingState()
+    val king1 = Card(CardSymbol.SPADES, CardRank.KING)
+    val two = Card(CardSymbol.HEARTS, CardRank.TWO)
+    val king2 = Card(CardSymbol.DIAMONDS, CardRank.KING)
+    val round = Round(handcards = List(king1, two, king2), blind = Blind(Small, reward = 3, goal = 100, ante = 1))
+    val game = Game(currentRound = round)
+
+    "sort the hand by rank on SortRank and stay in playing" in {
+      val (newGame, newState) = state.handle(Action.SortRank, game).get
+      newGame.currentRound.handcards should be(List(two, king1, king2))
+      newGame.currentRound.isSortedRank shouldBe true
+      newState shouldBe state
+    }
+
+    "sort the hand by suit on SortSuit and stay in playing" in {
+      val (newGame, newState) = state.handle(Action.SortSuit, game).get
+      newGame.currentRound.handcards should be(List(king1, king2, two))
+      newGame.currentRound.isSortedRank shouldBe false
+      newState shouldBe state
+    }
+  }
+
   def winningGame(blind: Blind): Game =
     Game(currentRound = Round(
       handcards = List(

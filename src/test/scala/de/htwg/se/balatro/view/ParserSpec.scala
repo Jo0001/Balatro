@@ -46,6 +46,20 @@ class ParserSpec extends AnyWordSpec {
   }
 
   "Parser" should {
+    "parse the sort by rank command (no matter of case sensitivity)" in {
+      val parser = Parser()
+      parser.parse("sort by Rank") should be(Ok(SortRank))
+    }
+  }
+
+  "Parser" should {
+    "parse the sort by suit command (no matter of case sensitivity)" in {
+      val parser = Parser()
+      parser.parse("sort bY suit") should be(Ok(SortSuit))
+    }
+  }
+
+  "Parser" should {
     "parse the redo command (no matter of case sensitivity)" in {
       val parser = Parser()
       parser.parse("ReDo") should be(Ok(Redo))

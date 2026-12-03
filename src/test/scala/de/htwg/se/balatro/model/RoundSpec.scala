@@ -79,7 +79,7 @@ class RoundSpec extends AnyWordSpec {
       val rand = Random(123)
       val handcards = List(Card(symbol = CardSymbol.DIAMONDS, rank = CardRank.ACE), Card(symbol = CardSymbol.HEARTS, rank = CardRank.KING))
       val round = Round(handcards, selected = List(1), blind = blind, rand = rand)
-      val handcardsNew = List(Card(symbol = CardSymbol.DIAMONDS, rank = CardRank.ACE), Card(symbol = CardSymbol.CLUBS, rank = CardRank.TEN))
+      val handcardsNew = List(Card(symbol = CardSymbol.CLUBS, rank = CardRank.TEN), Card(symbol = CardSymbol.DIAMONDS, rank = CardRank.ACE))
       val deckNew = Deck(Some(List(Card(symbol = CardSymbol.CLUBS, rank = CardRank.TEN))), Some(round.deck.deck))
       round.discard().get should be(Round(handcards = handcardsNew, selected = List(), discardCounter = 1, blind = blind, rand = rand, deck = deckNew))
     }
@@ -110,7 +110,7 @@ class RoundSpec extends AnyWordSpec {
       val handcards = List(Card(symbol = CardSymbol.DIAMONDS, rank = CardRank.ACE), Card(symbol = CardSymbol.HEARTS, rank = CardRank.KING))
       val rand = Random(123)
       val round = Round(handcards, selected = List(1), blind = blind, rand = rand)
-      val handcardsNew = List(Card(symbol = CardSymbol.DIAMONDS, rank = CardRank.ACE), Card(symbol = CardSymbol.CLUBS, rank = CardRank.TEN))
+      val handcardsNew = List(Card(symbol = CardSymbol.CLUBS, rank = CardRank.TEN), Card(symbol = CardSymbol.DIAMONDS, rank = CardRank.ACE))
       val deckNew = Deck(Some(List(Card(symbol = CardSymbol.CLUBS, rank = CardRank.TEN))), Some(round.deck.deck))
       round.play().get should be(Round(handcards = handcardsNew, selected = List(), handCounter = 1, blind = blind, score = 15, rand = rand, deck = deckNew))
     }
@@ -149,6 +149,49 @@ class RoundSpec extends AnyWordSpec {
       round.currentHand() should be(PokerHands(PokerHandTypes.EMPTY, List(), List()))
     }
   }
+
+  "Round.sort" should {
+    val ts = Card(CardSymbol.SPADES, CardRank.TWO)
+    val th = Card(CardSymbol.HEARTS, CardRank.TWO)
+    val ks = Card(CardSymbol.SPADES, CardRank.KING)
+    val kd = Card(CardSymbol.DIAMONDS, CardRank.KING)
+    val ac = Card(CardSymbol.CLUBS, CardRank.ACE)
+    val handcards = List(ks, th, ts, ac, kd)
+    val round = Round(handcards = handcards, selected = List(1), handCounter = 2,
+      discardCounter = 1, score = 40, blind = blind, rand = Random(123))
+
+    "sort by rank, then symbol, when isRank is true" in {
+      round.sort(true).get.handcards should be(List(ts, th, ks, kd, ac))
+    }
+
+    "sort by symbol, then rank, when isRank is false" in {
+      round.sort(false).get.handcards should be(List(ts, ks, kd, th, ac))
+    }
+
+    "remember the chosen sort mode and change nothing else" in {
+      round.sort(true).get should be(round.copy(handcards = List(ts, th, ks, kd, ac), isSortedRank = true))
+      round.sort(false).get should be(round.copy(handcards = List(ts, ks, kd, th, ac), isSortedRank = false))
+    }
+
+    "keep sorting by symbol when cards are discarded after sort(false)" in {
+      val result = round.sort(false).get.discard().get
+      result.handcards.size should be(5)
+      result.handcards should be(result.handcards.sortBy(c => (c.symbol.ordinal, c.rank.ordinal)))
+    }
+
+    "keep sorting by symbol when cards are played after sort(false)" in {
+      val result = round.sort(false).get.play().get
+      result.handcards.size should be(5)
+      result.handcards should be(result.handcards.sortBy(c => (c.symbol.ordinal, c.rank.ordinal)))
+    }
+
+    "keep sorting by rank when cards are discarded after sort(true)" in {
+      val result = round.sort(true).get.discard().get
+      result.handcards.size should be(5)
+      result.handcards should be(result.handcards.sortBy(c => (c.rank.ordinal, c.symbol.ordinal)))
+    }
+  }
+
   "Round.start()" should {
     val round = Round.start(Deck(), blind)
 
