@@ -1,66 +1,9 @@
-.root {
-    -color-blue: #009eff;
-    -color-red: #c65252;
-    -color-orange: #ff9300;
-    -color-yellow: #ffdd00;
-    -color-black: black;
-    -color-white: white;
-    -color-bg-gray: #acacac;
-    -fx-background-color: -color-bg-gray;
-
-}
-
 * {
-    -fx-text-fill: -color-white;
     -fx-spacing: 10;
-}
-
-.button {
-    -fx-font-size: 14px;
-    -fx-background-radius: 6;
-    -fx-font-family: "serif";
-    -fx-font-weight: bold;
-    -fx-cursor: hand;
-}
-
-#playButton {
-    -fx-background-color: -color-blue;
-}
-
-#playButton:hover {
-    -fx-background-color: derive(-color-blue, 20%);
-}
-
-#discardButton {
-    -fx-background-color: -color-red;
-}
-
-#discardButton:hover {
-    -fx-background-color: derive(-color-red, 20%);
-}
-
-#sortRankButton, #sortSuitButton {
-    -fx-background-color: -color-orange;
-}
-
-#sortRankButton:hover, #sortSuitButton:hover {
-    -fx-background-color: derive(-color-orange, 20%);
-}
-
-#centerBox, #secondCardsGridPane {
-    -fx-background-image: url("background.jpg");
-    -fx-background-repeat: no-repeat;
-    -fx-background-position: center center;
-    -fx-background-size: cover;
-}
-
-#secondCardsGridPane > .card {
-    -fx-background-color: transparent;
 }
 
 /* ---------- left pane ---------- */
 #leftPane {
-    -fx-background-color: derive(-color-blue, -75%);
     -fx-padding: 10;
     -fx-hgap: 8;
     -fx-vgap: 8;
@@ -69,190 +12,69 @@
 }
 
 .stat {
-    -fx-background-color: rgba(0, 0, 0, 0.35);
-    -fx-background-radius: 6;
     -fx-alignment: center;
     -fx-padding: 4 8;
-    -fx-font-family: "serif";
-    -fx-font-weight: bold;
-    -fx-font-size: 20px;
 }
 
-/* tile = caption + value */
 .tile {
-    -fx-background-color: rgba(0, 0, 0, 0.35);
-    -fx-background-radius: 6;
-    -fx-border-color: rgba(255, 255, 255, 0.15);
-    -fx-border-radius: 6;
     -fx-alignment: center;
     -fx-spacing: 0;
     -fx-padding: 4 8;
 }
 
 .tile .stat {
-    -fx-background-color: transparent;
     -fx-padding: 0;
 }
 
 .caption {
-    -fx-font-family: "serif";
-    -fx-font-weight: bold;
-    -fx-font-size: 12px;
-    -fx-text-fill: derive(-color-white, -30%);
     -fx-alignment: center;
     -fx-max-width: infinity;
 }
 
 #blindLabel {
-    -fx-font-weight: 900;
-    -fx-font-size: 28px;
     -fx-alignment: center;
     -fx-max-width: infinity;
     -fx-padding: 8;
 }
 
-#scoreLabel {
-    -fx-text-fill: -color-red;
-    -fx-font-size: 26px;
-}
-
-#rewardLabel {
-    -fx-text-fill: -color-yellow;
-}
-
-#currentScoreLabel {
-    -fx-font-size: 26px;
-}
-
-#handTypeLabel {
-    -fx-font-size: 22px;
-    -fx-background-color: transparent;
-}
-
-/* chips X mult */
 #calcPane {
     -fx-hgap: 4;
 }
 
 #multiplySign {
-    -fx-text-fill: -color-red;
-    -fx-font-family: "serif";
-    -fx-font-weight: bold;
-    -fx-font-size: 20px;
     -fx-alignment: center;
 }
 
 #chipsLabel {
-    -fx-background-color: -color-blue;
     -fx-alignment: center-right;
 }
 
 #multiplyerLabel {
-    -fx-background-color: -color-red;
     -fx-alignment: center-left;
 }
 
-#handLabel {
-    -fx-text-fill: -color-blue;
-}
-
-#discardLabel {
-    -fx-text-fill: -color-red;
-}
-
-#moneyLabel {
-    -fx-text-fill: -color-yellow;
-    -fx-font-size: 28px;
-}
-
-#anteLabel,
-#roundLabel {
-    -fx-text-fill: -color-orange;
-}
-
-/* ---------- end left pane ---------- */
-
+/* ---------- cards ---------- */
 #cardHolderBox {
     -fx-alignment: bottom-center;
 }
 
 .card {
-    -fx-background-color: white;
-    -fx-background-radius: 10;
-    -fx-border-color: #888888;
-    -fx-border-radius: 10;
     -fx-padding: 8;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 8, 0, 0, 3);
 }
-
-.card-rank {
-    -fx-font-family: "serif";
-    -fx-font-weight: bold;
-}
-
-.card-suit {
-    -fx-font-family: "serif";
-}
-
-.suit-black  { -fx-text-fill: -color-black; }
-.suit-red    { -fx-text-fill: -color-red; }
-.suit-blue   { -fx-text-fill: -color-blue; }
-.suit-yellow { -fx-text-fill: #e0b800; }
 
 .selected {
     -fx-translate-y: -30;
 }
 
-.button:focus-visible {
-    -fx-border-color: -color-white;
-    -fx-border-radius: 0;
-}
-
-#overlay {
-    -fx-background-color: rgba(0, 0, 0, 0.8);
-}
-
-#overlayTitle {
-    -fx-font-size: 36px;
-    -fx-text-fill: -color-blue;
-}
-
-#overlaySub {
-    -fx-text-fill: -color-white;
-}
-
-#overlayButton {
-    -fx-background-color: -color-blue;
-}
-
+/* ---------- toast ---------- */
 #toastLabel {
-    -fx-text-fill: -color-red;
-    -fx-font-size: 20px;
-    -fx-background-radius: 6;
     -fx-alignment: center;
     -fx-text-alignment: center;
     -fx-max-width: infinity;
     -fx-padding: 8 16 16 16;
 }
 
-.blind-small {
-    -fx-background-color: derive(-color-blue, -40%);
-}
-
-.blind-big {
-    -fx-background-color: derive(-color-yellow, -40%);
-}
-
-.blind-boss {
-    -fx-background-color: derive(-color-red, -40%);
-}
-
+/* ---------- buttons ---------- */
 #backButton {
-    -fx-background-color: -color-orange;
     -fx-min-height: 40px;
-    -fx-font-size: 25px;
-}
-
-#deckViewButton {
-    -fx-background-color: derive(-color-red, -40%);
 }
