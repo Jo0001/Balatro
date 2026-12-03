@@ -26,6 +26,7 @@ class TUI(controller: Controller) extends Observer {
       case RoundWon => createRoundWonMessage()
       case GameOver => createGameOverMessage()
       case GameWon => createGameWonMessage()
+      case DeckView => createDeckView()
     }
   }
 
@@ -51,7 +52,8 @@ class TUI(controller: Controller) extends Observer {
        |Use 'play' to ... well play your selected cards
        |Use 'discard' to discard your selected cards
        |Use 'undo' to take back your last action
-       |Use 'redo' to repeat what you took back""".stripMargin
+       |Use 'redo' to repeat what you took back
+       |Use 'view deck' to view the remaining cards in the deck""".stripMargin
 
   def createHandView(statusbarLength: Int, cardSnapshots: List[CardSnapshot]): String =
     useSpace(statusbarLength, cardSnapshots.map(card => createCardRender(card)))
@@ -74,6 +76,20 @@ class TUI(controller: Controller) extends Observer {
 
   def createGameWonMessage(): String =
     s"${Console.GREEN}You have won the game! Congratulations!${Console.RESET} Start a new run with the 'restart' command"
+    
+  def createDeckView(): String =
+    val snap = controller.gameSnapshot
+    val spadesPortion = for (i <- 0 to 12)
+      yield if snap.deckView(i)._2 == 1 then s"[${createCardRender(snap.deckView(i)._1)}]" else s"${createCardRender(snap.deckView(i)._1)}"
+    val heartsPortion = for (i <- 13 to 25)
+      yield if snap.deckView(i)._2 == 1 then s"[${createCardRender(snap.deckView(i)._1)}]" else s"${createCardRender(snap.deckView(i)._1)}"
+    val diamondsPortion = for (i <- 26 to 38)
+      yield if snap.deckView(i)._2 == 1 then s"[${createCardRender(snap.deckView(i)._1)}]" else s"${createCardRender(snap.deckView(i)._1)}"
+    val clubsPortion = for (i <- 39 to 51)
+      yield if snap.deckView(i)._2 == 1 then s"[${createCardRender(snap.deckView(i)._1)}]" else s"${createCardRender(snap.deckView(i)._1)}"
+    val instruct = "use 'back' to return to the game"
+    s"${spadesPortion}\n ${heartsPortion}\n ${diamondsPortion}\n ${clubsPortion}\n ${instruct}"
+    
 
   def useSpace(length: Int, elements: List[String]): String =
     val ansiRegex = "\u001B\\[[0-?]*[ -/]*[@-~]"

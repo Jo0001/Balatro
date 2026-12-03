@@ -10,4 +10,5 @@ enum Action:
   case Redo
   case Exit
   case ViewDeck
+  case Back
   case UnknownCommand

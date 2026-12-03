@@ -41,6 +41,8 @@ class Controller(startGame: Game = Game.start(), gameStorage: GameStorageStrateg
         applyDirectly(action)
       case Action.ViewDeck =>
         applyDirectly(action)
+      case Action.Back =>
+        applyDirectly(action)
       case Action.Restart =>
         applyDirectly(action)
         undoManager.clear()

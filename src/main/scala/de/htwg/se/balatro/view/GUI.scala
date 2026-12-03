@@ -2,6 +2,7 @@ package de.htwg.se.balatro.view
 
 import de.htwg.se.balatro.controller.Controller
 import de.htwg.se.balatro.util.Action.*
+import de.htwg.se.balatro.util.Phase.DeckView
 import de.htwg.se.balatro.util.{CardSnapshot, GameSnapshot, Observer, Phase}
 import javafx.geometry.Pos
 import scalafx.Includes.*
@@ -219,11 +220,12 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
       resizable = false
       initModality(Modality.ApplicationModal)
     }
+    controller.handle(ViewDeck)
+    val snap = controller.gameSnapshot
     val returnButton = new Button("Back") {
       id = "backButton"
       onAction = _ => second.close()
     }
-    val snap = controller.gameSnapshot
     val spadesBox = new GridPane() {
       id = "spadesBox"
       hgap = 10
@@ -301,6 +303,7 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
         case Phase.GameOver => ("Game over", s"Score ${snap.score}/${snap.goal}", "Restart", Restart)
         case Phase.GameWon => ("Congratulations!", "You won the Game", "New run", Restart)
         case Phase.Playing => ("", "", "", UnknownCommand)
+        case Phase.DeckView => ("", "", "", UnknownCommand)
       overlayTitle.text = title
       overlaySub.text = sub
       overlayButton.text = btn

@@ -21,6 +21,7 @@ class PlayingState extends GameState {
         else if round.remainingPlays == 0 then (next, GameOverState())
         else (next, this)
       }
+    case ViewDeck => Success((game, DeckViewState()))
     case _ => Success((game, this))
   }
 }

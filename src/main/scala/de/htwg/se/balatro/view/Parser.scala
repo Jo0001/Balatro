@@ -5,7 +5,9 @@ import de.htwg.se.balatro.util.{Action, Result}
 
 
 class Parser {
-  val h8 = KeywordHandler("exit", Exit, EndOfChain())
+  val h10 = KeywordHandler("exit", Exit, EndOfChain())
+  val h9 = KeywordHandler("back", Back, h10)
+  val h8 = KeywordHandler("view deck", ViewDeck, h9)
   val h7 = KeywordHandler("redo", Redo, h8)
   val h6 = KeywordHandler("undo", Undo, h7)
   val h5 = KeywordHandler("restart", Restart, h6)
