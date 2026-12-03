@@ -3,7 +3,7 @@ package de.htwg.se.balatro.model
 import de.htwg.se.balatro.model.BlindType.*
 import de.htwg.se.balatro.util.CardSnapshot
 
-import scala.util.{Random, Try}
+import scala.util.{Random, Success, Try}
 
 case class Game(player: Player = Player(0),
                 currentRound: Round,
@@ -20,6 +20,10 @@ case class Game(player: Player = Player(0),
 
   def play(): Try[Game] = {
     currentRound.play().map(round => copy(currentRound = round))
+  }
+  
+  def sort(isRank: Boolean): Try[Game] = {
+    currentRound.sort(isRank).map(round => copy(currentRound = round))
   }
 
   def cardAvailable(): List[(CardSnapshot, Int)] =

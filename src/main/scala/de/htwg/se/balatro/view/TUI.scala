@@ -53,7 +53,9 @@ class TUI(controller: Controller) extends Observer {
        |Use 'discard' to discard your selected cards
        |Use 'undo' to take back your last action
        |Use 'redo' to repeat what you took back
-       |Use 'view deck' to view the remaining cards in the deck""".stripMargin
+       |Use 'view deck' to view the remaining cards in the deck
+       |Use 'sort by rank' to sort the hand cards by rank
+       |use 'sort by suit' to sort the hand cards by suit""".stripMargin
 
   def createHandView(statusbarLength: Int, cardSnapshots: List[CardSnapshot]): String =
     useSpace(statusbarLength, cardSnapshots.map(card => createCardRender(card)))

@@ -22,6 +22,8 @@ class PlayingState extends GameState {
         else (next, this)
       }
     case ViewDeck => Success((game, DeckViewState()))
+    case SortRank => game.sort(true).map(next => (next, this))
+    case SortSuit => game.sort(false).map(next => (next, this))
     case _ => Success((game, this))
   }
 }

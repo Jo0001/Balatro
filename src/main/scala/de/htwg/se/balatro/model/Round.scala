@@ -5,7 +5,7 @@ import de.htwg.se.balatro.util.RoundError
 import scala.util.{Failure, Random, Success, Try}
 
 
-case class Round(handcards: List[Card], discardCounter: Int = 0, handCounter: Int = 0, selected: List[Int] = List(), deck: Deck = Deck(), score: Int = 0, blind: Blind, rand: Random = Random) {
+case class Round(handcards: List[Card], discardCounter: Int = 0, handCounter: Int = 0, selected: List[Int] = List(), deck: Deck = Deck(), score: Int = 0, blind: Blind, rand: Random = Random, isSortedRank: Boolean = true) {
   val maxPlays = 4
   val maxDiscards = 4
 
@@ -58,7 +58,26 @@ case class Round(handcards: List[Card], discardCounter: Int = 0, handCounter: In
 
   def changeHands(current: List[Card], indices: List[Int]): (List[Card], Deck) =
     val (drawn, newDeck) = deck.draw(rand, indices.length)
-    (remainingCards(current, indices) ++ drawn, newDeck)
+    val sorted = sortNew(remainingCards(current, indices) ++ drawn)
+    (sorted, newDeck)
+
+  def sortNew(oldHandCards: List[Card]): List[Card] = {
+    if (isSortedRank) {
+      oldHandCards.sortBy(c => (c.rank.ordinal, c.symbol.ordinal))
+    } else {
+      oldHandCards.sortBy(c => (c.symbol.ordinal, c.rank.ordinal))
+    }
+  }
+
+  def sort(isRank: Boolean): Try[Round] = {
+    if (isRank) {
+      val newHand = handcards.sortBy(c => (c.rank.ordinal, c.symbol.ordinal))
+      Success(this.copy(discardCounter = discardCounter , handCounter = handCounter, selected = selected, handcards = newHand, deck = deck, score = score, blind = blind, rand = rand, isSortedRank = true))
+    } else {
+      val newHand = handcards.sortBy(c => (c.symbol.ordinal, c.rank.ordinal))
+      Success(this.copy(discardCounter = discardCounter , handCounter = handCounter, selected = selected, handcards = newHand, deck = deck, score = score, blind = blind, rand = rand, isSortedRank = false))
+    }
+  }
 
   def selectedCards(current: List[Card], indices: List[Int]): List[Card] =
     current.zipWithIndex
@@ -75,5 +94,6 @@ case class Round(handcards: List[Card], discardCounter: Int = 0, handCounter: In
 object Round:
   def start(deck: Deck, blind: Blind, rand: Random = Random): Round = {
     val (handcards, newDeck) = deck.draw(rand, 8)
-    Round(handcards = handcards, deck = newDeck, blind = blind, rand = rand)
+    val sortedCards = handcards.sortBy(c => (c.rank.ordinal, c.symbol.ordinal))
+    Round(handcards = sortedCards, deck = newDeck, blind = blind, rand = rand)
   }

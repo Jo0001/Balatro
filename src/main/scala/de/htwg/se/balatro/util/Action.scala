@@ -11,4 +11,6 @@ enum Action:
   case Exit
   case ViewDeck
   case Back
+  case SortRank
+  case SortSuit
   case UnknownCommand
