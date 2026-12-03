@@ -105,7 +105,6 @@
     -fx-alignment: center;
     -fx-max-width: infinity;
     -fx-padding: 8;
-    -fx-background-color: derive(-color-blue, -40%);
 }
 
 #scoreLabel {
@@ -212,4 +211,16 @@
     -fx-text-alignment: center;
     -fx-max-width: infinity;
     -fx-padding: 8 16 16 16;
+}
+
+.blind-small {
+    -fx-background-color: derive(-color-blue, -40%);
+}
+
+.blind-big {
+    -fx-background-color: derive(-color-yellow, -40%);
+}
+
+.blind-boss {
+    -fx-background-color: derive(-color-red, -40%);
 }

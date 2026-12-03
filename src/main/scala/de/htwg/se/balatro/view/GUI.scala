@@ -327,10 +327,12 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
     Platform.runLater {
       val snap = controller.gameSnapshot
       blindLabel.text = s"${snap.blindName} Blind"
+      blindLabel.styleClass.removeIf(c=> c.toLowerCase.contains("blind-"))
+      blindLabel.styleClass.add(s"blind-${snap.blindName.toLowerCase()}")
       scoreLabel.text = snap.goal.toString
       rewardLabel.text = money2Dollar(snap.reward)
       currentScoreLabel.text = snap.score.toString
-      handTypeLabel.text = if (snap.handName == "EMPTY") "" else snap.handName
+      handTypeLabel.text = snap.handName
       chipsLabel.text = snap.chips.toString
       multiplyerLabel.text = snap.multiplier.toString
       handLabel.text = snap.hands.toString
