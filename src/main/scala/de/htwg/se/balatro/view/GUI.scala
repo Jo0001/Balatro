@@ -133,7 +133,7 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
   }
   lazy val deckViewButton = new Button {
     text = "View Deck"
-    id = "viewDeck"
+    id = "deckViewButton"
     onAction = _ => {
       controller.handle(ViewDeck)
     }
@@ -221,10 +221,14 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
     controller.notifyObservers()
   }
 
-  lazy val second = new Stage {
+  lazy val second: Stage = new Stage {
     title = "Remaining Deck"
     initOwner(stage)
     resizable = false
+    icons += new Image(getClass.getResourceAsStream("/icon.jpeg"))
+    this.onHidden = () => {
+      controller.handle(Back)
+    }
     initModality(Modality.ApplicationModal)
   }
 
@@ -402,10 +406,10 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
 
   private def suitText(symbol: CardSymbol): String = {
     symbol match {
-      case CardSymbol.SPADES =>  "♠"
-      case CardSymbol.HEARTS =>  "♥"
-      case CardSymbol.DIAMONDS =>  "♦"
-      case CardSymbol.CLUBS =>  "♣"
+      case CardSymbol.SPADES => "♠"
+      case CardSymbol.HEARTS => "♥"
+      case CardSymbol.DIAMONDS => "♦"
+      case CardSymbol.CLUBS => "♣"
     }
   }
 
@@ -415,6 +419,7 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
     def rankLabel() = new Label(rankText(cardSnapshot.rank)) {
       styleClass ++= Seq("card-rank", colorClass)
     }
+
     val rankTopLeft = rankLabel()
     val rankBottomRight = rankLabel()
 

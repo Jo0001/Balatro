@@ -43,7 +43,7 @@
     -fx-background-color: -color-orange;
 }
 
-#sortRankButton:hover, +sortSuitButton:hover {
+#sortRankButton:hover, sortSuitButton:hover {
     -fx-background-color: derive(-color-orange, 20%);
 }
 
@@ -244,4 +244,8 @@
     -fx-background-color: -color-orange;
     -fx-min-height: 40px;
     -fx-font-size: 25px;
+}
+
+#deckViewButton {
+    -fx-background-color: derive(-color-red, -40%);
 }
