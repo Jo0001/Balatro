@@ -14,6 +14,7 @@ import scalafx.scene.control.{Button, Label, Labeled}
 import scalafx.scene.input.{KeyCode, KeyEvent}
 import scalafx.scene.layout.{BorderPane, ColumnConstraints, GridPane, HBox, StackPane, VBox}
 import scalafx.animation.FadeTransition
+import scalafx.scene.image.Image
 import scalafx.util.Duration
 import scalafx.stage.Modality
 import scalafx.geometry.Pos
@@ -142,6 +143,7 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
     stage = new PrimaryStage {
       title = "Balatro"
       resizable = false
+      icons += new Image(getClass.getResourceAsStream("/icon.jpeg"))
       scene = new Scene(1220, 450) {
         stylesheets += getClass.getResource("/style.css").toExternalForm
 
@@ -219,7 +221,7 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
     controller.notifyObservers()
   }
 
- lazy val second = new Stage {
+  lazy val second = new Stage {
     title = "Remaining Deck"
     initOwner(stage)
     resizable = false
@@ -239,7 +241,9 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
     val spadesBox = new GridPane() {
       id = "spadesBox"
       hgap = 10
-      columnConstraints = Seq.fill(13)(new ColumnConstraints {percentWidth = 100.0 / 13 })
+      columnConstraints = Seq.fill(13)(new ColumnConstraints {
+        percentWidth = 100.0 / 13
+      })
       styleClass += "card"
       style = s"-fx-background-color: -color-bg-gray"
       for (i <- 0 to 12)
@@ -251,7 +255,9 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
     val heartsBox = new GridPane() {
       id = "heartsBox"
       hgap = 10
-      columnConstraints = Seq.fill(13)(new ColumnConstraints {percentWidth = 100.0 / 13 })
+      columnConstraints = Seq.fill(13)(new ColumnConstraints {
+        percentWidth = 100.0 / 13
+      })
       styleClass += "card"
       style = s"-fx-background-color: -color-bg-gray"
       for (i <- 13 to 25)
@@ -263,7 +269,9 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
     val clubsBox = new GridPane() {
       id = "clubsBox"
       hgap = 10
-      columnConstraints = Seq.fill(13)(new ColumnConstraints {percentWidth = 100.0 / 13 })
+      columnConstraints = Seq.fill(13)(new ColumnConstraints {
+        percentWidth = 100.0 / 13
+      })
       styleClass += "card"
       style = s"-fx-background-color: -color-bg-gray"
       for (i <- 26 to 38)
@@ -275,7 +283,9 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
     val diamondsBox = new GridPane() {
       id = "diamondsBox"
       hgap = 10
-      columnConstraints = Seq.fill(13)(new ColumnConstraints {percentWidth = 100.0 / 13 })
+      columnConstraints = Seq.fill(13)(new ColumnConstraints {
+        percentWidth = 100.0 / 13
+      })
       styleClass += "card"
       style = s"-fx-background-color: -color-bg-gray"
       for (i <- 39 to 51)
@@ -335,7 +345,7 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
     Platform.runLater {
       val snap = controller.gameSnapshot
       blindLabel.text = s"${snap.blindName} Blind"
-      blindLabel.styleClass.removeIf(c=> c.toLowerCase.contains("blind-"))
+      blindLabel.styleClass.removeIf(c => c.toLowerCase.contains("blind-"))
       blindLabel.styleClass.add(s"blind-${snap.blindName.toLowerCase()}")
       scoreLabel.text = snap.goal.toString
       rewardLabel.text = money2Dollar(snap.reward)
@@ -348,7 +358,7 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
       moneyLabel.text = money2Dollar(snap.money)
       anteLabel.text = s"${snap.ante} / ${snap.maxAnte}"
       roundLabel.text = snap.roundCounter.toString
-      if(snap.phase == DeckView) {
+      if (snap.phase == DeckView) {
         openSecondWindow()
       } else {
         second.close()

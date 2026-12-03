@@ -65,6 +65,18 @@ class ParserSpec extends AnyWordSpec {
     }
   }
   "Parser" should {
+    "parse the back command (no matter of case sensitivity)" in {
+      val parser = Parser()
+      parser.parse("BACK") should be(Ok(Back))
+    }
+  }
+  "Parser" should {
+    "parse the view deck command (no matter of case sensitivity)" in {
+      val parser = Parser()
+      parser.parse("view  DeCK") should be(Ok(ViewDeck))
+    }
+  }
+  "Parser" should {
     "detect invalid/malformed commands" in {
       val parser = Parser()
       val unknown = (input: String) => Err(s"Unknown or misspelled command '$input'")

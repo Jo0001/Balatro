@@ -45,6 +45,8 @@ class DiscordPresence(controller: Controller) extends Observer {
       .details(s"Round ${snap.roundCounter}")
       .state(s"Ante ${snap.ante}/${snap.maxAnte}")
       .largeImageKey("logo")
+      .smallImageKey(snap.blindName.toLowerCase)
+      .smallImageText(s"${snap.blindName} Blind")
       .activityType(ActivityType.PLAYING)
       .startTimestamp(startTimestamp)
       .build()

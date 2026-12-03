@@ -3,8 +3,8 @@ package de.htwg.se.balatro.view
 import de.htwg.se.balatro.controller.Controller
 import de.htwg.se.balatro.util.CardColor.*
 import de.htwg.se.balatro.util.CardSymbol.*
-import de.htwg.se.balatro.model.{Card, CardRank}
-import de.htwg.se.balatro.util.Phase.{GameOver, GameWon, Playing, RoundWon}
+import de.htwg.se.balatro.model.{Card, CardRank, Game, Round}
+import de.htwg.se.balatro.util.Phase.{DeckView, GameOver, GameWon, Playing, RoundWon}
 import de.htwg.se.balatro.util.{CardColor, CardSnapshot, CardSymbol, GameSnapshot, RoundError}
 import de.htwg.se.balatro.view.TUI
 import org.scalatest.matchers.should.Matchers.*
@@ -60,7 +60,8 @@ class TUISpec extends AnyWordSpec {
            |Use 'play' to ... well play your selected cards
            |Use 'discard' to discard your selected cards
            |Use 'undo' to take back your last action
-           |Use 'redo' to repeat what you took back""".stripMargin)
+           |Use 'redo' to repeat what you took back
+           |Use 'view deck' to view the remaining cards in the deck""".stripMargin)
     }
   }
   "TUI" should {
@@ -175,7 +176,8 @@ class TUISpec extends AnyWordSpec {
     handcards = List(
       CardSnapshot(selected = false, rank = "ACE", color = CardColor.BLACK, symbol = CardSymbol.SPADES),
       CardSnapshot(selected = true, rank = "KING", color = CardColor.RED, symbol = CardSymbol.HEARTS)
-    ), phase = Playing
+    ), phase = Playing,
+    deckView = controller.gameSnapshot.deckView
   )
 
   // ---------- createRender ----------
@@ -239,6 +241,57 @@ class TUISpec extends AnyWordSpec {
     val rendered = tui.createRender(snapshot.copy(phase = GameWon))
     "show Game Won message if in GameWon state" in {
       rendered should be(s"${Console.GREEN}You have won the game! Congratulations!${Console.RESET} Start a new run with the 'restart' command")
+    }
+  }
+
+  "TUI.createRender" should {
+    val tui = TUI(controller)
+    val rendered = tui.createRender(snapshot.copy(phase = DeckView))
+    "show the deckview if in DeckView state" in {
+      rendered should endWith("Use 'view deck' to view the remaining cards in the deck")
+    }
+  }
+
+  "TUI" should {
+    "have a deck view that ends with the hint" in {
+      val tui = TUI(controller)
+      tui.createDeckView() should endWith("\nUse 'view deck' to view the remaining cards in the deck")
+    }
+  }
+  "TUI" should {
+    "have a deck view that shows the cards in rows of 13" in {
+      val tui = TUI(controller)
+      val deckLines = tui.createDeckView().split("\n").toList.dropRight(1)
+      val cardCount = controller.gameSnapshot.deckView.size
+      deckLines.size should be((cardCount + 12) / 13)
+      val cardsPerRow = deckLines.map(line => line.sliding(Console.RESET.length).count(_ == Console.RESET))
+      cardsPerRow.dropRight(1).foreach(_ should be(13))
+      cardsPerRow.last should be(cardCount - 13 * (deckLines.size - 1))
+    }
+  }
+  "TUI" should {
+    "have a deck view that brackets available cards" in {
+      val tui = TUI(controller)
+      val deckView = tui.createDeckView()
+      controller.gameSnapshot.deckView.foreach { case (card, available) =>
+        val render = tui.createCardRender(card)
+        if available == 1 then deckView should include(s"[$render]")
+        else deckView should include(s" $render ")
+      }
+    }
+  }
+  "TUI" should {
+    "have a deck view that matches the expected layout" in {
+      val tui = TUI(controller)
+      val expectedCards = controller.gameSnapshot.deckView
+        .map { case (card, available) =>
+          val render = tui.createCardRender(card)
+          if available == 1 then s"[$render]" else s" $render "
+        }
+        .grouped(13)
+        .map(_.mkString(" "))
+        .mkString("\n")
+      tui.createDeckView() should be(expectedCards + "\nUse 'view deck' to view the remaining cards in the deck")
     }
   }
 
