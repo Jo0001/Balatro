@@ -224,7 +224,9 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
     val snap = controller.gameSnapshot
     val returnButton = new Button("Back") {
       id = "backButton"
-      onAction = _ => second.close()
+      onAction = _ =>
+        controller.handle(Back)
+        second.close()
     }
     val spadesBox = new GridPane() {
       id = "spadesBox"
