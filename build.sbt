@@ -3,6 +3,12 @@ scalaVersion := "3.9.0"
 lazy val root = rootProject
   .settings(
     name := "Balatro",
+    assembly / mainClass := Some("de.htwg.se.balatro.Main"),
+    assembly / assemblyMergeStrategy := {
+      case PathList("META-INF", "services", _*) => MergeStrategy.concat
+      case PathList("META-INF", _*) => MergeStrategy.discard
+      case _ => MergeStrategy.first
+    },
 
     libraryDependencies ++= Seq(
       "org.scalactic" %% "scalactic" % "3.2.14",
