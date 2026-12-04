@@ -3,28 +3,24 @@ package de.htwg.se.balatro.view
 import de.htwg.se.balatro.controller.Controller
 import de.htwg.se.balatro.util.Action.*
 import de.htwg.se.balatro.util.Phase.DeckView
-import de.htwg.se.balatro.util.CardSymbol
-import de.htwg.se.balatro.util.{CardSnapshot, GameSnapshot, Observer, Phase}
+import de.htwg.se.balatro.util.*
 import scalafx.Includes.*
-import scalafx.application.JFXApp3.PrimaryStage
-import scalafx.stage.Stage
-import scalafx.application.{JFXApp3, Platform}
-import scalafx.scene.Scene
-import scalafx.Includes.*
-import scalafx.scene.control.{Button, CheckMenuItem, ContextMenu, Label, Labeled, MenuItem}
-import scalafx.scene.input.{ContextMenuEvent, KeyCode, KeyEvent}
-import scalafx.scene.layout.{BorderPane, ColumnConstraints, GridPane, HBox, StackPane, VBox}
 import scalafx.animation.FadeTransition
-import scalafx.scene.image.Image
-import scalafx.util.Duration
-import scalafx.stage.Modality
+import scalafx.application.JFXApp3.PrimaryStage
+import scalafx.application.{JFXApp3, Platform}
 import scalafx.geometry.Pos
-import scalafx.scene.layout.Priority
+import scalafx.scene.Scene
+import scalafx.scene.control.*
+import scalafx.scene.image.Image
+import scalafx.scene.input.{ContextMenuEvent, KeyCode, KeyEvent}
+import scalafx.scene.layout.*
+import scalafx.stage.{Modality, Stage}
+import scalafx.util.Duration
 
 
 class GUI(controller: Controller) extends JFXApp3 with Observer {
 
-  private var currentThemeUrl: String = getClass.getResource("/default.css").toExternalForm
+  private var currentThemeUrl: String = getClass.getResource("/styles/default.css").toExternalForm
 
   lazy val blindLabel = new Label {
     text = "BLINDLABEL"
@@ -148,10 +144,10 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
       resizable = false
       icons += new Image(getClass.getResourceAsStream("/icon.jpeg"))
       scene = new Scene(1220, 450) {
-        stylesheets += getClass.getResource("/style.css").toExternalForm
-        stylesheets += getClass.getResource("/default.css").toExternalForm
+        stylesheets += getClass.getResource("/styles/style.css").toExternalForm
+        stylesheets += getClass.getResource("/styles/default.css").toExternalForm
 
-        val cssFiles = Seq("/default.css", "/neon.css", "/gray.css")
+        val cssFiles = Seq("/styles/default.css", "/styles/neon.css", "/styles/gray.css")
 
         val menu = new ContextMenu()
 
@@ -362,7 +358,7 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
         add(card, i - 39, 0)
     }
     second.scene = new Scene(1310, 620) {
-      stylesheets += getClass.getResource("/style.css").toExternalForm
+      stylesheets += getClass.getResource("/styles/style.css").toExternalForm
       stylesheets += currentThemeUrl
       root = new GridPane {
         id = "secondCardsGridPane"
