@@ -254,6 +254,10 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
           e.code match {
             case KeyCode.P => controller.handle(Play)
             case KeyCode.D => controller.handle(Discard)
+            case KeyCode.U => controller.handle(Undo)
+            case KeyCode.R => controller.handle(Redo)
+            case KeyCode.N => controller.handle(Next)
+            case KeyCode.V => controller.handle(ViewDeck)
             case KeyCode.Digit1 | KeyCode.Numpad1 => controller.handle(Select(List(0)))
             case KeyCode.Digit2 | KeyCode.Numpad2 => controller.handle(Select(List(1)))
             case KeyCode.Digit3 | KeyCode.Numpad3 => controller.handle(Select(List(2)))
@@ -367,6 +371,12 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
         add(clubsBox, 0, 2, 13, 1)
         add(diamondsBox, 0, 3, 13, 1)
         add(returnButton, 0, 4, 13, 1)
+      }
+      onKeyPressed = (e: KeyEvent) => {
+        e.code match {
+          case KeyCode.B => controller.handle(Back)
+          case _ => ()
+        }
       }
     }
     second.show()
