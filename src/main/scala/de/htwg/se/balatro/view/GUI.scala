@@ -147,7 +147,7 @@ class GUI(controller: Controller) extends JFXApp3 with Observer {
         stylesheets += getClass.getResource("/styles/style.css").toExternalForm
         stylesheets += getClass.getResource("/styles/default.css").toExternalForm
 
-        val cssFiles = Seq("/styles/default.css", "/styles/neon.css", "/styles/gray.css")
+        val cssFiles = Seq("/styles/default.css", "/styles/neon.css", "/styles/gray.css","/styles/retro.css")
 
         val menu = new ContextMenu()
 

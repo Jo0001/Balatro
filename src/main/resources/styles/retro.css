@@ -1,0 +1,347 @@
+.root {
+    /* ---------- warm "old tube TV" neutrals (same names as before) ---------- */
+    -g-0: #140d0b;
+    -g-1: #221613;
+    -g-2: #33221c;
+    -g-3: #4a322a;
+    -g-4: #6e5044;
+    -g-5: #a38871;
+    -g-6: #d3bd98;
+    -g-7: #f1e3bf;
+    -g-8: #fff6d8;
+
+    /* ---------- retro accents ---------- */
+    -retro-orange: #e8702a;
+    -retro-mustard: #f2b632;
+    -retro-teal: #2a9d8f;
+    -retro-red: #c8463d;
+
+    /* ---------- card suits: printed ink on cream card stock ---------- */
+    -suit-black: #2a1c18;
+    -suit-red: #b32d28;
+    -suit-blue: #1f5a94;
+    -suit-yellow: #8a6200;
+
+    -card-face: #f1e3bf;
+    -card-edge: #140d0b;
+
+    -fx-background-color: -g-0;
+}
+
+* {
+    -fx-text-fill: -g-8;
+}
+
+/* ---------- buttons: chunky arcade bevel ---------- */
+/* layers: outline, shade, highlight, face. Drawn as backgrounds so size never changes */
+.button {
+    -btn-face: -g-4;
+    -btn-light: -g-5;
+    -btn-dark: -g-2;
+
+    -fx-background-color: #000000, -btn-dark, -btn-light, -btn-face;
+    -fx-background-insets: 0, 2, 2 5 5 2, 5;
+    -fx-background-radius: 0;
+    -fx-font-family: "Monospaced";
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-alignment: center;
+    -fx-effect: dropshadow(one-pass-box, #000000, 0, 0, 4, 4);
+}
+
+/* pressed: the button sinks into its shadow */
+.button:armed {
+    -fx-effect: null;
+}
+
+#playButton {
+    -btn-face: -retro-orange;
+    -btn-light: #ffa45c;
+    -btn-dark: #9c4312;
+    -fx-text-fill: -g-0;
+}
+
+#playButton:hover {
+    -btn-face: #ff8a3d;
+}
+
+#discardButton {
+    -btn-face: -retro-red;
+    -btn-light: #ec766b;
+    -btn-dark: #7e241f;
+    -fx-text-fill: -g-8;
+}
+
+#discardButton:hover {
+    -btn-face: #dc554b;
+}
+
+#sortRankButton,
+#sortSuitButton {
+    -btn-face: -retro-mustard;
+    -btn-light: #ffda7a;
+    -btn-dark: #a87612;
+    -fx-text-fill: -g-0;
+}
+
+#sortRankButton:hover,
+#sortSuitButton:hover {
+    -btn-face: #ffc94a;
+}
+
+/* ---------- table: dark green felt with scanlines ---------- */
+#centerBox,
+#secondCardsGridPane {
+    -fx-background-color:
+            radial-gradient(center 50% 45%, radius 80%, #2f6b55 0%, #1c4437 60%, #0c211b 100%),
+            linear-gradient(from 0px 0px to 0px 4px, repeat,
+            transparent 0%, transparent 50%, rgba(0, 0, 0, 0.22) 50%, rgba(0, 0, 0, 0.22) 100%);
+}
+
+/* cards without a face sit directly on the felt, so they need light ink */
+#secondCardsGridPane > .card {
+    -suit-black: #fff6d8;
+    -suit-red: #ff8177;
+    -suit-blue: #8cc8ff;
+    -suit-yellow: #ffd257;
+    -fx-background-color: transparent;
+    -fx-border-color: rgba(255, 246, 216, 0.35);
+    -fx-effect: null;
+}
+
+/* ---------- left pane ---------- */
+#leftPane {
+    -fx-background-color:
+            -g-1,
+            linear-gradient(from 0px 0px to 0px 4px, repeat,
+            transparent 0%, transparent 50%, rgba(0, 0, 0, 0.3) 50%, rgba(0, 0, 0, 0.3) 100%);
+    -fx-border-color: -retro-mustard;
+    -fx-border-width: 0 4 0 0;
+}
+
+.stat {
+    -fx-background-color: -g-0;
+    -fx-background-radius: 0;
+    -fx-font-family: "Monospaced";
+    -fx-font-weight: bold;
+    -fx-font-size: 20px;
+}
+
+.tile {
+    -fx-background-color: -g-0;
+    -fx-background-radius: 0;
+    -fx-border-color: -g-4;
+    -fx-border-width: 2;
+    -fx-border-radius: 0;
+}
+
+.tile .stat {
+    -fx-background-color: transparent;
+}
+
+.caption {
+    -fx-font-family: "Monospaced";
+    -fx-font-weight: bold;
+    -fx-font-size: 10px;
+    -fx-min-width: 88px; /* wide enough for "Score at least" */
+    -fx-text-fill: -g-5;
+}
+
+#blindLabel {
+    -fx-font-weight: bold;
+    -fx-font-size: 26px;
+    -fx-effect: dropshadow(one-pass-box, #000000, 0, 0, 3, 3);
+}
+
+/* scoreboard readouts */
+#scoreLabel {
+    -fx-text-fill: -retro-orange;
+    -fx-font-size: 26px;
+}
+
+#rewardLabel {
+    -fx-text-fill: -retro-mustard;
+}
+
+#currentScoreLabel {
+    -fx-text-fill: -retro-mustard;
+    -fx-font-size: 26px;
+}
+
+#handTypeLabel {
+    -fx-font-size: 20px;
+    -fx-background-color: transparent;
+}
+
+#multiplySign {
+    -fx-text-fill: -retro-mustard;
+    -fx-font-family: "Monospaced";
+    -fx-font-weight: bold;
+    -fx-font-size: 20px;
+}
+
+#chipsLabel {
+    -fx-background-color: -retro-teal;
+    -fx-text-fill: -g-0;
+}
+
+#multiplyerLabel {
+    -fx-background-color: -retro-red;
+    -fx-border-color: #000000;
+    -fx-border-width: 2;
+    -fx-border-radius: 0;
+}
+
+#handLabel {
+    -fx-text-fill: #62d6c6;
+}
+
+#discardLabel {
+    -fx-text-fill: #ff8177;
+}
+
+#moneyLabel {
+    -fx-text-fill: -retro-mustard;
+    -fx-font-size: 28px;
+}
+
+#anteLabel,
+#roundLabel {
+    -fx-text-fill: -retro-orange;
+}
+
+/* ---------- cards: cream stock, hard shadow ---------- */
+.card {
+    -fx-background-color: -card-face;
+    -fx-background-insets: 0;
+    -fx-background-radius: 4;
+    -fx-border-color: -card-edge;
+    -fx-border-width: 2;
+    -fx-border-radius: 4;
+    -fx-effect: dropshadow(one-pass-box, rgba(0, 0, 0, 0.75), 0, 0, 5, 5);
+}
+
+/* any card text without a suit class still gets dark ink */
+.card > * {
+    -fx-text-fill: -suit-black;
+}
+
+.card-rank {
+    -fx-font-family: "Monospaced";
+    -fx-font-weight: bold;
+}
+
+.card-suit {
+    -fx-font-family: "serif";
+}
+
+.suit-black {
+    -fx-text-fill: -suit-black;
+}
+
+.suit-red {
+    -fx-text-fill: -suit-red;
+}
+
+.suit-blue {
+    -fx-text-fill: -suit-blue;
+}
+
+.suit-yellow {
+    -fx-text-fill: -suit-yellow;
+}
+
+/* focus glow drawn as an effect, so focusing never changes the button's size */
+.button:focus-visible {
+    -fx-effect: dropshadow(one-pass-box, #fff6d8, 5, 1, 0, 0);
+}
+
+/* ---------- overlays and labels ---------- */
+#overlay {
+    -fx-background-color:
+            rgba(20, 13, 11, 0.9),
+            linear-gradient(from 0px 0px to 0px 4px, repeat,
+            transparent 0%, transparent 50%, rgba(0, 0, 0, 0.35) 50%, rgba(0, 0, 0, 0.35) 100%);
+}
+
+#overlayTitle {
+    -fx-font-family: "Monospaced";
+    -fx-font-weight: bold;
+    -fx-font-size: 36px;
+    -fx-text-fill: -retro-mustard;
+    -fx-effect: dropshadow(one-pass-box, #c8463d, 0, 0, 4, 4);
+}
+
+#overlaySub {
+    -fx-font-family: "Monospaced";
+    -fx-text-fill: -g-7;
+}
+
+#overlayButton {
+    -btn-face: -retro-orange;
+    -btn-light: #ffa45c;
+    -btn-dark: #9c4312;
+    -fx-text-fill: -g-0;
+}
+
+#overlayButton:hover {
+    -btn-face: #ff8a3d;
+}
+
+#toastLabel {
+    -fx-font-family: "Monospaced";
+    -fx-font-weight: bold;
+    -fx-font-size: 18px;
+    -fx-text-fill: -retro-mustard;
+    -fx-background-color: -g-0;
+    -fx-background-radius: 0;
+    -fx-border-color: -retro-mustard;
+    -fx-border-width: 3;
+    -fx-border-radius: 0;
+}
+
+/* ---------- blinds and buttons ---------- */
+/* progression: teal = small, orange = big, red with a gold frame = boss */
+.blind-small {
+    -fx-background-color: #1d7268;
+    -fx-background-radius: 0;
+}
+
+.blind-big {
+    -fx-background-color: #a84c16;
+    -fx-background-radius: 0;
+}
+
+.blind-boss {
+    -fx-background-color: #8f2a24;
+    -fx-background-radius: 0;
+    -fx-border-color: -retro-mustard;
+    -fx-border-width: 2;
+    -fx-border-radius: 0;
+}
+
+#backButton {
+    -btn-face: -retro-mustard;
+    -btn-light: #ffda7a;
+    -btn-dark: #a87612;
+    -fx-text-fill: -g-0;
+    -fx-font-size: 22px;
+    -fx-padding: 0 16 0 16;
+    -fx-min-height: 44px;
+    -fx-alignment: center;
+}
+
+#backButton:hover {
+    -btn-face: #ffc94a;
+}
+
+#deckViewButton {
+    -btn-face: #1d7268;
+    -btn-light: -retro-teal;
+    -btn-dark: #0f443e;
+}
+
+#deckViewButton:hover {
+    -btn-face: #238478;
+}
