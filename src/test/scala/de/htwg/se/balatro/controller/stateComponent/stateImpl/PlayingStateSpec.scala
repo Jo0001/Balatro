@@ -1,10 +1,10 @@
-package de.htwg.se.balatro.controller
+package de.htwg.se.balatro.controller.stateComponent.stateImpl
 
+import de.htwg.se.balatro.model.*
 import de.htwg.se.balatro.model.BlindType.Small
 import de.htwg.se.balatro.model.CardRank.ACE
-import de.htwg.se.balatro.model.*
-import de.htwg.se.balatro.util.Action.{Play, ViewDeck}
 import de.htwg.se.balatro.util.*
+import de.htwg.se.balatro.util.Action.{Play, ViewDeck}
 import de.htwg.se.balatro.util.CardSymbol.DIAMONDS
 import de.htwg.se.balatro.util.Phase.*
 import org.scalatest.matchers.must.Matchers.be

@@ -1,5 +1,6 @@
 package de.htwg.se.balatro.controller
 
+import de.htwg.se.balatro.controller.stateComponent.GameStateInterface
 import de.htwg.se.balatro.model.Game
 import de.htwg.se.balatro.util.{Action, Phase}
 import org.scalatest.wordspec.AnyWordSpec
@@ -10,10 +11,10 @@ import scala.util.{Failure, Try}
 class HandleCommandSpec extends AnyWordSpec {
 
   // Test-Double: liefert absichtlich eine "fremde" Exception statt RoundError
-  class FailingState(error: Throwable) extends GameState {
+  class FailingState(error: Throwable) extends GameStateInterface {
     def phase: Phase = Phase.Playing
 
-    def handle(action: Action, game: Game): Try[(Game, GameState)] = Failure(error)
+    def handle(action: Action, game: Game): Try[(Game, GameStateInterface)] = Failure(error)
   }
 
   "HandleCommand" should {

@@ -1,4 +1,4 @@
-package de.htwg.se.balatro.controller
+package de.htwg.se.balatro.controller.stateComponent.stateImpl
 
 import de.htwg.se.balatro.model.*
 import de.htwg.se.balatro.util.{Action, Phase}

@@ -1,5 +1,6 @@
 package de.htwg.se.balatro.controller
 
+import de.htwg.se.balatro.controller.stateComponent.GameStateInterface
 import de.htwg.se.balatro.model.*
 import de.htwg.se.balatro.util.*
 import de.htwg.se.balatro.util.Action.*
@@ -205,10 +206,10 @@ class ControllerSpec extends AnyWordSpec with Matchers {
     }
   }
 
-  class FailingState(error: Throwable) extends GameState {
+  class FailingState(error: Throwable) extends GameStateInterface {
     def phase: Phase = Phase.Playing
 
-    def handle(action: Action, game: Game): Try[(Game, GameState)] = Failure(error)
+    def handle(action: Action, game: Game): Try[(Game, GameStateInterface)] = Failure(error)
   }
 
   "Controller error handling" should {

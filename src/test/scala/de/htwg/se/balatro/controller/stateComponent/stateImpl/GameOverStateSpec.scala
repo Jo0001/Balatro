@@ -1,5 +1,5 @@
 
-package de.htwg.se.balatro.controller
+package de.htwg.se.balatro.controller.stateComponent.stateImpl
 
 import de.htwg.se.balatro.model.BlindType.Small
 import de.htwg.se.balatro.model.CardRank.ACE

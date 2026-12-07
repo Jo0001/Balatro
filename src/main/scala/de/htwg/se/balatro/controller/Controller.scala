@@ -1,5 +1,7 @@
 package de.htwg.se.balatro.controller
 
+import de.htwg.se.balatro.controller.stateComponent.GameStateInterface
+import de.htwg.se.balatro.controller.stateComponent.stateImpl.PlayingState
 import de.htwg.se.balatro.controller.storageComponent.GameStorageStrategyInterface
 import de.htwg.se.balatro.controller.storageComponent.memoryStorageImpl.MemoryGameStorageStrategy
 import de.htwg.se.balatro.model.Game
@@ -9,7 +11,7 @@ import scala.util.{Failure, Success}
 
 class Controller(startGame: Game = Game.start(), gameStorage: GameStorageStrategyInterface = new MemoryGameStorageStrategy()) extends Observable {
   var currentGame: Game = gameStorage.load().getOrElse(startGame)
-  var currentState: GameState = PlayingState()
+  var currentState: GameStateInterface = PlayingState()
   var lastError: Option[RoundError] = None
   private val undoManager = UndoManager()
 
