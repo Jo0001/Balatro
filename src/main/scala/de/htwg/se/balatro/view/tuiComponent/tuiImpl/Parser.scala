@@ -1,7 +1,8 @@
-package de.htwg.se.balatro.view
+package de.htwg.se.balatro.view.tuiComponent.tuiImpl
 
 import de.htwg.se.balatro.util.Action.*
 import de.htwg.se.balatro.util.{Action, Result}
+import de.htwg.se.balatro.view.tuiComponent.tuiImpl.handler.{EndOfChain, KeywordHandler, SelectHandler}
 
 
 class Parser {

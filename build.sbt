@@ -27,7 +27,7 @@ lazy val root = rootProject
       "de\\.htwg\\.se\\.balatro\\.legacy\\..*;" +
         "de\\.htwg\\.se\\.balatro\\.util\\.FileGameStorageStrategy;" +
         "de\\.htwg\\.se\\.balatro\\.util\\.Exit;" +
-        "de\\.htwg\\.se\\.balatro\\.view\\.DiscordPresence;" +
-        "de\\.htwg\\.se\\.balatro\\.view\\.GUI",
+        "de\\.htwg\\.se\\.balatro\\.view\\.discordPresenceComponent;" +
+        "de\\.htwg\\.se\\.balatro\\.view\\.guiComponent",
     coverageExcludedFiles := ".*Main",
   )

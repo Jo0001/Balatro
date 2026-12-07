@@ -1,8 +1,9 @@
-package de.htwg.se.balatro.view
+package de.htwg.se.balatro.view.tuiComponent.tuiImpl.handler
 
 import de.htwg.se.balatro.util.Action.Select
 import de.htwg.se.balatro.util.Result.*
 import de.htwg.se.balatro.util.{Action, Result}
+import de.htwg.se.balatro.view.tuiComponent.tuiImpl.handler.InputHandler
 
 class SelectHandler(next: InputHandler) extends InputHandler {
 

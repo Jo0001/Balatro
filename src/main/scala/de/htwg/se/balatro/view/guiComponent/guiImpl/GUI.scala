@@ -1,9 +1,10 @@
-package de.htwg.se.balatro.view
+package de.htwg.se.balatro.view.guiComponent.guiImpl
 
 import de.htwg.se.balatro.controller.Controller
+import de.htwg.se.balatro.util.*
 import de.htwg.se.balatro.util.Action.*
 import de.htwg.se.balatro.util.Phase.DeckView
-import de.htwg.se.balatro.util.*
+import de.htwg.se.balatro.view.guiComponent.GUIInterface
 import scalafx.Includes.*
 import scalafx.animation.FadeTransition
 import scalafx.application.JFXApp3.PrimaryStage
@@ -18,7 +19,7 @@ import scalafx.stage.{Modality, Stage}
 import scalafx.util.Duration
 
 
-class GUI(controller: Controller) extends JFXApp3 with Observer {
+class GUI(controller: Controller) extends GUIInterface with JFXApp3 with Observer {
 
   private var currentThemeUrl: String = getClass.getResource("/styles/default.css").toExternalForm
 

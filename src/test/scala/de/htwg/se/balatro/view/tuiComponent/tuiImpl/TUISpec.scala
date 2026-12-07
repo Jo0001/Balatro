@@ -1,12 +1,12 @@
-package de.htwg.se.balatro.view
+package de.htwg.se.balatro.view.tuiComponent.tuiImpl
 
 import de.htwg.se.balatro.controller.Controller
+import de.htwg.se.balatro.model.{Card, CardRank, Game, Round}
 import de.htwg.se.balatro.util.CardColor.*
 import de.htwg.se.balatro.util.CardSymbol.*
-import de.htwg.se.balatro.model.{Card, CardRank, Game, Round}
-import de.htwg.se.balatro.util.Phase.{DeckView, GameOver, GameWon, Playing, RoundWon}
-import de.htwg.se.balatro.util.{CardColor, CardSnapshot, CardSymbol, GameSnapshot, RoundError}
-import de.htwg.se.balatro.view.TUI
+import de.htwg.se.balatro.util.Phase.*
+import de.htwg.se.balatro.util.*
+import de.htwg.se.balatro.view.tuiComponent.tuiImpl.TUI
 import org.scalatest.matchers.should.Matchers.*
 import org.scalatest.wordspec.AnyWordSpec
 

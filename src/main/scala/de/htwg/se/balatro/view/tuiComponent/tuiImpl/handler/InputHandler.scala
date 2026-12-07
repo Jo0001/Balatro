@@ -1,4 +1,4 @@
-package de.htwg.se.balatro.view
+package de.htwg.se.balatro.view.tuiComponent.tuiImpl.handler
 
 import de.htwg.se.balatro.util.{Action, Result}
 
