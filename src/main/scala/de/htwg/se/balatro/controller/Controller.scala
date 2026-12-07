@@ -1,10 +1,13 @@
 package de.htwg.se.balatro.controller
 
+import de.htwg.se.balatro.controller.storageComponent.GameStorageStrategyInterface
+import de.htwg.se.balatro.controller.storageComponent.memoryStorageImpl.MemoryGameStorageStrategy
 import de.htwg.se.balatro.model.Game
 import de.htwg.se.balatro.util.*
-import scala.util.{Success, Failure}
 
-class Controller(startGame: Game = Game.start(), gameStorage: GameStorageStrategy = new MockGameStorageStrategy()) extends Observable {
+import scala.util.{Failure, Success}
+
+class Controller(startGame: Game = Game.start(), gameStorage: GameStorageStrategyInterface = new MemoryGameStorageStrategy()) extends Observable {
   var currentGame: Game = gameStorage.load().getOrElse(startGame)
   var currentState: GameState = PlayingState()
   var lastError: Option[RoundError] = None

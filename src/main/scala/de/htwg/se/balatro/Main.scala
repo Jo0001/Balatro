@@ -1,8 +1,8 @@
 package de.htwg.se.balatro
 
 import de.htwg.se.balatro.controller.Controller
+import de.htwg.se.balatro.controller.storageComponent.fileStorageImpl.FileGameStorageStrategy
 import de.htwg.se.balatro.model.Game
-import de.htwg.se.balatro.util.FileGameStorageStrategy
 import de.htwg.se.balatro.view.discordPresenceComponent.discordPresenceImpl.DiscordPresence
 import de.htwg.se.balatro.view.guiComponent.guiImpl.GUI
 import de.htwg.se.balatro.view.tuiComponent.tuiImpl.TUI
