@@ -1,6 +1,5 @@
-package de.htwg.se.balatro.util
+package de.htwg.se.balatro.controller.storageComponent.memoryStorageImpl
 
-import de.htwg.se.balatro.controller.storageComponent.memoryStorageImpl.MemoryGameStorageStrategy
 import de.htwg.se.balatro.model.BlindType.*
 import de.htwg.se.balatro.model.{Blind, Game, Round}
 import org.scalatest.matchers.should.Matchers
