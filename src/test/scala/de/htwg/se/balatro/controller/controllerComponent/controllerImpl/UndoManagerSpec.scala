@@ -1,4 +1,4 @@
-package de.htwg.se.balatro.util
+package de.htwg.se.balatro.controller.controllerComponent.controllerImpl
 
 import de.htwg.se.balatro.controller.controllerComponent.controllerImpl.{Command, UndoManager}
 import org.scalatest.matchers.should.Matchers

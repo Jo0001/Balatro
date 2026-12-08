@@ -1,11 +1,10 @@
-package de.htwg.se.balatro.model
+package de.htwg.se.balatro.model.gameComponent.gameImpl
 
 import de.htwg.se.balatro.model.cardComponent.{Card, CardRank}
 import de.htwg.se.balatro.model.gameComponent.BlindType
 import de.htwg.se.balatro.model.gameComponent.BlindType.*
 import de.htwg.se.balatro.model.gameComponent.gameImpl.{Blind, Deck, Game, Round}
-import de.htwg.se.balatro.util.CardSymbol
-import de.htwg.se.balatro.util.CardSnapshot
+import de.htwg.se.balatro.util.{CardSnapshot, CardSymbol}
 import org.scalatest.matchers.should.Matchers.*
 import org.scalatest.wordspec.AnyWordSpec
 
