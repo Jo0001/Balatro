@@ -1,7 +1,7 @@
 package de.htwg.se.balatro.controller
 
 import de.htwg.se.balatro.controller.stateComponent.GameStateInterface
-import de.htwg.se.balatro.model.Game
+import de.htwg.se.balatro.model.gameComponent.gameImpl.Game
 import de.htwg.se.balatro.util.{Action, Phase}
 import org.scalatest.wordspec.AnyWordSpec
 import org.scalatest.matchers.should.Matchers.*

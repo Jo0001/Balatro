@@ -3,7 +3,8 @@ package de.htwg.se.balatro.controller.stateComponent.stateImpl
 
 import de.htwg.se.balatro.model.BlindType.Small
 import de.htwg.se.balatro.model.CardRank.ACE
-import de.htwg.se.balatro.model.{Blind, Card, Game, Round}
+import de.htwg.se.balatro.model.gameComponent.gameImpl.Game
+import de.htwg.se.balatro.model.{Blind, Card, Round}
 import de.htwg.se.balatro.util.Action.{Discard, Play, Restart, Select}
 import de.htwg.se.balatro.util.CardSymbol.DIAMONDS
 import de.htwg.se.balatro.util.Phase.GameOver
@@ -38,9 +39,9 @@ class GameOverStateSpec extends AnyWordSpec {
 
     "start a fresh game on Restart" in {
       val (newGame, _) = state.handle(Restart, game).get
-      newGame.currentRound.handCounter shouldBe 0
-      newGame.currentRound.score shouldBe 0
-      newGame.currentRound.handcards.size shouldBe 8
+      newGame.remainingPlays shouldBe 4
+      newGame.score shouldBe 0
+      newGame.handCards.size shouldBe 8
       newGame.roundCounter shouldBe 1
     }
 

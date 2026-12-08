@@ -4,35 +4,36 @@ import de.htwg.se.balatro.controller.stateComponent.GameStateInterface
 import de.htwg.se.balatro.controller.stateComponent.stateImpl.PlayingState
 import de.htwg.se.balatro.controller.storageComponent.GameStorageStrategyInterface
 import de.htwg.se.balatro.controller.storageComponent.memoryStorageImpl.MemoryGameStorageStrategy
-import de.htwg.se.balatro.model.Game
+import de.htwg.se.balatro.model.gameComponent.GameInterface
+import de.htwg.se.balatro.model.gameComponent.gameImpl.Game
 import de.htwg.se.balatro.util.*
 
 import scala.util.{Failure, Success}
 
-class Controller(startGame: Game = Game.start(), gameStorage: GameStorageStrategyInterface = new MemoryGameStorageStrategy()) extends Observable {
-  var currentGame: Game = gameStorage.load().getOrElse(startGame)
+class Controller(startGame: GameInterface = Game.start(), gameStorage: GameStorageStrategyInterface = new MemoryGameStorageStrategy()) extends Observable {
+  var currentGame: GameInterface = gameStorage.load().getOrElse(startGame)
   var currentState: GameStateInterface = PlayingState()
   var lastError: Option[RoundError] = None
   private val undoManager = UndoManager()
 
   def gameSnapshot: GameSnapshot = GameSnapshot(
-    blindName = currentGame.currentRound.blind.blindType.toString,
-    score = currentGame.currentRound.score,
-    goal = currentGame.currentRound.blind.goal,
-    reward = currentGame.currentRound.blind.reward,
-    ante = currentGame.currentRound.blind.ante,
-    maxAnte = currentGame.ante,
+    blindName = currentGame.blindType.toString,
+    score = currentGame.score,
+    goal = currentGame.goal,
+    reward = currentGame.reward,
+    ante = currentGame.blindAnte,
+    maxAnte = currentGame.maxAnte,
     roundCounter = currentGame.roundCounter,
-    hands = currentGame.currentRound.remainingPlays,
-    discards = currentGame.currentRound.remainingDiscards,
-    chips = currentGame.currentRound.currentHand().chips,
-    multiplier = currentGame.currentRound.currentHand().mult,
-    chipsTotal = currentGame.currentRound.currentHand().chipsTotal,
+    hands = currentGame.remainingPlays,
+    discards = currentGame.remainingDiscards,
+    chips = currentGame.currentHand.chips,
+    multiplier = currentGame.currentHand.mult,
+    chipsTotal = currentGame.currentHand.chipsTotal,
     handName = createHandName(),
     handcards = createHandCards(),
     phase = currentState.phase,
     lastError = lastError,
-    money = currentGame.player.money,
+    money = currentGame.money,
     deckView = currentGame.cardAvailable(),
   )
 
@@ -69,13 +70,13 @@ class Controller(startGame: Game = Game.start(), gameStorage: GameStorageStrateg
   }
 
   def createHandCards(): List[CardSnapshot] = {
-    currentGame.currentRound.handcards.zipWithIndex.map { (card, index) =>
-      CardSnapshot(selected = currentGame.currentRound.selected.contains(index), rank = card.rank.toString, symbol = card.symbol, color = card.color)
+    currentGame.handCards.zipWithIndex.map { (card, index) =>
+      CardSnapshot(selected = currentGame.selected.contains(index), rank = card.rank.toString, symbol = card.symbol, color = card.color)
     }
   }
 
   def createHandName(): String = {
-    val hand = currentGame.currentRound.currentHand().hand.toString
+    val hand = currentGame.currentHand.hand.toString
     if (hand == "EMPTY") "" else hand.toLowerCase.split("_").map(_.capitalize).mkString(" ")
   }
 

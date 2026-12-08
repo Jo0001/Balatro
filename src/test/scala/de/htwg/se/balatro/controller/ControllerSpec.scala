@@ -2,6 +2,7 @@ package de.htwg.se.balatro.controller
 
 import de.htwg.se.balatro.controller.stateComponent.GameStateInterface
 import de.htwg.se.balatro.model.*
+import de.htwg.se.balatro.model.gameComponent.gameImpl.Game
 import de.htwg.se.balatro.util.*
 import de.htwg.se.balatro.util.Action.*
 import org.scalatest.matchers.should.Matchers
@@ -29,25 +30,25 @@ class ControllerSpec extends AnyWordSpec with Matchers {
 
       controller.handle(Select(List(0, 2)))
 
-      controller.currentGame.currentRound.selected.toSet shouldBe
+      controller.currentGame.selected.toSet shouldBe
         Set(0, 2)
 
       controller.handle(Select(List(0)))
 
-      controller.currentGame.currentRound.selected.toSet shouldBe
+      controller.currentGame.selected.toSet shouldBe
         Set(2)
     }
 
     "discard selected cards with discard()" in {
       val controller = freshController()
       controller.handle(Select(List(0, 2)))
-      val before = controller.currentGame.currentRound
+      val before = controller.currentGame
 
       controller.handle(Discard)
 
-      val after = controller.currentGame.currentRound
+      val after = controller.currentGame
 
-      after.discardCounter shouldBe (before.discardCounter + 1)
+      after.remainingDiscards shouldBe (before.discardCounter + 1)
       after.selected shouldBe empty
       after.handcards.size shouldBe before.handcards.size
       after.score shouldBe before.score

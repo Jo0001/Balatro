@@ -1,13 +1,15 @@
-package de.htwg.se.balatro.model
+package de.htwg.se.balatro.model.gameComponent.gameImpl
 
 import de.htwg.se.balatro.model.BlindType.*
+import de.htwg.se.balatro.model.*
+import de.htwg.se.balatro.model.gameComponent.GameInterface
 import de.htwg.se.balatro.util.CardSnapshot
 
 import scala.util.{Random, Success, Try}
 
 case class Game(player: Player = Player(0),
                 currentRound: Round,
-                roundCounter: Int = 1) {
+                roundCounter: Int = 1) extends GameInterface {
   val ante = 8
 
   def select(indices: List[Int]): Game = {
@@ -21,7 +23,7 @@ case class Game(player: Player = Player(0),
   def play(): Try[Game] = {
     currentRound.play().map(round => copy(currentRound = round))
   }
-  
+
   def sort(isRank: Boolean): Try[Game] = {
     currentRound.sort(isRank).map(round => copy(currentRound = round))
   }
@@ -45,6 +47,36 @@ case class Game(player: Player = Player(0),
     val newRound = Round.start(Deck(), Blind(nextType, blind.reward + 1, (blind.goal * 1.06).toInt, nextAnte), currentRound.rand)
     copy(player = Player(player.money + blind.reward), currentRound = newRound, roundCounter = roundCounter + 1)
   }
+
+  def blindAnte: Int = currentRound.blind.ante
+
+  def blindType: BlindType = currentRound.blind.blindType
+
+  def currentHand: PokerHands = currentRound.currentHand()
+
+  def goal: Int = currentRound.blind.goal
+
+  def handCards: List[Card] = currentRound.handcards
+
+  def isRoundLost: Boolean = currentRound.isLost
+
+  def isRoundWon: Boolean = currentRound.isWon
+
+  def maxAnte: Int = ante
+
+  def money: Int = player.money
+
+  def remainingDiscards: Int = currentRound.remainingDiscards
+
+  def remainingPlays: Int = currentRound.remainingPlays
+
+  def restart: GameInterface = Game.start()
+
+  def reward: Int = currentRound.blind.reward
+
+  def score: Int = currentRound.score
+
+  def selected: List[Int] = currentRound.selected
 }
 
 object Game:

@@ -1,11 +1,11 @@
 package de.htwg.se.balatro.controller.storageComponent
 
-import de.htwg.se.balatro.model.Game
+import de.htwg.se.balatro.model.gameComponent.GameInterface
 
 import scala.util.Try
 
 trait GameStorageStrategyInterface {
-  def save(game: Game): Try[Unit]
+  def save(game: GameInterface): Try[Unit]
 
-  def load(): Try[Game]
+  def load(): Try[GameInterface]
 }
