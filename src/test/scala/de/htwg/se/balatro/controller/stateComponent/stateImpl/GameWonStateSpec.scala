@@ -2,7 +2,7 @@ package de.htwg.se.balatro.controller.stateComponent.stateImpl
 
 import de.htwg.se.balatro.model.*
 import de.htwg.se.balatro.model.gameComponent.BlindType
-import de.htwg.se.balatro.model.gameComponent.gameImpl.Game
+import de.htwg.se.balatro.model.gameComponent.gameImpl.{Blind, Game}
 import de.htwg.se.balatro.util.{Action, Phase}
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec

@@ -1,8 +1,7 @@
 package de.htwg.se.balatro.controller.storageComponent.memoryStorageImpl
 
 import de.htwg.se.balatro.model.gameComponent.BlindType.*
-import de.htwg.se.balatro.model.gameComponent.gameImpl.Game
-import de.htwg.se.balatro.model.{Blind, Round}
+import de.htwg.se.balatro.model.gameComponent.gameImpl.{Blind, Game, Round}
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 

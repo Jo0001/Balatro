@@ -1,6 +1,6 @@
 package de.htwg.se.balatro.model
 
-import de.htwg.se.balatro.model.Deck
+import de.htwg.se.balatro.model.gameComponent.gameImpl.Deck
 import org.scalatest.matchers.should.Matchers.*
 import org.scalatest.wordspec.AnyWordSpec
 
