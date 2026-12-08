@@ -1,5 +1,6 @@
 package de.htwg.se.balatro.util
 
+import de.htwg.se.balatro.controller.controllerComponent.controllerImpl.{Command, UndoManager}
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 

@@ -1,5 +1,6 @@
 package de.htwg.se.balatro.controller
 
+import de.htwg.se.balatro.controller.controllerComponent.controllerImpl.Controller
 import de.htwg.se.balatro.controller.stateComponent.GameStateInterface
 import de.htwg.se.balatro.model.*
 import de.htwg.se.balatro.model.cardComponent.{Card, CardRank}

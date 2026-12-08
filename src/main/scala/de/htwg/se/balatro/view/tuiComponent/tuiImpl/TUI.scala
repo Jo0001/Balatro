@@ -1,6 +1,6 @@
 package de.htwg.se.balatro.view.tuiComponent.tuiImpl
 
-import de.htwg.se.balatro.controller.Controller
+import de.htwg.se.balatro.controller.controllerComponent.controllerImpl.Controller
 import de.htwg.se.balatro.util.*
 import de.htwg.se.balatro.util.CardColor.*
 import de.htwg.se.balatro.util.CardSymbol.*

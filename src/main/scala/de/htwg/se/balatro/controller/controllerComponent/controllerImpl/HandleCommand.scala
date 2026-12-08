@@ -1,5 +1,6 @@
-package de.htwg.se.balatro.controller
+package de.htwg.se.balatro.controller.controllerComponent.controllerImpl
 
+import de.htwg.se.balatro.controller.controllerComponent.controllerImpl.Controller
 import de.htwg.se.balatro.controller.stateComponent.GameStateInterface
 import de.htwg.se.balatro.model.gameComponent.GameInterface
 import de.htwg.se.balatro.util.*

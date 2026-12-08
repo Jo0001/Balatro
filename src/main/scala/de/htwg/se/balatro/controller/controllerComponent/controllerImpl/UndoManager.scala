@@ -1,4 +1,4 @@
-package de.htwg.se.balatro.util
+package de.htwg.se.balatro.controller.controllerComponent.controllerImpl
 
 class UndoManager {
   private var undoStack: List[Command] = Nil

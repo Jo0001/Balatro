@@ -1,16 +1,16 @@
-package de.htwg.se.balatro.controller
+package de.htwg.se.balatro.controller.controllerComponent.controllerImpl
 
+import de.htwg.se.balatro.controller.controllerComponent.ControllerInterface
 import de.htwg.se.balatro.controller.stateComponent.GameStateInterface
 import de.htwg.se.balatro.controller.stateComponent.stateImpl.PlayingState
 import de.htwg.se.balatro.controller.storageComponent.GameStorageStrategyInterface
 import de.htwg.se.balatro.controller.storageComponent.memoryStorageImpl.MemoryGameStorageStrategy
 import de.htwg.se.balatro.model.gameComponent.GameInterface
-import de.htwg.se.balatro.model.gameComponent.gameImpl.Game
 import de.htwg.se.balatro.util.*
 
 import scala.util.{Failure, Success}
 
-class Controller(startGame: GameInterface, gameStorage: GameStorageStrategyInterface = new MemoryGameStorageStrategy()) extends Observable {
+class Controller(startGame: GameInterface, gameStorage: GameStorageStrategyInterface = new MemoryGameStorageStrategy()) extends Observable with ControllerInterface{
   var currentGame: GameInterface = gameStorage.load().getOrElse(startGame)
   var currentState: GameStateInterface = PlayingState()
   var lastError: Option[RoundError] = None
