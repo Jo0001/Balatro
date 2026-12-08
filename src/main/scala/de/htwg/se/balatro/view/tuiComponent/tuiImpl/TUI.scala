@@ -1,17 +1,17 @@
 package de.htwg.se.balatro.view.tuiComponent.tuiImpl
 
-import de.htwg.se.balatro.controller.controllerComponent.controllerImpl.Controller
+import de.htwg.se.balatro.controller.controllerComponent.ControllerInterface
 import de.htwg.se.balatro.util.*
 import de.htwg.se.balatro.util.CardColor.*
 import de.htwg.se.balatro.util.CardSymbol.*
 import de.htwg.se.balatro.util.Phase.*
-import de.htwg.se.balatro.util.Result.*
+import Result.*
 import de.htwg.se.balatro.view.tuiComponent.TUIInterface
 
 import scala.annotation.tailrec
 import scala.io.StdIn.readLine
 
-class TUI(controller: Controller) extends TUIInterface with Observer {
+class TUI(controller: ControllerInterface) extends TUIInterface with Observer {
 
   controller.add(this)
 

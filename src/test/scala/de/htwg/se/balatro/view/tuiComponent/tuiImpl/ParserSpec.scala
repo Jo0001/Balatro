@@ -1,7 +1,7 @@
 package de.htwg.se.balatro.view.tuiComponent.tuiImpl
 
 import de.htwg.se.balatro.util.Action.*
-import de.htwg.se.balatro.util.Result.*
+import Result.*
 import de.htwg.se.balatro.view.tuiComponent.tuiImpl.handler.{EndOfChain, SelectHandler}
 import org.scalatest.matchers.should.Matchers.*
 import org.scalatest.wordspec.AnyWordSpec

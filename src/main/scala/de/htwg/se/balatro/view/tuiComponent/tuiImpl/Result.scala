@@ -1,4 +1,4 @@
-package de.htwg.se.balatro.util
+package de.htwg.se.balatro.view.tuiComponent.tuiImpl
 
 enum Result[+A]:
   case Ok(value: A)

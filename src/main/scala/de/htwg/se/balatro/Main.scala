@@ -1,6 +1,7 @@
 package de.htwg.se.balatro
 
 import de.htwg.se.balatro.controller.controllerComponent.controllerImpl.Controller
+import de.htwg.se.balatro.controller.stateComponent.stateImpl.PlayingState
 import de.htwg.se.balatro.controller.storageComponent.fileStorageImpl.FileGameStorageStrategy
 import de.htwg.se.balatro.model.gameComponent.gameImpl.Game
 import de.htwg.se.balatro.model.handComponent.handImpl.HandEvaluator
@@ -11,7 +12,7 @@ import de.htwg.se.balatro.view.tuiComponent.tuiImpl.TUI
 object Main {
   def main(args: Array[String]): Unit = {
     val game = Game.start(HandEvaluator())
-    val controller = Controller(game, new FileGameStorageStrategy())
+    val controller = Controller(game, new FileGameStorageStrategy(), PlayingState())
 
     val tuiThread = new Thread(() => {
       val tui = TUI(controller)
