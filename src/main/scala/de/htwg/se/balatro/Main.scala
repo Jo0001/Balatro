@@ -3,13 +3,14 @@ package de.htwg.se.balatro
 import de.htwg.se.balatro.controller.Controller
 import de.htwg.se.balatro.controller.storageComponent.fileStorageImpl.FileGameStorageStrategy
 import de.htwg.se.balatro.model.gameComponent.gameImpl.Game
+import de.htwg.se.balatro.model.handComponent.handImpl.HandEvaluator
 import de.htwg.se.balatro.view.discordPresenceComponent.discordPresenceImpl.DiscordPresence
 import de.htwg.se.balatro.view.guiComponent.guiImpl.GUI
 import de.htwg.se.balatro.view.tuiComponent.tuiImpl.TUI
 
 object Main {
   def main(args: Array[String]): Unit = {
-    val game = Game.start()
+    val game = Game.start(HandEvaluator())
     val controller = Controller(game, new FileGameStorageStrategy())
 
     val tuiThread = new Thread(() => {

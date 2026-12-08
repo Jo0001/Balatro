@@ -1,8 +1,10 @@
-package de.htwg.se.balatro.model
+package de.htwg.se.balatro.model.handComponent.handImpl
 
-import PokerHandTypes.*
+import de.htwg.se.balatro.model.handComponent.PokerHandTypes.*
+import de.htwg.se.balatro.model.handComponent.{PokerHandTypes, PokerHandsInterface}
+import de.htwg.se.balatro.model.cardComponet.Card
 
-case class PokerHands(hand: PokerHandTypes, validCards: List[Int], sortedCards: List[Card]) {
+case class PokerHands(hand: PokerHandTypes, validCards: List[Int], sortedCards: List[Card]) extends PokerHandsInterface {
   val chips = hand match
     case STRAIGHT_FLUSH => 100
     case FOUR_OF_A_KIND => 60
@@ -44,13 +46,6 @@ case class PokerHands(hand: PokerHandTypes, validCards: List[Int], sortedCards: 
   val chipsTotal: Int = cardValues + chips
   val scoreTotal: Int = chipsTotal * mult
 }
-
-object PokerHands:
-  def apply(cards: List[Card]): PokerHands = {
-    val sorted = cards.sortBy(_.rank.ordinal)
-    val (hand, validCards) = HandEvaluator.evaluate(sorted)
-    PokerHands(hand, validCards, sorted)
-  }
 
 
 

@@ -1,8 +1,11 @@
 package de.htwg.se.balatro.model.gameComponent.gameImpl
 
-import de.htwg.se.balatro.model.BlindType.*
+import de.htwg.se.balatro.model.gameComponent.BlindType.*
 import de.htwg.se.balatro.model.*
-import de.htwg.se.balatro.model.gameComponent.GameInterface
+import de.htwg.se.balatro.model.cardComponet.Card
+import de.htwg.se.balatro.model.gameComponent.{BlindType, GameInterface}
+import de.htwg.se.balatro.model.handComponent.{HandEvaluatorInterface, PokerHandsInterface}
+import de.htwg.se.balatro.model.handComponent.handImpl.PokerHands
 import de.htwg.se.balatro.util.CardSnapshot
 
 import scala.util.{Random, Success, Try}
@@ -44,7 +47,7 @@ case class Game(player: Player = Player(0),
       case Small => (Big, blind.ante)
       case Big => (Boss, blind.ante)
       case Boss => (Small, blind.ante + 1)
-    val newRound = Round.start(Deck(), Blind(nextType, blind.reward + 1, (blind.goal * 1.06).toInt, nextAnte), currentRound.rand)
+    val newRound = Round.start(Deck(), Blind(nextType, blind.reward + 1, (blind.goal * 1.06).toInt, nextAnte), currentRound.evaluator, currentRound.rand)
     copy(player = Player(player.money + blind.reward), currentRound = newRound, roundCounter = roundCounter + 1)
   }
 
@@ -52,7 +55,7 @@ case class Game(player: Player = Player(0),
 
   def blindType: BlindType = currentRound.blind.blindType
 
-  def currentHand: PokerHands = currentRound.currentHand()
+  def currentHand: PokerHandsInterface = currentRound.currentHand()
 
   def goal: Int = currentRound.blind.goal
 
@@ -70,7 +73,7 @@ case class Game(player: Player = Player(0),
 
   def remainingPlays: Int = currentRound.remainingPlays
 
-  def restart: GameInterface = Game.start()
+  def restart: GameInterface = Game.start(currentRound.evaluator)
 
   def reward: Int = currentRound.blind.reward
 
@@ -80,7 +83,7 @@ case class Game(player: Player = Player(0),
 }
 
 object Game:
-  def start(rand: Random = Random): Game =
+  def start(evaluator: HandEvaluatorInterface, rand: Random = Random): Game =
     val deck = Deck()
-    val round = Round.start(deck, Blind(Small, 3, 100, 1), rand)
+    val round = Round.start(deck, Blind(Small, 3, 100, 1), evaluator, rand)
     Game(currentRound = round)

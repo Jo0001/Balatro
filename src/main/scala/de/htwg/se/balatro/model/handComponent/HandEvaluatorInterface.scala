@@ -1,5 +1,7 @@
 package de.htwg.se.balatro.model.handComponent
 
-class HandEvaluatorInterface {
+import de.htwg.se.balatro.model.cardComponet.Card
 
+trait HandEvaluatorInterface {
+  def evaluate(cards: List[Card]): PokerHandsInterface
 }

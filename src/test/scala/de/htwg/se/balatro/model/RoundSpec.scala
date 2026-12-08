@@ -1,7 +1,10 @@
 package de.htwg.se.balatro.model
 
-import BlindType.*
-import de.htwg.se.balatro.model.{Blind, Card, Deck, PokerHands, Round}
+import de.htwg.se.balatro.model.cardComponet.{Card, CardRank}
+import de.htwg.se.balatro.model.gameComponent.BlindType.*
+import de.htwg.se.balatro.model.handComponent.PokerHandTypes
+import de.htwg.se.balatro.model.handComponent.handImpl.PokerHands
+import de.htwg.se.balatro.model.{Blind, Deck, Round}
 import de.htwg.se.balatro.util.CardSymbol
 import de.htwg.se.balatro.util.RoundError
 import org.scalatest.matchers.should.Matchers.*

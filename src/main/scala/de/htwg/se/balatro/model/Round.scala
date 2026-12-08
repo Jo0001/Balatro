@@ -1,11 +1,14 @@
 package de.htwg.se.balatro.model
 
+import de.htwg.se.balatro.model.cardComponet.Card
+import de.htwg.se.balatro.model.handComponent.{HandEvaluatorInterface, PokerHandsInterface}
+import de.htwg.se.balatro.model.handComponent.handImpl.PokerHands
 import de.htwg.se.balatro.util.RoundError
 
 import scala.util.{Failure, Random, Success, Try}
 
 
-case class Round(handcards: List[Card], discardCounter: Int = 0, handCounter: Int = 0, selected: List[Int] = List(), deck: Deck = Deck(), score: Int = 0, blind: Blind, rand: Random = Random, isSortedRank: Boolean = true) {
+case class Round(handcards: List[Card], discardCounter: Int = 0, handCounter: Int = 0, selected: List[Int] = List(),evaluator: HandEvaluatorInterface, deck: Deck = Deck(), score: Int = 0, blind: Blind, rand: Random = Random, isSortedRank: Boolean = true) {
   val maxPlays = 4
   val maxDiscards = 4
 
@@ -17,8 +20,8 @@ case class Round(handcards: List[Card], discardCounter: Int = 0, handCounter: In
 
   def isLost: Boolean = remainingPlays == 0
 
-  def currentHand(): PokerHands =
-    PokerHands(selectedCards(handcards, selected))
+  def currentHand(): PokerHandsInterface =
+    evaluator.evaluate(selectedCards(handcards, selected))
 
 
   def select(indices: List[Int]): Round = {
@@ -39,7 +42,7 @@ case class Round(handcards: List[Card], discardCounter: Int = 0, handCounter: In
     } else if (handCounter >= maxPlays) {
       Failure(RoundError.NoPlaysRemaining)
     } else {
-      val pokerHand = PokerHands(selectedCards(handcards, selected))
+      val pokerHand = evaluator.evaluate(selectedCards(handcards, selected))
       val (newHand, newDeck) = changeHands(handcards, selected)
       Success(this.copy(handCounter = handCounter + 1, selected = List(), handcards = newHand, deck = newDeck, score = score + pokerHand.scoreTotal))
     }
@@ -92,8 +95,8 @@ case class Round(handcards: List[Card], discardCounter: Int = 0, handCounter: In
 }
 
 object Round:
-  def start(deck: Deck, blind: Blind, rand: Random = Random): Round = {
+  def start(deck: Deck, blind: Blind, evaluator: HandEvaluatorInterface, rand: Random = Random): Round = {
     val (handcards, newDeck) = deck.draw(rand, 8)
     val sortedCards = handcards.sortBy(c => (c.rank.ordinal, c.symbol.ordinal))
-    Round(handcards = sortedCards, deck = newDeck, blind = blind, rand = rand)
+    Round(handcards = sortedCards, deck = newDeck, blind = blind, evaluator = evaluator, rand = rand)
   }

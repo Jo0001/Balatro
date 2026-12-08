@@ -15,10 +15,10 @@ class PlayingState extends GameStateInterface {
     case Discard => game.discard().map(next => (next, this))
     case Play =>
       game.play().map { next =>
-        if game.score >= game.goal then
-          if game.isFinalBlind then (next, GameWonState())
+        if next.isRoundWon then
+          if next.isFinalBlind then (next, GameWonState())
           else (next, RoundWonState())
-        else if game.remainingPlays == 0 then (next, GameOverState())
+        else if next.isRoundLost then (next, GameOverState())
         else (next, this)
       }
     case ViewDeck => Success((game, DeckViewState()))

@@ -1,10 +1,11 @@
 
 package de.htwg.se.balatro.controller.stateComponent.stateImpl
 
-import de.htwg.se.balatro.model.BlindType.Small
-import de.htwg.se.balatro.model.CardRank.ACE
+import de.htwg.se.balatro.model.gameComponent.BlindType.Small
+import de.htwg.se.balatro.model.cardComponet.CardRank.ACE
+import de.htwg.se.balatro.model.cardComponet.Card
 import de.htwg.se.balatro.model.gameComponent.gameImpl.Game
-import de.htwg.se.balatro.model.{Blind, Card, Round}
+import de.htwg.se.balatro.model.{Blind, Round}
 import de.htwg.se.balatro.util.Action.{Discard, Play, Restart, Select}
 import de.htwg.se.balatro.util.CardSymbol.DIAMONDS
 import de.htwg.se.balatro.util.Phase.GameOver

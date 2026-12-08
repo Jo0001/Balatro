@@ -10,7 +10,7 @@ import de.htwg.se.balatro.util.*
 
 import scala.util.{Failure, Success}
 
-class Controller(startGame: GameInterface = Game.start(), gameStorage: GameStorageStrategyInterface = new MemoryGameStorageStrategy()) extends Observable {
+class Controller(startGame: GameInterface, gameStorage: GameStorageStrategyInterface = new MemoryGameStorageStrategy()) extends Observable {
   var currentGame: GameInterface = gameStorage.load().getOrElse(startGame)
   var currentState: GameStateInterface = PlayingState()
   var lastError: Option[RoundError] = None

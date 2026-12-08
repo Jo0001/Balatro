@@ -1,6 +1,8 @@
 package de.htwg.se.balatro.model.gameComponent
 
-import de.htwg.se.balatro.model.{BlindType, Card, PokerHands}
+import de.htwg.se.balatro.model.cardComponet.Card
+import de.htwg.se.balatro.model.handComponent.PokerHandsInterface
+import de.htwg.se.balatro.model.handComponent.handImpl.PokerHands
 import de.htwg.se.balatro.util.CardSnapshot
 
 import scala.util.Try
@@ -42,7 +44,7 @@ trait GameInterface {
 
   def remainingDiscards: Int
 
-  def currentHand: PokerHands
+  def currentHand: PokerHandsInterface
 
   def handCards: List[Card]
 

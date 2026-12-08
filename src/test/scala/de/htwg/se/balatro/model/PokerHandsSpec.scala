@@ -1,6 +1,8 @@
 package de.htwg.se.balatro.model
 
-import de.htwg.se.balatro.model.{Card, PokerHands}
+import de.htwg.se.balatro.model.cardComponet.{Card, CardRank}
+import de.htwg.se.balatro.model.handComponent.PokerHandTypes
+import de.htwg.se.balatro.model.handComponent.handImpl.PokerHands
 import de.htwg.se.balatro.util.CardSymbol
 import org.scalatest.matchers.should.Matchers.*
 import org.scalatest.wordspec.AnyWordSpec
