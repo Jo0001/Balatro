@@ -2,8 +2,8 @@ package de.htwg.se.balatro.controller
 
 import de.htwg.se.balatro.controller.stateComponent.stateImpl.{DeckViewState, PlayingState}
 import de.htwg.se.balatro.model.gameComponent.BlindType.Small
-import de.htwg.se.balatro.model.cardComponet.CardRank.ACE
-import de.htwg.se.balatro.model.cardComponet.Card
+import de.htwg.se.balatro.model.cardComponent.CardRank.ACE
+import de.htwg.se.balatro.model.cardComponent.Card
 import de.htwg.se.balatro.model.gameComponent.gameImpl.Game
 import de.htwg.se.balatro.model.{Blind, Round}
 import de.htwg.se.balatro.util.Action.{Back, ViewDeck}

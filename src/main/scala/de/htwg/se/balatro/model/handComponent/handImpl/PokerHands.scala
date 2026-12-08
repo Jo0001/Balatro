@@ -2,7 +2,7 @@ package de.htwg.se.balatro.model.handComponent.handImpl
 
 import de.htwg.se.balatro.model.handComponent.PokerHandTypes.*
 import de.htwg.se.balatro.model.handComponent.{PokerHandTypes, PokerHandsInterface}
-import de.htwg.se.balatro.model.cardComponet.Card
+import de.htwg.se.balatro.model.cardComponent.Card
 
 case class PokerHands(hand: PokerHandTypes, validCards: List[Int], sortedCards: List[Card]) extends PokerHandsInterface {
   val chips = hand match

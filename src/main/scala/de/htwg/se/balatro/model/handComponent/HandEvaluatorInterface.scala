@@ -1,7 +1,7 @@
 package de.htwg.se.balatro.model.handComponent
 
-import de.htwg.se.balatro.model.cardComponet.Card
+import de.htwg.se.balatro.model.cardComponent.Card
 
-trait HandEvaluatorInterface {
+trait HandEvaluatorInterface extends Serializable {
   def evaluate(cards: List[Card]): PokerHandsInterface
 }

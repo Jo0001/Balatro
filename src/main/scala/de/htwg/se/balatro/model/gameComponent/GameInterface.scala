@@ -1,8 +1,7 @@
 package de.htwg.se.balatro.model.gameComponent
 
-import de.htwg.se.balatro.model.cardComponet.Card
+import de.htwg.se.balatro.model.cardComponent.Card
 import de.htwg.se.balatro.model.handComponent.PokerHandsInterface
-import de.htwg.se.balatro.model.handComponent.handImpl.PokerHands
 import de.htwg.se.balatro.util.CardSnapshot
 
 import scala.util.Try

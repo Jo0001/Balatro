@@ -1,8 +1,7 @@
 package de.htwg.se.balatro.model
 
-import de.htwg.se.balatro.model.cardComponet.Card
+import de.htwg.se.balatro.model.cardComponent.Card
 import de.htwg.se.balatro.model.handComponent.{HandEvaluatorInterface, PokerHandsInterface}
-import de.htwg.se.balatro.model.handComponent.handImpl.PokerHands
 import de.htwg.se.balatro.util.RoundError
 
 import scala.util.{Failure, Random, Success, Try}

@@ -1,14 +1,13 @@
 package de.htwg.se.balatro.model.gameComponent.gameImpl
 
-import de.htwg.se.balatro.model.gameComponent.BlindType.*
 import de.htwg.se.balatro.model.*
-import de.htwg.se.balatro.model.cardComponet.Card
+import de.htwg.se.balatro.model.cardComponent.Card
+import de.htwg.se.balatro.model.gameComponent.BlindType.*
 import de.htwg.se.balatro.model.gameComponent.{BlindType, GameInterface}
 import de.htwg.se.balatro.model.handComponent.{HandEvaluatorInterface, PokerHandsInterface}
-import de.htwg.se.balatro.model.handComponent.handImpl.PokerHands
 import de.htwg.se.balatro.util.CardSnapshot
 
-import scala.util.{Random, Success, Try}
+import scala.util.{Random, Try}
 
 case class Game(player: Player = Player(0),
                 currentRound: Round,

@@ -1,7 +1,7 @@
 package de.htwg.se.balatro.view.tuiComponent.tuiImpl
 
 import de.htwg.se.balatro.controller.Controller
-import de.htwg.se.balatro.model.cardComponet.{Card, CardRank}
+import de.htwg.se.balatro.model.cardComponent.{Card, CardRank}
 import de.htwg.se.balatro.model.gameComponent.gameImpl.Game
 import de.htwg.se.balatro.model.Round
 import de.htwg.se.balatro.util.CardColor.*
