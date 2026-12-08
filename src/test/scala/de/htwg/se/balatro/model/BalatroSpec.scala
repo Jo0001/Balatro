@@ -1,6 +1,6 @@
 package de.htwg.se.balatro.model
 
-import de.htwg.se.balatro.model.cardComponent.{Card, CardRank}
+import de.htwg.se.balatro.model.card.{Card, CardRank}
 import de.htwg.se.balatro.util.{CardColor, CardSymbol}
 import org.scalatest.matchers.should.Matchers.*
 import org.scalatest.wordspec.AnyWordSpec

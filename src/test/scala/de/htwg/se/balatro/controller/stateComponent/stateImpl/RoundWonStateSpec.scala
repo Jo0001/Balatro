@@ -1,9 +1,9 @@
 package de.htwg.se.balatro.controller.stateComponent.stateImpl
 
 import de.htwg.se.balatro.model.gameComponent.BlindType.{Big, Boss, Small}
-import de.htwg.se.balatro.model.cardComponent.CardRank.ACE
+import de.htwg.se.balatro.model.card.CardRank.ACE
 import de.htwg.se.balatro.model.*
-import de.htwg.se.balatro.model.cardComponent.Card
+import de.htwg.se.balatro.model.card.Card
 import de.htwg.se.balatro.model.gameComponent.BlindType
 import de.htwg.se.balatro.model.gameComponent.gameImpl.{Blind, Game, Player, Round}
 import de.htwg.se.balatro.util.Action.{Discard, Next, Play, Select}

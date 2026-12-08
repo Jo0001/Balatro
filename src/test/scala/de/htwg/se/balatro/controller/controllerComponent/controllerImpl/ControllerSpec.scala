@@ -3,7 +3,7 @@ package de.htwg.se.balatro.controller.controllerComponent.controllerImpl
 import de.htwg.se.balatro.controller.controllerComponent.controllerImpl.Controller
 import de.htwg.se.balatro.controller.stateComponent.GameStateInterface
 import de.htwg.se.balatro.model.*
-import de.htwg.se.balatro.model.cardComponent.{Card, CardRank}
+import de.htwg.se.balatro.model.card.{Card, CardRank}
 import de.htwg.se.balatro.model.gameComponent.BlindType
 import de.htwg.se.balatro.model.gameComponent.gameImpl.{Blind, Game, Round}
 import de.htwg.se.balatro.util.*

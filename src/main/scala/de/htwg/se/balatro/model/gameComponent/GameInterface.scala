@@ -1,6 +1,6 @@
 package de.htwg.se.balatro.model.gameComponent
 
-import de.htwg.se.balatro.model.cardComponent.Card
+import de.htwg.se.balatro.model.card.Card
 import de.htwg.se.balatro.model.handComponent.PokerHandsInterface
 import de.htwg.se.balatro.util.CardSnapshot
 

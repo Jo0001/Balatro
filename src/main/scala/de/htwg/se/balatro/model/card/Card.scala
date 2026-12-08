@@ -1,4 +1,4 @@
-package de.htwg.se.balatro.model.cardComponent
+package de.htwg.se.balatro.model.card
 
 import de.htwg.se.balatro.util.{CardColor, CardSymbol}
 

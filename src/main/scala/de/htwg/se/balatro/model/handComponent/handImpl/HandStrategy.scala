@@ -1,6 +1,6 @@
 package de.htwg.se.balatro.model.handComponent.handImpl
 
-import de.htwg.se.balatro.model.cardComponent.Card
+import de.htwg.se.balatro.model.card.Card
 import de.htwg.se.balatro.model.handComponent.{HandEvaluatorInterface, PokerHandTypes, PokerHandsInterface}
 
 object HandUtil:

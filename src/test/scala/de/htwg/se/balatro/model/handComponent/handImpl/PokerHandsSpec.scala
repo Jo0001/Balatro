@@ -1,6 +1,6 @@
 package de.htwg.se.balatro.model.handComponent.handImpl
 
-import de.htwg.se.balatro.model.cardComponent.{Card, CardRank}
+import de.htwg.se.balatro.model.card.{Card, CardRank}
 import de.htwg.se.balatro.model.handComponent.PokerHandTypes
 import de.htwg.se.balatro.model.handComponent.handImpl.PokerHands
 import de.htwg.se.balatro.util.CardSymbol

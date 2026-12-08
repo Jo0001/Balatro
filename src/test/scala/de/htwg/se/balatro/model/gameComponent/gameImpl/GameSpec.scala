@@ -1,6 +1,6 @@
 package de.htwg.se.balatro.model.gameComponent.gameImpl
 
-import de.htwg.se.balatro.model.cardComponent.{Card, CardRank}
+import de.htwg.se.balatro.model.card.{Card, CardRank}
 import de.htwg.se.balatro.model.gameComponent.BlindType
 import de.htwg.se.balatro.model.gameComponent.BlindType.*
 import de.htwg.se.balatro.model.gameComponent.gameImpl.{Blind, Deck, Game, Round}
