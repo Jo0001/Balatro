@@ -2,295 +2,282 @@ package de.htwg.se.balatro.controller.controllerComponent.controllerImpl
 
 import de.htwg.se.balatro.controller.controllerComponent.controllerImpl.Controller
 import de.htwg.se.balatro.controller.stateComponent.GameStateInterface
-import de.htwg.se.balatro.model.*
-import de.htwg.se.balatro.model.card.{Card, CardRank}
-import de.htwg.se.balatro.model.gameComponent.BlindType
-import de.htwg.se.balatro.model.gameComponent.gameImpl.{Blind, Game, Round}
+import de.htwg.se.balatro.controller.storageComponent.GameStorageStrategyInterface
 import de.htwg.se.balatro.util.*
-import de.htwg.se.balatro.util.Action.*
+import org.scalamock.scalatest.MockFactory
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
+import de.htwg.se.balatro.util.Observer
+import de.htwg.se.balatro.model.card.{Card, CardRank}
+import de.htwg.se.balatro.model.gameComponent.{BlindType, GameInterface}
+import de.htwg.se.balatro.model.handComponent.{PokerHandTypes, PokerHandsInterface}
 
-import scala.util.{Failure, Random, Try}
 
-class ControllerSpec extends AnyWordSpec with Matchers {
+import scala.util.{Failure, Success, Try}
 
-  private def freshController(): Controller =
-    new Controller(Game.start(new Random(42)))
+class ControllerSpec extends AnyWordSpec with Matchers with MockFactory {
 
   "Controller" should {
 
-    "save the handed over game" in {
-      val game = Game.start(new Random(42))
+    "use the start game if nothing is saved" in {
+      val startGame = mock[GameInterface]
+      val storage = mock[GameStorageStrategyInterface]
+      val state = mock[GameStateInterface]
 
-      val controller = new Controller(game)
+      (storage.load _).expects().returning(Failure(new Exception("no gamestate")))
 
-      controller.currentGame shouldBe game
+      val controller = new Controller(startGame, storage, state)
+
+      controller.currentGame shouldBe startGame
+      controller.currentState shouldBe state
     }
 
-    "select and deselect cards with select()" in {
-      val controller = freshController()
+    "use the saved game if something is saved" in {
+      val startGame = mock[GameInterface]
+      val savedGame = mock[GameInterface]
+      val storage = mock[GameStorageStrategyInterface]
+      val state = mock[GameStateInterface]
 
-      controller.handle(Select(List(0, 2)))
+      (storage.load _).expects().returning(Success(savedGame))
 
-      controller.currentGame.selected.toSet shouldBe
-        Set(0, 2)
+      val controller = new Controller(startGame, storage, state)
 
-      controller.handle(Select(List(0)))
-
-      controller.currentGame.selected.toSet shouldBe
-        Set(2)
+      controller.currentGame shouldBe savedGame
+      controller.currentState shouldBe state
     }
 
-    "discard selected cards with discard()" in {
-      val controller = freshController()
-      controller.handle(Select(List(0, 2)))
-      val before = controller.currentGame
+    "apply the new game and state returned by the state" in {
+      val game = mock[GameInterface]
+      val newGame = mock[GameInterface]
+      val storage = mock[GameStorageStrategyInterface]
+      val state = mock[GameStateInterface]
+      val newState = mock[GameStateInterface]
 
-      controller.handle(Discard)
+      (storage.load _).expects().returning(Failure(new Exception("none")))
+      val controller = new Controller(game, storage, state)
 
-      val after = controller.currentGame
+      (state.handle _).expects(Action.Select(List(0)), game).returning(Success((newGame, newState)))
 
-      after.remainingDiscards shouldBe (before.discardCounter + 1)
-      after.selected shouldBe empty
-      after.handcards.size shouldBe before.handcards.size
-      after.score shouldBe before.score
-      after.handCounter shouldBe before.handCounter
-    }
-
-    "play selected cards with play()" in {
-      val controller = freshController()
-      controller.handle(Select(List(0, 2)))
-      val before = controller.currentGame.currentRound
-      val handScore = before.currentHand().scoreTotal
-
-      controller.handle(Play)
-
-      val after = controller.currentGame.currentRound
-
-      after.handCounter shouldBe (before.handCounter + 1)
-      after.score shouldBe (before.score + handScore)
-      after.selected shouldBe empty
-      after.discardCounter shouldBe before.discardCounter
-    }
-
-    "leave the game in its current state when UnknownCommand is called" in {
-      val controller = freshController()
-      val before = controller.currentGame
-      controller.handle(UnknownCommand)
-      controller.currentGame shouldBe before
-    }
-
-    "Inform Observer one time everytime something changes" in {
-      val actions: List[Action] =
-        List(Select(List(0, 2)), Discard, Play,
-          UnknownCommand)
-
-      actions.foreach { action =>
-        val controller = freshController()
-        var updates = 0
-        var observedGame: Option[Game] = None
-
-        val observer = new Observer {
-          override def update(): Unit = {
-            updates += 1
-            observedGame = Some(controller.currentGame)
-          }
-        }
-
-        controller.add(observer)
-        controller.handle(action)
-
-        updates shouldBe 1
-        observedGame shouldBe Some(controller.currentGame)
-      }
-    }
-
-    "transfer data into Snapshot" in {
-      val controller = freshController()
-      val initial = controller.currentGame
-
-      controller.currentGame = initial.copy(
-        roundCounter = 3,
-        currentRound = initial.currentRound.copy(
-          score = 120,
-          handCounter = 2,
-          discardCounter = 1
-        )
-      )
-
-      val snapshot = controller.gameSnapshot
-      val game = controller.currentGame
-      val round = game.currentRound
-
-      snapshot.score shouldBe round.score
-      snapshot.roundCounter shouldBe game.roundCounter
-      snapshot.hands shouldBe round.remainingPlays
-      snapshot.discards shouldBe round.remainingDiscards
-
-      snapshot.blindName shouldBe round.blind.blindType.toString
-      snapshot.goal shouldBe round.blind.goal
-      snapshot.reward shouldBe round.blind.reward
-      snapshot.ante shouldBe round.blind.ante
-      snapshot.maxAnte shouldBe game.ante
-
-      snapshot.chips shouldBe 0
-      snapshot.multiplier shouldBe 0
-      snapshot.chipsTotal shouldBe 0
-      snapshot.handName shouldBe ""
-    }
-
-    "card information and selection transmitted into snapshot" in {
-      val controller = freshController()
-      controller.handle(Select(List(0, 2)))
-
-      val cards = controller.currentGame.currentRound.handcards
-      val expected = cards.zipWithIndex.map { case (card, index) =>
-        CardSnapshot(
-          selected = Set(0, 2).contains(index),
-          rank = card.rank.toString,
-          color = card.color,
-          symbol = card.symbol
-        )
-      }
-
-      controller.createHandCards() shouldBe expected
-      controller.gameSnapshot.handcards shouldBe expected
-    }
-
-    "format a multi-word hand name" in {
-      val controller = freshController()
-      val game = controller.currentGame
-
-      val cards = List(
-        Card(CardSymbol.SPADES, CardRank.KING),
-        Card(CardSymbol.HEARTS, CardRank.KING),
-        Card(CardSymbol.CLUBS, CardRank.KING)
-      )
-
-      controller.currentGame = game.copy(
-        currentRound = game.currentRound.copy(handcards = cards, selected = List(0, 1, 2))
-      )
-
-      controller.createHandName() shouldBe "Three Of A Kind"
-    }
-
-    "update the game and notify observers when a selection changes" in {
-      val controller = Controller()
-      var updateCount = 0
-      controller.add(new Observer {
-        override def update(): Unit = updateCount += 1
-      })
-
-      controller.handle(Select(List(1)))
-      updateCount shouldBe 1
-    }
-
-    "undo, redo, restart and provide a snapshot" in {
-      val controller = Controller(Game.start(new Random(42)))
-
-      controller.handle(Select(List(0)))
-      val before = controller.currentGame
-
-      controller.handle(Discard) // case _ -> doStep
-      val after = controller.currentGame
-      after should not be before
-
-      controller.handle(Undo) // undoStep
-      controller.currentGame shouldBe before
-
-      controller.handle(Redo) // redoStep
-      controller.currentGame shouldBe after
-
-      controller.handle(Restart) // applyDirectly + clear
-
-      val snapshot = controller.gameSnapshot // gameSnapshot + createHandCards
-      snapshot.phase shouldBe Phase.Playing
-      snapshot.handcards.size shouldBe 8
-    }
-  }
-
-  class FailingState(error: Throwable) extends GameStateInterface {
-    def phase: Phase = Phase.Playing
-
-    def handle(action: Action, game: Game): Try[(Game, GameStateInterface)] = Failure(error)
-  }
-
-  "Controller error handling" should {
-
-    "store a RoundError in lastError instead of throwing" in {
-      val controller = new Controller()
-      controller.currentState = FailingState(RoundError.NoCardsSelected)
 
       controller.handle(Action.Select(List(0)))
 
+      controller.currentGame shouldBe newGame
+      controller.currentState shouldBe newState
+      controller.lastError shouldBe None
+    }
+
+    "store a RoundError from the state in lastError" in {
+      val game = mock[GameInterface]
+      val storage = mock[GameStorageStrategyInterface]
+      val state = mock[GameStateInterface]
+
+      (storage.load _).expects().returning(Failure(new Exception("none")))
+      val controller = new Controller(game, storage, state)
+
+      (state.handle _).expects(Action.Select(List(0)), game).returning(Failure(RoundError.NoCardsSelected))
+
+
+      controller.handle(Action.Select(List(0)))
+
+      controller.currentGame shouldBe game
+      controller.currentState shouldBe state
       controller.lastError shouldBe Some(RoundError.NoCardsSelected)
     }
 
-    "rethrow unexpected failures that are not a RoundError" in {
-      val controller = new Controller()
-      val boom = new RuntimeException("unexpected failure")
-      controller.currentState = FailingState(boom)
+    "rethrow errors that are not a RoundError" in {
+      val game = mock[GameInterface]
+      val storage = mock[GameStorageStrategyInterface]
+      val state = mock[GameStateInterface]
 
-      val thrown = intercept[RuntimeException] {
+      (storage.load _).expects().returning(Failure(new Exception("none")))
+      val controller = new Controller(game, storage, state)
+
+      (state.handle _).expects(Action.Select(List(0)), game).returning(Failure(new RuntimeException("boom")))
+
+      assertThrows[RuntimeException] {
         controller.handle(Action.Select(List(0)))
       }
-      thrown shouldBe boom
-    }
-  }
-
-
-  "Controller exit" should {
-
-    "call exit(false) when Action.Exit is handled" in {
-      var capturedFake: Option[Boolean] = None
-
-      val controller = new Controller() {
-        override def exit(fake: Boolean): Unit = {
-          capturedFake = Some(fake)
-        }
-      }
-      controller.handle(Action.Exit)
-      capturedFake shouldBe Some(false)
     }
 
-    "exit() not kill the testrun" in {
-      val alive = true
-      val controller = new Controller()
-      controller.exit(true)
-      alive shouldBe true
-    }
-  }
+    "undo and redo a Discard" in {
+      val game = mock[GameInterface]
+      val newGame = mock[GameInterface]
+      val storage = mock[GameStorageStrategyInterface]
+      val state = mock[GameStateInterface]
+      val newState = mock[GameStateInterface]
 
-  "A Controller" should {
-    def winningGame(blind: Blind): Game =
-      Game(currentRound = Round(
-        handcards = List(
-          Card(CardSymbol.SPADES, CardRank.ACE),
-          Card(CardSymbol.HEARTS, CardRank.ACE),
-          Card(CardSymbol.CLUBS, CardRank.TWO),
-          Card(CardSymbol.DIAMONDS, CardRank.FIVE),
-          Card(CardSymbol.SPADES, CardRank.SEVEN),
-          Card(CardSymbol.HEARTS, CardRank.NINE),
-          Card(CardSymbol.CLUBS, CardRank.JACK),
-          Card(CardSymbol.DIAMONDS, CardRank.KING)),
-        selected = List(0, 1),
-        blind = blind,
-        rand = new Random(1)))
+      (storage.load _).expects().returning(Failure(new Exception("none")))
+      val controller = new Controller(game, storage, state)
 
-    "reach the GameWon phase after beating the final boss and support undo and restart" in {
-      val controller = Controller(winningGame(Blind(BlindType.Boss, 10, 1, 8)))
+      (state.handle _).expects(Action.Discard, game)
+        .returning(Success((newGame, newState)))
 
-      controller.handle(Action.Play)
-      controller.gameSnapshot.phase shouldBe Phase.GameWon
+      controller.handle(Action.Discard)
+      controller.currentGame shouldBe newGame
+      controller.currentState shouldBe newState
 
       controller.handle(Action.Undo)
-      controller.gameSnapshot.phase shouldBe Phase.Playing
+      controller.currentGame shouldBe game
+      controller.currentState shouldBe state
 
       controller.handle(Action.Redo)
+      controller.currentGame shouldBe newGame
+      controller.currentState shouldBe newState
+    }
+
+    "notify observers after handle" in {
+      val game = mock[GameInterface]
+      val storage = mock[GameStorageStrategyInterface]
+      val state = mock[GameStateInterface]
+      val observer = mock[Observer]
+
+      (storage.load _).expects().returning(Failure(new Exception("none")))
+      val controller = new Controller(game, storage, state)
+
+      controller.add(observer)
+
+      (state.handle _).expects(Action.Select(List(0)), game)
+        .returning(Success((game, state)))
+      (observer.update _).expects().once()
+
+      controller.handle(Action.Select(List(0)))
+    }
+
+    "save the current game on exit" in {
+      val game = mock[GameInterface]
+      val storage = mock[GameStorageStrategyInterface]
+      val state = mock[GameStateInterface]
+
+      (storage.load _).expects().returning(Failure(new Exception("none")))
+      val controller = new Controller(game, storage, state)
+
+      (storage.save _).expects(game).returning(Success(()))
+
+      controller.exit(true)
+    }
+
+    "call exit (false) when Action.Exit is handled" in {
+    val game = mock[GameInterface]
+    val storage = mock[GameStorageStrategyInterface]
+    val state = mock[GameStateInterface]
+
+    (storage.load _).expects().returning(Failure(new Exception("none")))
+
+    val exitCalls = scala.collection.mutable.ListBuffer.empty[Boolean]
+    val controller = new Controller(game, storage, state) {
+      override def exit(fake: Boolean): Unit = {
+        exitCalls += fake
+        ()
+      }
+    }
+
+    controller.handle(Action.Exit)
+
+    exitCalls.toList shouldBe List(false)
+  }
+
+    "clear the undo history on Restart" in {
+      val game = mock[GameInterface]
+      val newGame = mock[GameInterface]
+      val freshGame = mock[GameInterface]
+      val storage = mock[GameStorageStrategyInterface]
+      val state = mock[GameStateInterface]
+      val newState = mock[GameStateInterface]
+      val freshState = mock[GameStateInterface]
+
+      (storage.load _).expects().returning(Failure(new Exception("none")))
+      val controller = new Controller(game, storage, state)
+
+      (state.handle _).expects(Action.Discard, game)
+        .returning(Success((newGame, newState)))
+      (newState.handle _).expects(Action.Restart, newGame)
+        .returning(Success((freshGame, freshState)))
+
+      controller.handle(Action.Discard)
       controller.handle(Action.Restart)
-      controller.gameSnapshot.phase shouldBe Phase.Playing
-      controller.gameSnapshot.roundCounter shouldBe 1
+      controller.handle(Action.Undo)
+
+      controller.currentGame shouldBe freshGame
+      controller.currentState shouldBe freshState
+    }
+
+    "store a RoundError from a Play and keep game and state" in {
+      val game = mock[GameInterface]
+      val storage = mock[GameStorageStrategyInterface]
+      val state = mock[GameStateInterface]
+
+      (storage.load _).expects().returning(Failure(new Exception("none")))
+      val controller = new Controller(game, storage, state)
+
+      (state.handle _).expects(Action.Play, game)
+        .returning(Failure(RoundError.NoCardsSelected))
+
+      controller.handle(Action.Play)
+
+      controller.currentGame shouldBe game
+      controller.currentState shouldBe state
+      controller.lastError shouldBe Some(RoundError.NoCardsSelected)
+    }
+
+    "build a GameSnapshot from the current game" in {
+      val game = mock[GameInterface]
+      val hand = mock[PokerHandsInterface]
+      val storage = mock[GameStorageStrategyInterface]
+      val state = mock[GameStateInterface]
+
+      (storage.load _).expects().returning(Failure(new Exception("none")))
+      (state.phase _).expects().returning(Phase.Playing).anyNumberOfTimes()
+
+      (game.blindType _).expects().returning(BlindType.Small).anyNumberOfTimes()
+      (game.score _).expects().returning(50).anyNumberOfTimes()
+      (game.goal _).expects().returning(100).anyNumberOfTimes()
+      (game.reward _).expects().returning(3).anyNumberOfTimes()
+      (game.blindAnte _).expects().returning(1).anyNumberOfTimes()
+      (game.maxAnte _).expects().returning(8).anyNumberOfTimes()
+      (game.roundCounter _).expects().returning(2).anyNumberOfTimes()
+      (game.remainingPlays _).expects().returning(4).anyNumberOfTimes()
+      (game.remainingDiscards _).expects().returning(3).anyNumberOfTimes()
+      (game.money _).expects().returning(7).anyNumberOfTimes()
+      (game.selected _).expects().returning(List(0)).anyNumberOfTimes()
+      (game.handCards _).expects()
+        .returning(List(Card(CardSymbol.SPADES, CardRank.ACE))).anyNumberOfTimes()
+      (game.cardAvailable _).expects().returning(List()).anyNumberOfTimes()
+      (game.currentHand _).expects().returning(hand).anyNumberOfTimes()
+
+      (hand.hand _).expects().returning(PokerHandTypes.THREE_OF_A_KIND).anyNumberOfTimes()
+      (hand.chips _).expects().returning(30).anyNumberOfTimes()
+      (hand.mult _).expects().returning(3).anyNumberOfTimes()
+      (hand.chipsTotal _).expects().returning(41).anyNumberOfTimes()
+
+      val snap = new Controller(game, storage, state).gameSnapshot()
+
+      snap.blindName shouldBe "Small"
+      snap.score shouldBe 50
+      snap.goal shouldBe 100
+      snap.money shouldBe 7
+      snap.chips shouldBe 30
+      snap.multiplier shouldBe 3
+      snap.chipsTotal shouldBe 41
+      snap.handName shouldBe "Three Of A Kind"
+      snap.phase shouldBe Phase.Playing
+      snap.lastError shouldBe None
+      snap.handcards shouldBe List(
+        CardSnapshot(true, "ACE", CardColor.BLACK, CardSymbol.SPADES))
+    }
+
+    "return an empty hand name for EMPTY" in {
+      val game = mock[GameInterface]
+      val hand = mock[PokerHandsInterface]
+      val storage = mock[GameStorageStrategyInterface]
+      val state = mock[GameStateInterface]
+
+      (storage.load _).expects().returning(Failure(new Exception("none")))
+      val controller = new Controller(game, storage, state)
+
+      (game.currentHand _).expects().returning(hand).once()
+      (hand.hand _).expects().returning(PokerHandTypes.EMPTY).once()
+
+      controller.createHandName() shouldBe ""
     }
   }
 }

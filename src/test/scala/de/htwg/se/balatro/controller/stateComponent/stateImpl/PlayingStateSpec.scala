@@ -15,7 +15,7 @@ class PlayingStateSpec extends AnyWordSpec with Matchers with MockFactory {
   "PlayingState" should {
     "have its phase on Playing" in {
       val state = PlayingState()
-      state.phase shouldBe Phase.Playing
+      state.phase() shouldBe Phase.Playing
     }
 
 
@@ -31,7 +31,7 @@ class PlayingStateSpec extends AnyWordSpec with Matchers with MockFactory {
       val (resGame, resState) = state.handle(Action.Play, game).get
 
       resGame shouldBe next
-      resState.phase shouldBe Phase.RoundWon
+      resState.phase() shouldBe Phase.RoundWon
     }
 
     "transition to GameWonState when the round is won and the Blind is final" in {
@@ -46,7 +46,7 @@ class PlayingStateSpec extends AnyWordSpec with Matchers with MockFactory {
       val (resGame, resState) = state.handle(Action.Play, game).get
 
       resGame shouldBe next
-      resState.phase shouldBe Phase.GameWon
+      resState.phase() shouldBe Phase.GameWon
     }
 
     "transition to GameOverState when the round is lost" in {
@@ -61,7 +61,7 @@ class PlayingStateSpec extends AnyWordSpec with Matchers with MockFactory {
       val (resGame, resState) = state.handle(Action.Play, game).get
 
       resGame shouldBe next
-      resState.phase shouldBe Phase.GameOver
+      resState.phase() shouldBe Phase.GameOver
     }
 
 
@@ -119,7 +119,7 @@ class PlayingStateSpec extends AnyWordSpec with Matchers with MockFactory {
       val (newGame, newState) = state.handle(Action.ViewDeck, game).get
 
       newGame shouldBe game
-      newState.phase shouldBe Phase.DeckView
+      newState.phase() shouldBe Phase.DeckView
     }
 
     "sort the hand by rank on SortRank and stay in playing" in {
@@ -144,6 +144,18 @@ class PlayingStateSpec extends AnyWordSpec with Matchers with MockFactory {
 
       resGame shouldBe newGame
       resState shouldBe state
+    }
+
+    List(Action.Next, Action.Restart, Action.Back, Action.UnknownCommand).foreach { action =>
+      s"ignore $action and stay in PlayingState" in {
+        val state = PlayingState()
+        val game = mock[GameInterface]
+
+        val (resGame, resState) = state.handle(action, game).get
+
+        resGame shouldBe game
+        resState shouldBe state
+      }
     }
   }
 }

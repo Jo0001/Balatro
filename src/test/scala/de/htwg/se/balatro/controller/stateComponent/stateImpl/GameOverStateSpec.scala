@@ -13,7 +13,7 @@ class GameOverStateSpec extends AnyWordSpec with Matchers with MockFactory {
   "GameOverState" should {
     "have its phase on GameOver" in {
       val state = GameOverState()
-      state.phase shouldBe Phase.GameOver
+      state.phase() shouldBe Phase.GameOver
     }
 
     List(Action.Play, Action.Discard, Action.Select(List(0))).foreach { action =>
@@ -36,7 +36,7 @@ class GameOverStateSpec extends AnyWordSpec with Matchers with MockFactory {
 
       val (resultGame, resultState) = state.handle(Action.Restart, game).get
       resultGame shouldBe newGame
-      resultState.phase shouldBe Phase.Playing
+      resultState.phase() shouldBe Phase.Playing
     }
   }
 }

@@ -16,24 +16,24 @@ class Controller(startGame: GameInterface,
   var lastError: Option[RoundError] = None
   private val undoManager = UndoManager()
 
-  def gameSnapshot: GameSnapshot = GameSnapshot(
-    blindName = currentGame.blindType.toString,
-    score = currentGame.score,
-    goal = currentGame.goal,
-    reward = currentGame.reward,
-    ante = currentGame.blindAnte,
-    maxAnte = currentGame.maxAnte,
-    roundCounter = currentGame.roundCounter,
-    hands = currentGame.remainingPlays,
-    discards = currentGame.remainingDiscards,
-    chips = currentGame.currentHand.chips,
-    multiplier = currentGame.currentHand.mult,
-    chipsTotal = currentGame.currentHand.chipsTotal,
+  def gameSnapshot(): GameSnapshot = GameSnapshot(
+    blindName = currentGame.blindType().toString,
+    score = currentGame.score(),
+    goal = currentGame.goal(),
+    reward = currentGame.reward(),
+    ante = currentGame.blindAnte(),
+    maxAnte = currentGame.maxAnte(),
+    roundCounter = currentGame.roundCounter(),
+    hands = currentGame.remainingPlays(),
+    discards = currentGame.remainingDiscards(),
+    chips = currentGame.currentHand().chips(),
+    multiplier = currentGame.currentHand().mult(),
+    chipsTotal = currentGame.currentHand().chipsTotal(),
     handName = createHandName(),
     handcards = createHandCards(),
-    phase = currentState.phase,
+    phase = currentState.phase(),
     lastError = lastError,
-    money = currentGame.money,
+    money = currentGame.money(),
     deckView = currentGame.cardAvailable(),
   )
 
@@ -70,13 +70,13 @@ class Controller(startGame: GameInterface,
   }
 
   def createHandCards(): List[CardSnapshot] = {
-    currentGame.handCards.zipWithIndex.map { (card, index) =>
-      CardSnapshot(selected = currentGame.selected.contains(index), rank = card.rank.toString, symbol = card.symbol, color = card.color)
+    currentGame.handCards().zipWithIndex.map { (card, index) =>
+      CardSnapshot(selected = currentGame.selected().contains(index), rank = card.rank.toString, symbol = card.symbol, color = card.color)
     }
   }
 
   def createHandName(): String = {
-    val hand = currentGame.currentHand.hand.toString
+    val hand = currentGame.currentHand().hand().toString
     if (hand == "EMPTY") "" else hand.toLowerCase.split("_").map(_.capitalize).mkString(" ")
   }
 

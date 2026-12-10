@@ -8,7 +8,7 @@ import de.htwg.se.balatro.util.{Action, Phase}
 import scala.util.{Success, Try}
 
 class RoundWonState extends GameStateInterface {
-  def phase: Phase = Phase.RoundWon
+  def phase(): Phase = Phase.RoundWon
 
   def handle(action: Action, game: GameInterface): Try[(GameInterface, GameStateInterface)] = action match {
     case Next => Success((game.nextRound(), PlayingState()))

@@ -11,7 +11,7 @@ class DeckViewSpec extends AnyWordSpec with Matchers with MockFactory {
   "DeckViewState" should {
     "have its phase on DeckView" in {
       val state = DeckViewState()
-      state.phase shouldBe Phase.DeckView
+      state.phase() shouldBe Phase.DeckView
     }
   }
 
@@ -32,7 +32,7 @@ class DeckViewSpec extends AnyWordSpec with Matchers with MockFactory {
       
       val (newGame, newState) = state.handle(Action.Back, game).get
       newGame shouldBe game
-      newState.phase shouldBe Phase.Playing
+      newState.phase() shouldBe Phase.Playing
     }
   }
 }

@@ -25,31 +25,31 @@ trait GameInterface {
 
   def isFinalBlind(): Boolean
 
-  def blindType: BlindType
+  def blindType(): BlindType
 
-  def score: Int
+  def score(): Int
 
-  def goal: Int
+  def goal(): Int
 
-  def reward: Int
+  def reward(): Int
 
-  def blindAnte: Int
+  def blindAnte(): Int
 
-  def maxAnte: Int
+  def maxAnte(): Int
 
-  def roundCounter: Int
+  def roundCounter(): Int
 
-  def remainingPlays: Int
+  def remainingPlays(): Int
 
-  def remainingDiscards: Int
+  def remainingDiscards(): Int
 
-  def currentHand: PokerHandsInterface
+  def currentHand(): PokerHandsInterface
 
-  def handCards: List[Card]
+  def handCards(): List[Card]
 
-  def selected: List[Int]
+  def selected(): List[Int]
 
-  def money: Int
+  def money(): Int
 
   def cardAvailable(): List[(CardSnapshot, Int)]
 }

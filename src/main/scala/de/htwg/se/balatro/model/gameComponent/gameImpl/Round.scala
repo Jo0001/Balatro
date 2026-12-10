@@ -43,7 +43,7 @@ case class Round(handcards: List[Card], discardCounter: Int = 0, handCounter: In
     } else {
       val pokerHand = evaluator.evaluate(selectedCards(handcards, selected))
       val (newHand, newDeck) = changeHands(handcards, selected)
-      Success(this.copy(handCounter = handCounter + 1, selected = List(), handcards = newHand, deck = newDeck, score = score + pokerHand.scoreTotal))
+      Success(this.copy(handCounter = handCounter + 1, selected = List(), handcards = newHand, deck = newDeck, score = score + pokerHand.scoreTotal()))
     }
   }
 

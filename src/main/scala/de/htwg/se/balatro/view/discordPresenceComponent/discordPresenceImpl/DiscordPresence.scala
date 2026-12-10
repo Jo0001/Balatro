@@ -41,7 +41,7 @@ class DiscordPresence(controller: ControllerInterface) extends DiscordPresenceIn
     }
 
   def update(): Unit = {
-    val snap = controller.gameSnapshot
+    val snap = controller.gameSnapshot()
     val presence = DiscordRichPresence.builder()
       .details(s"Round ${snap.roundCounter}")
       .state(s"Ante ${snap.ante}/${snap.maxAnte}")

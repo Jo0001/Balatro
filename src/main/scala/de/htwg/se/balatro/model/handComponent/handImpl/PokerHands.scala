@@ -4,8 +4,9 @@ import de.htwg.se.balatro.model.handComponent.PokerHandTypes.*
 import de.htwg.se.balatro.model.handComponent.{PokerHandTypes, PokerHandsInterface}
 import de.htwg.se.balatro.model.card.Card
 
-case class PokerHands(hand: PokerHandTypes, validCards: List[Int], sortedCards: List[Card]) extends PokerHandsInterface {
-  val chips = hand match
+case class PokerHands(handType: PokerHandTypes, validCards: List[Int], sortedCards: List[Card]) extends PokerHandsInterface {
+  def hand(): PokerHandTypes = handType
+  def chips(): Int = handType match
     case STRAIGHT_FLUSH => 100
     case FOUR_OF_A_KIND => 60
     case FULL_HOUSE => 40
@@ -17,7 +18,7 @@ case class PokerHands(hand: PokerHandTypes, validCards: List[Int], sortedCards: 
     case HIGH_CARD => 5
     case EMPTY => 0
 
-  val mult = hand match
+  def mult(): Int = handType match
     case STRAIGHT_FLUSH => 8
     case FOUR_OF_A_KIND => 7
     case FULL_HOUSE => 4
@@ -29,7 +30,7 @@ case class PokerHands(hand: PokerHandTypes, validCards: List[Int], sortedCards: 
     case HIGH_CARD => 1
     case EMPTY => 0
 
-  val name = hand match
+  val name = handType match
     case STRAIGHT_FLUSH => "Straight Flush"
     case FOUR_OF_A_KIND => "Four of a kind"
     case FULL_HOUSE => "Full House"
@@ -43,8 +44,8 @@ case class PokerHands(hand: PokerHandTypes, validCards: List[Int], sortedCards: 
 
   val cardValues = validCards.map(i => sortedCards(i).value).sum
 
-  val chipsTotal: Int = cardValues + chips
-  val scoreTotal: Int = chipsTotal * mult
+  def chipsTotal(): Int = cardValues + chips()
+  def scoreTotal(): Int = chipsTotal() * mult()
 }
 
 

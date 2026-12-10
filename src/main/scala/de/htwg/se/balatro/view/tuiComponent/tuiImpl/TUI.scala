@@ -81,7 +81,7 @@ class TUI(controller: ControllerInterface) extends TUIInterface with Observer {
     s"${Console.GREEN}You have won the game! Congratulations!${Console.RESET} Start a new run with the 'restart' command"
     
   def createDeckView(): String =
-    val snap = controller.gameSnapshot
+    val snap = controller.gameSnapshot()
     val karten = snap.deckView
       .map { case (card, available) =>
         val t = s"${createCardRender(card)}"
@@ -129,7 +129,7 @@ class TUI(controller: ControllerInterface) extends TUIInterface with Observer {
   // $COVERAGE-OFF$
   @SuppressWarnings(Array("stryker4s.mutation.StringLiteral"))
   override def update(): Unit = {
-    println(createRender(controller.gameSnapshot))
+    println(createRender(controller.gameSnapshot()))
     print(">")
   }
 

@@ -8,7 +8,7 @@ import de.htwg.se.balatro.util.{Action, Phase}
 import scala.util.{Success, Try}
 
 class DeckViewState extends GameStateInterface {
-  def phase: Phase = Phase.DeckView
+  def phase(): Phase = Phase.DeckView
 
   def handle(action: Action, game: GameInterface): Try[(GameInterface, GameStateInterface)] = action match {
     case Back => Success((game, PlayingState()))

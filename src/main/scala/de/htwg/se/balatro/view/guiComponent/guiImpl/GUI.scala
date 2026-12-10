@@ -284,7 +284,7 @@ class GUI(controller: ControllerInterface) extends GUIInterface with JFXApp3 wit
   }
 
   def openSecondWindow(): Unit = {
-    val snap = controller.gameSnapshot
+    val snap = controller.gameSnapshot()
     val returnButton = new Button("Back") {
       id = "backButton"
       maxWidth = Double.MaxValue
@@ -415,7 +415,7 @@ class GUI(controller: ControllerInterface) extends GUIInterface with JFXApp3 wit
       }
 
     Platform.runLater {
-      val snap = controller.gameSnapshot
+      val snap = controller.gameSnapshot()
       blindLabel.text = s"${snap.blindName} Blind"
       blindLabel.styleClass.removeIf(c => c.toLowerCase.contains("blind-"))
       blindLabel.styleClass.add(s"blind-${snap.blindName.toLowerCase()}")

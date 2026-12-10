@@ -6,6 +6,6 @@ import de.htwg.se.balatro.util.*
 import scala.util.Try
 
 trait GameStateInterface {
-  def phase: Phase
+  def phase(): Phase
   def handle(action: Action, game: GameInterface): Try[(GameInterface, GameStateInterface)]
 }
