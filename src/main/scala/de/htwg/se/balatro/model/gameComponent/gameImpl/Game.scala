@@ -36,7 +36,7 @@ case class Game(player: Player = Player(0),
       c <- sortedFullDeck
     } yield (CardSnapshot(false, c.rank.toString, c.color, c.symbol), if currentRound.deck.deck.contains(c) then 1 else 0)
 
-  def isFinalBlind: Boolean =
+  def isFinalBlind(): Boolean =
     currentRound.blind.blindType == Boss && currentRound.blind.ante >= ante
 
   def nextRound(): Game = {
@@ -59,9 +59,9 @@ case class Game(player: Player = Player(0),
 
   def handCards: List[Card] = currentRound.handcards
 
-  def isRoundLost: Boolean = currentRound.isLost
+  def isRoundLost(): Boolean = currentRound.isLost
 
-  def isRoundWon: Boolean = currentRound.isWon
+  def isRoundWon(): Boolean = currentRound.isWon
 
   def maxAnte: Int = ante
 
@@ -71,7 +71,7 @@ case class Game(player: Player = Player(0),
 
   def remainingPlays: Int = currentRound.remainingPlays
 
-  def restart: GameInterface = Game.start(currentRound.evaluator)
+  def restart(): GameInterface = Game.start(currentRound.evaluator)
 
   def reward: Int = currentRound.blind.reward
 

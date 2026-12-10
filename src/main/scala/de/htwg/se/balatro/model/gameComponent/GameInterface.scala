@@ -17,13 +17,13 @@ trait GameInterface {
 
   def nextRound(): GameInterface
 
-  def restart: GameInterface
+  def restart(): GameInterface
 
-  def isRoundWon: Boolean
+  def isRoundWon(): Boolean
 
-  def isRoundLost: Boolean
+  def isRoundLost(): Boolean
 
-  def isFinalBlind: Boolean
+  def isFinalBlind(): Boolean
 
   def blindType: BlindType
 

@@ -1,127 +1,149 @@
 package de.htwg.se.balatro.controller.stateComponent.stateImpl
 
-import de.htwg.se.balatro.model.*
-import de.htwg.se.balatro.model.gameComponent.BlindType.Small
-import de.htwg.se.balatro.model.card.CardRank.ACE
-import de.htwg.se.balatro.model.card.{Card, CardRank}
-import de.htwg.se.balatro.model.gameComponent.BlindType
-import de.htwg.se.balatro.model.gameComponent.gameImpl.{Blind, Game, Round}
-import de.htwg.se.balatro.util.*
-import de.htwg.se.balatro.util.Action.{Play, ViewDeck}
-import de.htwg.se.balatro.util.CardSymbol.DIAMONDS
-import de.htwg.se.balatro.util.Phase.*
-import org.scalatest.matchers.must.Matchers.be
-import org.scalatest.matchers.should.Matchers.{a, should, shouldBe}
+import org.scalamock.scalatest.MockFactory
+import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
+import de.htwg.se.balatro.model.gameComponent.GameInterface
+import de.htwg.se.balatro.util.Action
+import de.htwg.se.balatro.util.Phase
+import de.htwg.se.balatro.util.RoundError
+import scala.util.Success
+import scala.util.Failure
 
-import scala.util.Random
 
-class PlayingStateSpec extends AnyWordSpec {
+class PlayingStateSpec extends AnyWordSpec with Matchers with MockFactory {
   "PlayingState" should {
-    val state = PlayingState()
     "have its phase on Playing" in {
-      state.phase should be(Playing)
-    }
-  }
-  "PlayingState" should {
-    val state = PlayingState()
-    val round = Round(handcards = List(Card(DIAMONDS, ACE)), blind = Blind(Small, reward = 3, goal = 100, ante = 1), handCounter = 3, selected = List(0))
-    val game = Game(currentRound = round)
-    "transition to game over if remaining plays == 0" in {
-      state.handle(Play, game).get._2 shouldBe a[GameOverState]
-    }
-  }
-  "PlayingState" should {
-    val state = PlayingState()
-    val round = Round(handcards = List(Card(DIAMONDS, ACE)), blind = Blind(Small, reward = 3, goal = 1, ante = 1), selected = List(0))
-    val game = Game(currentRound = round)
-    "transition to round won if the score is reached" in {
-      state.handle(Play, game).get._2 shouldBe a[RoundWonState]
-    }
-  }
-  "PlayingState" should {
-    "transition to round won if the score equals the goal exactly" in {
       val state = PlayingState()
-      val round = Round(handcards = List(Card(DIAMONDS, ACE)), blind = Blind(Small, reward = 3, goal = 1000, ante = 1), selected = List(0))
-      val exactGoal = Game(currentRound = round).play().get.currentRound.score
-      val game = Game(currentRound = round.copy(blind = round.blind.copy(goal = exactGoal)))
-      state.handle(Play, game).get._2 shouldBe a[RoundWonState]
+      state.phase shouldBe Phase.Playing
     }
-  }
-  "PlayingState" should {
-    val state = PlayingState()
-    val round = Round(handcards = List(Card(DIAMONDS, ACE)), blind = Blind(Small, reward = 3, goal = 1000, ante = 1), selected = List(0))
-    val game = Game(currentRound = round)
-    "stay in playing if the goal is not reached and plays remain" in {
-      state.handle(Play, game).get._2 shouldBe state
-    }
-  }
 
-  "PlayingState" should {
-    val state = PlayingState()
-    val round = Round(handcards = List(Card(DIAMONDS, ACE)), blind = Blind(Small, reward = 3, goal = 1000, ante = 1), selected = List(0))
-    val game = Game(currentRound = round)
+
+    "transition to RoundWonState when the round is won" in {
+      val state = PlayingState()
+      val game = mock[GameInterface]
+      val next = mock[GameInterface]
+
+      (game.play _).expects().returning(Success(next))
+      (next.isRoundWon _).expects().returning(true)
+      (next.isFinalBlind _).expects().returning(false)
+
+      val (resGame, resState) = state.handle(Action.Play, game).get
+
+      resGame shouldBe next
+      resState.phase shouldBe Phase.RoundWon
+    }
+
+    "transition to GameWonState when the round is won and the Blind is final" in {
+      val state = PlayingState()
+      val game = mock[GameInterface]
+      val next = mock[GameInterface]
+
+      (game.play _).expects().returning(Success(next))
+      (next.isRoundWon _).expects().returning(true)
+      (next.isFinalBlind _).expects().returning(true)
+
+      val (resGame, resState) = state.handle(Action.Play, game).get
+
+      resGame shouldBe next
+      resState.phase shouldBe Phase.GameWon
+    }
+
+    "transition to GameOverState when the round is lost" in {
+      val state = PlayingState()
+      val game = mock[GameInterface]
+      val next = mock[GameInterface]
+
+      (game.play _).expects().returning(Success(next))
+      (next.isRoundWon _).expects().returning(false)
+      (next.isRoundLost _).expects().returning(true)
+
+      val (resGame, resState) = state.handle(Action.Play, game).get
+
+      resGame shouldBe next
+      resState.phase shouldBe Phase.GameOver
+    }
+
+
+    "stay in playing state when the round/ game is neither won or lost" in {
+      val state = PlayingState()
+      val game = mock[GameInterface]
+      val next = mock[GameInterface]
+
+      (game.play _).expects().returning(Success(next))
+      (next.isRoundWon _).expects().returning(false)
+      (next.isRoundLost _).expects().returning(false)
+
+      val (resGame, resState) = state.handle(Action.Play, game).get
+
+      resGame shouldBe next
+      resState shouldBe state
+    }
+
+    "show Error while playing" in {
+      val state = PlayingState()
+      val game = mock[GameInterface]
+
+      (game.play _).expects().returning(Failure(RoundError.NoCardsSelected))
+
+      state.handle(Action.Play, game).failed.get shouldBe RoundError.NoCardsSelected
+    }
+
+    "stay in playing if action is select" in {
+      val state = PlayingState()
+      val game = mock[GameInterface]
+      val newGame = mock[GameInterface]
+
+      (game.select _).expects(List(0,2)).returning(newGame)
+      val (resGame, resState) = state.handle(Action.Select(List(0,2)), game).get
+
+      resGame shouldBe newGame
+      resState shouldBe state
+    }
+
+    "stay in playing if action is discard" in {
+      val state = PlayingState()
+      val game = mock[GameInterface]
+      val newGame = mock[GameInterface]
+
+      (game.discard _).expects().returning(Success(newGame))
+      val (resGame, resState) = state.handle(Action.Discard, game).get
+
+      resGame shouldBe newGame
+      resState shouldBe state
+    }
+
     "switch to DeckView on command" in {
-      state.handle(ViewDeck, game).get._2.phase shouldBe DeckView
-    }
-  }
+      val state = PlayingState()
+      val game = mock[GameInterface]
+      val (newGame, newState) = state.handle(Action.ViewDeck, game).get
 
-  "PlayingState" should {
-    val state = PlayingState()
-    val king1 = Card(CardSymbol.SPADES, CardRank.KING)
-    val two = Card(CardSymbol.HEARTS, CardRank.TWO)
-    val king2 = Card(CardSymbol.DIAMONDS, CardRank.KING)
-    val round = Round(handcards = List(king1, two, king2), blind = Blind(Small, reward = 3, goal = 100, ante = 1))
-    val game = Game(currentRound = round)
+      newGame shouldBe game
+      newState.phase shouldBe Phase.DeckView
+    }
 
     "sort the hand by rank on SortRank and stay in playing" in {
-      val (newGame, newState) = state.handle(Action.SortRank, game).get
-      newGame.currentRound.handcards should be(List(two, king1, king2))
-      newGame.currentRound.isSortedRank shouldBe true
-      newState shouldBe state
+      val state = PlayingState()
+      val game = mock[GameInterface]
+      val newGame = mock[GameInterface]
+
+      (game.sort _).expects(true).returning(Success(newGame))
+      val (resGame, resState) = state.handle(Action.SortRank, game).get
+
+      resGame shouldBe newGame
+      resState shouldBe state
     }
 
     "sort the hand by suit on SortSuit and stay in playing" in {
-      val (newGame, newState) = state.handle(Action.SortSuit, game).get
-      newGame.currentRound.handcards should be(List(king1, king2, two))
-      newGame.currentRound.isSortedRank shouldBe false
-      newState shouldBe state
-    }
-  }
+      val state = PlayingState()
+      val game = mock[GameInterface]
+      val newGame = mock[GameInterface]
 
-  def winningGame(blind: Blind): Game =
-    Game(currentRound = Round(
-      handcards = List(
-        Card(CardSymbol.SPADES, CardRank.ACE),
-        Card(CardSymbol.HEARTS, CardRank.ACE),
-        Card(CardSymbol.CLUBS, CardRank.TWO),
-        Card(CardSymbol.DIAMONDS, CardRank.FIVE),
-        Card(CardSymbol.SPADES, CardRank.SEVEN),
-        Card(CardSymbol.HEARTS, CardRank.NINE),
-        Card(CardSymbol.CLUBS, CardRank.JACK),
-        Card(CardSymbol.DIAMONDS, CardRank.KING)),
-      selected = List(0, 1),
-      blind = blind,
-      rand = new Random(1)))
+      (game.sort _).expects(false).returning(Success(newGame))
+      val (resGame, resState) = state.handle(Action.SortSuit, game).get
 
-  "A PlayingState on the final blind" should {
-    "switch to GameWonState when the boss blind of the last ante is beaten" in {
-      val result = PlayingState().handle(Action.Play, winningGame(Blind(BlindType.Boss, 10, 1, 8)))
-      result.isSuccess shouldBe true
-      result.get._2 shouldBe a[GameWonState]
-      result.get._1.currentRound.score should be >= 1
-    }
-
-    "switch to RoundWonState when a boss blind below the last ante is beaten" in {
-      val result = PlayingState().handle(Action.Play, winningGame(Blind(BlindType.Boss, 10, 1, 7)))
-      result.get._2 shouldBe a[RoundWonState]
-    }
-
-    "switch to RoundWonState when a non-boss blind of the last ante is beaten" in {
-      val small = PlayingState().handle(Action.Play, winningGame(Blind(BlindType.Small, 3, 1, 8)))
-      val big = PlayingState().handle(Action.Play, winningGame(Blind(BlindType.Big, 4, 1, 8)))
-      small.get._2 shouldBe a[RoundWonState]
-      big.get._2 shouldBe a[RoundWonState]
+      resGame shouldBe newGame
+      resState shouldBe state
     }
   }
 }

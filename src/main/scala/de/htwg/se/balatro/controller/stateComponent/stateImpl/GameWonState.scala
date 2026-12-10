@@ -11,7 +11,7 @@ class GameWonState extends GameStateInterface {
   def phase: Phase = Phase.GameWon
 
   def handle(action: Action, game: GameInterface): Try[(GameInterface, GameStateInterface)] = action match {
-    case Restart => Success((game.restart, PlayingState()))
+    case Restart => Success((game.restart(), PlayingState()))
     case _ => Success((game, this))
   }
 }

@@ -1,40 +1,38 @@
 package de.htwg.se.balatro.controller.stateComponent.stateImpl
 
-import de.htwg.se.balatro.controller.stateComponent.stateImpl.{DeckViewState, PlayingState}
-import de.htwg.se.balatro.model.card.Card
-import de.htwg.se.balatro.model.card.CardRank.ACE
-import de.htwg.se.balatro.model.gameComponent.BlindType.Small
-import de.htwg.se.balatro.model.gameComponent.gameImpl.{Blind, Game, Round}
-import de.htwg.se.balatro.util.Action.{Back, ViewDeck}
-import de.htwg.se.balatro.util.CardSymbol.*
-import de.htwg.se.balatro.util.Phase.DeckView
-import org.scalatest.matchers.must.Matchers.be
-import org.scalatest.matchers.should.Matchers.{a, should, shouldBe}
+import org.scalamock.scalatest.MockFactory
+import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
+import de.htwg.se.balatro.model.gameComponent.GameInterface
+import de.htwg.se.balatro.util.Action
+import de.htwg.se.balatro.util.Phase
 
-class DeckViewSpec extends AnyWordSpec {
+class DeckViewSpec extends AnyWordSpec with Matchers with MockFactory {
   "DeckViewState" should {
-    val state = DeckViewState()
     "have its phase on DeckView" in {
-      state.phase should be(DeckView)
+      val state = DeckViewState()
+      state.phase shouldBe Phase.DeckView
     }
   }
 
   "DeckViewState" should {
-    val state = DeckViewState()
-    val round = Round(handcards = List(Card(DIAMONDS, ACE)), blind = Blind(Small, reward = 3, goal = 1000, ante = 1), selected = List(0))
-    val game = Game(currentRound = round)
     "stay unless back is used" in {
-      state.handle(ViewDeck, game).get._2 shouldBe state
+      val state = DeckViewState()
+      val game = mock[GameInterface]
+
+      val (newGame, newState) = state.handle(Action.ViewDeck, game).get
+      newGame shouldBe game
+      newState shouldBe state
     }
   }
   "DeckViewState" should {
-    val state = DeckViewState()
-    val round = Round(handcards = List(Card(DIAMONDS, ACE)), blind = Blind(Small, reward = 3, goal = 1000, ante = 1), selected = List(0))
-    val game = Game(currentRound = round)
     "go back to Playing if back is used" in {
-      state.handle(Back, game).get._2 shouldBe a[PlayingState]
+      val state = DeckViewState()
+      val game = mock[GameInterface]
+      
+      val (newGame, newState) = state.handle(Action.Back, game).get
+      newGame shouldBe game
+      newState.phase shouldBe Phase.Playing
     }
   }
-
 }
