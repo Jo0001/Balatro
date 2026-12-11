@@ -1,5 +1,6 @@
 package de.htwg.se.balatro.controller.controllerComponent.controllerImpl
 
+import com.google.inject.Inject
 import de.htwg.se.balatro.controller.controllerComponent.ControllerInterface
 import de.htwg.se.balatro.controller.stateComponent.GameStateInterface
 import de.htwg.se.balatro.controller.storageComponent.GameStorageStrategyInterface
@@ -8,7 +9,7 @@ import de.htwg.se.balatro.util.*
 
 import scala.util.{Failure, Success}
 
-class Controller(startGame: GameInterface,
+class Controller  @Inject()(startGame: GameInterface,
                  gameStorage: GameStorageStrategyInterface,
                  startState: GameStateInterface) extends Observable with ControllerInterface {
   var currentGame: GameInterface = gameStorage.load().getOrElse(startGame)

@@ -18,6 +18,8 @@ lazy val root = rootProject
       "org.scalatest" %% "scalatest" % "3.2.14" % "test",
       "org.scalafx" %% "scalafx" % "27.0.0-R39"
     ),
+    libraryDependencies += "net.codingwell" %% "scala-guice" % "7.0.0",
+
     libraryDependencies += "org.scalamock" %% "scalamock-scalatest" % "7.6.3" % Test,
 
     libraryDependencies ++= {
