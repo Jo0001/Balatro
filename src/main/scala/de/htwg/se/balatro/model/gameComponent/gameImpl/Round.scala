@@ -58,12 +58,12 @@ case class Round(handcards: List[Card], discardCounter: Int = 0, handCounter: In
     }
   }
 
-  def changeHands(current: List[Card], indices: List[Int]): (List[Card], Deck) =
+  private def changeHands(current: List[Card], indices: List[Int]): (List[Card], Deck) =
     val (drawn, newDeck) = deck.draw(rand, indices.length)
     val sorted = sortNew(remainingCards(current, indices) ++ drawn)
     (sorted, newDeck)
 
-  def sortNew(oldHandCards: List[Card]): List[Card] = {
+  private def sortNew(oldHandCards: List[Card]): List[Card] = {
     if (isSortedRank) {
       oldHandCards.sortBy(c => (c.rank.ordinal, c.symbol.ordinal))
     } else {
@@ -81,12 +81,12 @@ case class Round(handcards: List[Card], discardCounter: Int = 0, handCounter: In
     }
   }
 
-  def selectedCards(current: List[Card], indices: List[Int]): List[Card] =
+  private def selectedCards(current: List[Card], indices: List[Int]): List[Card] =
     current.zipWithIndex
       .filter { case (_, index) => indices.contains(index) }
       .map { case (card, _) => card }
 
-  def remainingCards(current: List[Card], indices: List[Int]): List[Card] =
+  private def remainingCards(current: List[Card], indices: List[Int]): List[Card] =
     current.zipWithIndex
       .filter { case (_, index) => !indices.contains(index) }
       .map { case (card, _) => card }

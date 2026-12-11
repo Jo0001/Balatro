@@ -23,84 +23,84 @@ class GUI(controller: ControllerInterface) extends GUIInterface with JFXApp3 wit
 
   private var currentThemeUrl: String = getClass.getResource("/styles/default.css").toExternalForm
 
-  lazy val blindLabel = new Label {
+  private lazy val blindLabel = new Label {
     text = "BLINDLABEL"
     id = "blindLabel"
   }
-  lazy val scoreLabel = new Label {
+  private lazy val scoreLabel = new Label {
     text = "SCORELABEL"
     id = "scoreLabel"
   }
-  lazy val rewardLabel = new Label {
+  private lazy val rewardLabel = new Label {
     text = "REWARDLABEL"
     id = "rewardLabel"
   }
-  lazy val currentScoreLabel = new Label {
+  private lazy val currentScoreLabel = new Label {
     text = "CURRENTSCORELABEL"
     id = "currentScoreLabel"
   }
-  lazy val handTypeLabel = new Label {
+  private lazy val handTypeLabel = new Label {
     text = "handTypeLabel"
     id = "handTypeLabel"
   }
-  lazy val chipsLabel = new Label {
+  private lazy val chipsLabel = new Label {
     text = "chipsLabel"
     id = "chipsLabel"
   }
-  lazy val multiplyerLabel = new Label {
+  private lazy val multiplyerLabel = new Label {
     text = "multiplyerLabel"
     id = "multiplyerLabel"
   }
-  lazy val multiplySign = new Label {
+  private lazy val multiplySign = new Label {
     text = "X"
     id = "multiplySign"
   }
-  lazy val handLabel = new Label {
+  private lazy val handLabel = new Label {
     text = "handLabel"
     id = "handLabel"
   }
-  lazy val discardLabel = new Label {
+  private lazy val discardLabel = new Label {
     text = "discardLabel"
     id = "discardLabel"
   }
-  lazy val moneyLabel = new Label {
+  private lazy val moneyLabel = new Label {
     text = "moneyLabel"
     id = "moneyLabel"
   }
-  lazy val anteLabel = new Label {
+  private lazy val anteLabel = new Label {
     text = "anteLabel"
     id = "anteLabel"
   }
-  lazy val roundLabel = new Label {
+  private lazy val roundLabel = new Label {
     text = "roundLabel"
     id = "roundLabel"
   }
 
-  lazy val playButton = new Button {
+  private lazy val playButton = new Button {
     text = "Play"
     id = "playButton"
     onAction = _ => controller.handle(Play)
   }
-  lazy val sortRankButton = new Button {
+  private lazy val sortRankButton = new Button {
     text = "Sort (Rank)"
     id = "sortRankButton"
     onAction = _ => controller.handle(SortRank)
   }
-  lazy val sortSuitButton = new Button {
+  private lazy val sortSuitButton = new Button {
     text = "Sort (Suit)"
     id = "sortSuitButton"
     onAction = _ => controller.handle(SortSuit)
   }
-  lazy val discardButton = new Button {
+  private lazy val discardButton = new Button {
     text = "Discard"
     id = "discardButton"
     onAction = _ => controller.handle(Discard)
   }
 
-  lazy val cardHolderBox = new HBox {
+  private lazy val cardHolderBox = new HBox {
     id = "cardHolderBox"
   }
-  lazy val calcPane = new GridPane {
+  private lazy val calcPane = new GridPane {
     id = "calcPane"
     columnConstraints = Seq(45.0, 10.0, 45.0).map(w => new ColumnConstraints {
       percentWidth = w
@@ -110,28 +110,28 @@ class GUI(controller: ControllerInterface) extends GUIInterface with JFXApp3 wit
     add(multiplyerLabel, 2, 0)
   }
 
-  lazy val overlayTitle = new Label {
+  private lazy val overlayTitle = new Label {
     id = "overlayTitle"
   }
-  lazy val overlaySub = new Label {
+  private lazy val overlaySub = new Label {
     id = "overlaySub"
   }
-  lazy val overlayButton = new Button {
+  private lazy val overlayButton = new Button {
     id = "overlayButton"
   }
-  lazy val toastLabel = new Label {
+  private lazy val toastLabel = new Label {
     id = "toastLabel"
     opacity = 0
     mouseTransparent = true
   }
-  lazy val overlay = new VBox {
+  private lazy val overlay = new VBox {
     id = "overlay"
     alignment = Pos.Center
     spacing = 15
     visible = false
     children = Seq(overlayTitle, overlaySub, overlayButton)
   }
-  lazy val deckViewButton = new Button {
+  private lazy val deckViewButton = new Button {
     text = "View Deck"
     id = "deckViewButton"
     onAction = _ => {
@@ -148,7 +148,7 @@ class GUI(controller: ControllerInterface) extends GUIInterface with JFXApp3 wit
         stylesheets += getClass.getResource("/styles/style.css").toExternalForm
         stylesheets += getClass.getResource("/styles/default.css").toExternalForm
 
-        val cssFiles = Seq("/styles/default.css", "/styles/neon.css", "/styles/gray.css","/styles/retro.css")
+        val cssFiles = Seq("/styles/default.css", "/styles/neon.css", "/styles/gray.css", "/styles/retro.css")
 
         val menu = new ContextMenu()
 
@@ -272,7 +272,7 @@ class GUI(controller: ControllerInterface) extends GUIInterface with JFXApp3 wit
     controller.notifyObservers()
   }
 
-  lazy val second: Stage = new Stage {
+  private lazy val second: Stage = new Stage {
     title = "Remaining Deck"
     initOwner(stage)
     resizable = false
@@ -283,7 +283,7 @@ class GUI(controller: ControllerInterface) extends GUIInterface with JFXApp3 wit
     initModality(Modality.ApplicationModal)
   }
 
-  def openSecondWindow(): Unit = {
+  private def openSecondWindow(): Unit = {
     val snap = controller.gameSnapshot()
     val returnButton = new Button("Back") {
       id = "backButton"
@@ -445,12 +445,12 @@ class GUI(controller: ControllerInterface) extends GUIInterface with JFXApp3 wit
     }
   }
 
-  def caption(captionText: String): Label = new Label {
+  private def caption(captionText: String): Label = new Label {
     text = captionText
     styleClass += "caption"
   }
 
-  def tile(captionText: String, value: Label): VBox = new VBox {
+  private def tile(captionText: String, value: Label): VBox = new VBox {
     styleClass += "tile"
     children = Seq(caption(captionText), value)
   }
@@ -481,7 +481,7 @@ class GUI(controller: ControllerInterface) extends GUIInterface with JFXApp3 wit
     }
   }
 
-  def createCard(cardSnapshot: CardSnapshot, index: Int, width: Double, height: Double): StackPane = {
+  private def createCard(cardSnapshot: CardSnapshot, index: Int, width: Double, height: Double): StackPane = {
     val colorClass = s"suit-${cardSnapshot.color.toString.toLowerCase}"
 
     def rankLabel() = new Label(rankText(cardSnapshot.rank)) {
@@ -525,7 +525,7 @@ class GUI(controller: ControllerInterface) extends GUIInterface with JFXApp3 wit
     pane
   }
 
-  def money2Dollar(money: Int): String =
+  private def money2Dollar(money: Int): String =
     if (money >= 5) {
       money.toString + "$"
     } else if (money == 0) {

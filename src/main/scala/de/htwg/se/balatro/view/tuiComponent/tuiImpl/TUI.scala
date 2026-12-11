@@ -79,7 +79,7 @@ class TUI(controller: ControllerInterface) extends TUIInterface with Observer {
 
   def createGameWonMessage(): String =
     s"${Console.GREEN}You have won the game! Congratulations!${Console.RESET} Start a new run with the 'restart' command"
-    
+
   def createDeckView(): String =
     val snap = controller.gameSnapshot()
     val karten = snap.deckView
@@ -91,7 +91,7 @@ class TUI(controller: ControllerInterface) extends TUIInterface with Observer {
       .map(_.mkString(" "))
       .mkString("\n")
     karten + "\n" + "Use 'view deck' to view the remaining cards in the deck"
-    
+
 
   def useSpace(length: Int, elements: List[String]): String =
     val ansiRegex = "\u001B\\[[0-?]*[ -/]*[@-~]"

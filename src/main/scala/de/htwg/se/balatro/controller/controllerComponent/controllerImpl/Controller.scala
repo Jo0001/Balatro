@@ -69,7 +69,7 @@ class Controller(startGame: GameInterface,
     }
   }
 
-  def createHandCards(): List[CardSnapshot] = {
+  private def createHandCards(): List[CardSnapshot] = {
     currentGame.handCards().zipWithIndex.map { (card, index) =>
       CardSnapshot(selected = currentGame.selected().contains(index), rank = card.rank.toString, symbol = card.symbol, color = card.color)
     }

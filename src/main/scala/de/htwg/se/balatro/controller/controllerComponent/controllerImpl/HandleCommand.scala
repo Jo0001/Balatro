@@ -30,7 +30,7 @@ class HandleCommand(controller: Controller, action: Action) extends Command {
 
   override def redoStep(): Unit = setHelper(after)
 
-  def setHelper(s: (GameInterface, GameStateInterface)): Unit = {
+  private def setHelper(s: (GameInterface, GameStateInterface)): Unit = {
     controller.currentGame = s._1
     controller.currentState = s._2
   }

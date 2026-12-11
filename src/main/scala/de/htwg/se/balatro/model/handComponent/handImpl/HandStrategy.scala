@@ -83,13 +83,13 @@ object HighCardStrategy extends HandStrategy:
 
 class HandEvaluator extends HandEvaluatorInterface:
 
-  def strategies: List[HandStrategy] = List(
+  private def strategies: List[HandStrategy] = List(
     StraightFlushStrategy, FlushStrategy, StraightStrategy, FullHouseStrategy,
     FourOfAKindStrategy, ThreeOfAKindStrategy,
     TwoPairStrategy, PairStrategy, HighCardStrategy
   )
 
-  def classify(sorted: List[Card]): (PokerHandTypes, List[Int]) =
+  private def classify(sorted: List[Card]): (PokerHandTypes, List[Int]) =
     strategies.view
       .flatMap(s => s.evaluate(sorted).map(idx => (s.handTypes, idx)))
       .headOption
