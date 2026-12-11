@@ -1,5 +1,8 @@
 scalaVersion := "3.9.0"
 
+// must match the JavaFX version ScalaFX 27.0.0-R39 depends on
+lazy val javafxVersion = "27"
+
 lazy val root = rootProject
   .settings(
     name := "Balatro",
@@ -16,6 +19,13 @@ lazy val root = rootProject
       "org.scalafx" %% "scalafx" % "27.0.0-R39"
     ),
     libraryDependencies += "org.scalamock" %% "scalamock-scalatest" % "7.6.3" % Test,
+
+    libraryDependencies ++= {
+      for {
+        m  <- Seq("base", "graphics", "controls")
+        os <- Seq("win", "linux")
+      } yield "org.openjfx" % s"javafx-$m" % javafxVersion classifier os
+    },
 
     resolvers += "FDD Maven" at "https://maven.firstdark.dev/releases",
 
