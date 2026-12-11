@@ -8,27 +8,28 @@ import de.htwg.se.balatro.model.handComponent.handImpl.HandEvaluator
 import de.htwg.se.balatro.view.discordPresenceComponent.discordPresenceImpl.DiscordPresence
 import de.htwg.se.balatro.view.guiComponent.guiImpl.GUI
 import de.htwg.se.balatro.view.tuiComponent.tuiImpl.TUI
+import de.htwg.se.balatro.Default.given
 
 object Main {
   def main(args: Array[String]): Unit = {
     val game = Game.start(HandEvaluator())
-    val controller = Controller(game, new FileGameStorageStrategy(), PlayingState())
+    val controller = Controller()
 
     val tuiThread = new Thread(() => {
-      val tui = TUI(controller)
+      val tui = TUI()
       tui.run()
     })
     tuiThread.setDaemon(true)
     tuiThread.start()
 
     val discordThread = new Thread(() => {
-      val discordPresence = DiscordPresence(controller)
+      val discordPresence = DiscordPresence()
       discordPresence.start()
     })
     discordThread.setDaemon(true)
     discordThread.start()
 
-    val gui = GUI(controller)
+    val gui = GUI()
     gui.main(args)
   }
 }

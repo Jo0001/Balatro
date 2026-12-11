@@ -15,7 +15,7 @@ class HandleCommandSpec extends AnyWordSpec with Matchers with MockFactory {
   private def controllerWith(game: GameInterface, state: GameStateInterface): Controller = {
     val storage = mock[GameStorageStrategyInterface]
     (storage.load _).expects().returning(Failure(new Exception("none")))
-    new Controller(game, storage, state)
+    new Controller(using game, storage, state)
   }
 
   "HandleCommand" should {

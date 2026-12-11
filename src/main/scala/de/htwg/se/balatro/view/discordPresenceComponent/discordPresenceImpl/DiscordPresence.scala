@@ -9,7 +9,7 @@ import dev.firstdark.rpc.handlers.RPCEventHandler
 import dev.firstdark.rpc.models.{DiscordRichPresence, User}
 
 
-class DiscordPresence(controller: ControllerInterface) extends DiscordPresenceInterface with Observer {
+class DiscordPresence(using controller: ControllerInterface) extends DiscordPresenceInterface with Observer {
   private val applicationId = "1578079413956902922"
   private val startTimestamp = System.currentTimeMillis() / 1000
   private lazy val rpc = new DiscordRpc()

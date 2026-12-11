@@ -8,7 +8,7 @@ import de.htwg.se.balatro.util.*
 
 import scala.util.{Failure, Success}
 
-class Controller(startGame: GameInterface,
+class Controller(using startGame: GameInterface,
                  gameStorage: GameStorageStrategyInterface,
                  startState: GameStateInterface) extends Observable with ControllerInterface {
   var currentGame: GameInterface = gameStorage.load().getOrElse(startGame)

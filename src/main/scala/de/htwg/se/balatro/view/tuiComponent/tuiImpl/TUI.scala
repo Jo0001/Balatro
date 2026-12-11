@@ -11,7 +11,7 @@ import de.htwg.se.balatro.view.tuiComponent.TUIInterface
 import scala.annotation.tailrec
 import scala.io.StdIn.readLine
 
-class TUI(controller: ControllerInterface) extends TUIInterface with Observer {
+class TUI(using controller: ControllerInterface) extends TUIInterface with Observer {
 
   controller.add(this)
 

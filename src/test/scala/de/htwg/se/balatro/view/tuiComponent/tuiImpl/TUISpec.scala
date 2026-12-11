@@ -13,7 +13,7 @@ class TUISpec extends AnyWordSpec with Matchers with MockFactory {
 
   private def tuiWith(controller: ControllerInterface): TUI = {
     (controller.add _).expects(*).once()
-    new TUI(controller)
+    new TUI(using controller)
   }
 
   private def tui(): TUI = tuiWith(mock[ControllerInterface])
@@ -43,7 +43,7 @@ class TUISpec extends AnyWordSpec with Matchers with MockFactory {
     "register itself as an observer at the controller" in {
       val controller = mock[ControllerInterface]
       (controller.add _).expects(*).once()
-      new TUI(controller)
+      new TUI(using controller)
     }
 
     "have a title with correct indentation" in {

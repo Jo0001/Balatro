@@ -26,7 +26,7 @@ class ControllerSpec extends AnyWordSpec with Matchers with MockFactory {
 
       (storage.load _).expects().returning(Failure(new Exception("no gamestate")))
 
-      val controller = new Controller(startGame, storage, state)
+      val controller = new Controller(using startGame, storage, state)
 
       controller.currentGame shouldBe startGame
       controller.currentState shouldBe state
@@ -40,7 +40,7 @@ class ControllerSpec extends AnyWordSpec with Matchers with MockFactory {
 
       (storage.load _).expects().returning(Success(savedGame))
 
-      val controller = new Controller(startGame, storage, state)
+      val controller = new Controller(using startGame, storage, state)
 
       controller.currentGame shouldBe savedGame
       controller.currentState shouldBe state
@@ -54,7 +54,7 @@ class ControllerSpec extends AnyWordSpec with Matchers with MockFactory {
       val newState = mock[GameStateInterface]
 
       (storage.load _).expects().returning(Failure(new Exception("none")))
-      val controller = new Controller(game, storage, state)
+      val controller = new Controller(using game, storage, state)
 
       (state.handle _).expects(Action.Select(List(0)), game).returning(Success((newGame, newState)))
 
@@ -72,7 +72,7 @@ class ControllerSpec extends AnyWordSpec with Matchers with MockFactory {
       val state = mock[GameStateInterface]
 
       (storage.load _).expects().returning(Failure(new Exception("none")))
-      val controller = new Controller(game, storage, state)
+      val controller = new Controller(using game, storage, state)
 
       (state.handle _).expects(Action.Select(List(0)), game).returning(Failure(RoundError.NoCardsSelected))
 
@@ -90,7 +90,7 @@ class ControllerSpec extends AnyWordSpec with Matchers with MockFactory {
       val state = mock[GameStateInterface]
 
       (storage.load _).expects().returning(Failure(new Exception("none")))
-      val controller = new Controller(game, storage, state)
+      val controller = new Controller(using game, storage, state)
 
       (state.handle _).expects(Action.Select(List(0)), game).returning(Failure(new RuntimeException("boom")))
 
@@ -107,7 +107,7 @@ class ControllerSpec extends AnyWordSpec with Matchers with MockFactory {
       val newState = mock[GameStateInterface]
 
       (storage.load _).expects().returning(Failure(new Exception("none")))
-      val controller = new Controller(game, storage, state)
+      val controller = new Controller(using game, storage, state)
 
       (state.handle _).expects(Action.Discard, game)
         .returning(Success((newGame, newState)))
@@ -132,7 +132,7 @@ class ControllerSpec extends AnyWordSpec with Matchers with MockFactory {
       val observer = mock[Observer]
 
       (storage.load _).expects().returning(Failure(new Exception("none")))
-      val controller = new Controller(game, storage, state)
+      val controller = new Controller(using game, storage, state)
 
       controller.add(observer)
 
@@ -149,7 +149,7 @@ class ControllerSpec extends AnyWordSpec with Matchers with MockFactory {
       val state = mock[GameStateInterface]
 
       (storage.load _).expects().returning(Failure(new Exception("none")))
-      val controller = new Controller(game, storage, state)
+      val controller = new Controller(using game, storage, state)
 
       (storage.save _).expects(game).returning(Success(()))
 
@@ -164,7 +164,7 @@ class ControllerSpec extends AnyWordSpec with Matchers with MockFactory {
     (storage.load _).expects().returning(Failure(new Exception("none")))
 
     val exitCalls = scala.collection.mutable.ListBuffer.empty[Boolean]
-    val controller = new Controller(game, storage, state) {
+    val controller = new Controller(using game, storage, state) {
       override def exit(fake: Boolean): Unit = {
         exitCalls += fake
         ()
@@ -186,7 +186,7 @@ class ControllerSpec extends AnyWordSpec with Matchers with MockFactory {
       val freshState = mock[GameStateInterface]
 
       (storage.load _).expects().returning(Failure(new Exception("none")))
-      val controller = new Controller(game, storage, state)
+      val controller = new Controller(using game, storage, state)
 
       (state.handle _).expects(Action.Discard, game)
         .returning(Success((newGame, newState)))
@@ -207,7 +207,7 @@ class ControllerSpec extends AnyWordSpec with Matchers with MockFactory {
       val state = mock[GameStateInterface]
 
       (storage.load _).expects().returning(Failure(new Exception("none")))
-      val controller = new Controller(game, storage, state)
+      val controller = new Controller(using game, storage, state)
 
       (state.handle _).expects(Action.Play, game)
         .returning(Failure(RoundError.NoCardsSelected))
@@ -249,7 +249,7 @@ class ControllerSpec extends AnyWordSpec with Matchers with MockFactory {
       (hand.mult _).expects().returning(3).anyNumberOfTimes()
       (hand.chipsTotal _).expects().returning(41).anyNumberOfTimes()
 
-      val snap = new Controller(game, storage, state).gameSnapshot()
+      val snap = new Controller(using game, storage, state).gameSnapshot()
 
       snap.blindName shouldBe "Small"
       snap.score shouldBe 50
@@ -272,7 +272,7 @@ class ControllerSpec extends AnyWordSpec with Matchers with MockFactory {
       val state = mock[GameStateInterface]
 
       (storage.load _).expects().returning(Failure(new Exception("none")))
-      val controller = new Controller(game, storage, state)
+      val controller = new Controller(using game, storage, state)
 
       (game.currentHand _).expects().returning(hand).once()
       (hand.hand _).expects().returning(PokerHandTypes.EMPTY).once()
