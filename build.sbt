@@ -14,9 +14,17 @@ lazy val root = rootProject
     },
 
     libraryDependencies ++= Seq(
-      "org.scalactic" %% "scalactic" % "3.2.14",
-      "org.scalatest" %% "scalatest" % "3.2.14" % "test",
+      "org.scalactic" %% "scalactic" % "3.2.20",
+      "org.scalatest" %% "scalatest" % "3.2.20" % "test",
       "org.scalafx" %% "scalafx" % "27.0.0-R39"
+    ),
+
+    resolvers += "arcspec-tmp" at "https://arcspec-repo-tmp.jwebservices.de/",
+
+    libraryDependencies ++= Seq(
+      "io.gitlab.marko.boger" %% "arcspec-core" % "0.1.0-custom" % Test,
+      "io.gitlab.marko.boger" %% "arcspec-scalatest" % "0.1.0-custom" % Test,
+      "com.tngtech.archunit" % "archunit" % "1.5.1" % Test
     ),
     libraryDependencies += "net.codingwell" %% "scala-guice" % "7.0.0",
 
@@ -24,7 +32,7 @@ lazy val root = rootProject
 
     libraryDependencies ++= {
       for {
-        m  <- Seq("base", "graphics", "controls")
+        m <- Seq("base", "graphics", "controls")
         os <- Seq("win", "linux")
       } yield "org.openjfx" % s"javafx-$m" % javafxVersion classifier os
     },
