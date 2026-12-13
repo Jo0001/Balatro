@@ -1,5 +1,6 @@
 package de.htwg.se.balatro.view.discordPresenceComponent.discordPresenceImpl
 
+import com.google.inject.Inject
 import de.htwg.se.balatro.controller.controllerComponent.ControllerInterface
 import de.htwg.se.balatro.util.Observer
 import de.htwg.se.balatro.view.discordPresenceComponent.DiscordPresenceInterface
@@ -9,7 +10,7 @@ import dev.firstdark.rpc.handlers.RPCEventHandler
 import dev.firstdark.rpc.models.{DiscordRichPresence, User}
 
 
-class DiscordPresence(controller: ControllerInterface) extends DiscordPresenceInterface with Observer {
+class DiscordPresence @Inject()(controller: ControllerInterface) extends DiscordPresenceInterface with Observer {
   private val applicationId = "1578079413956902922"
   private val startTimestamp = System.currentTimeMillis() / 1000
   private lazy val rpc = new DiscordRpc()

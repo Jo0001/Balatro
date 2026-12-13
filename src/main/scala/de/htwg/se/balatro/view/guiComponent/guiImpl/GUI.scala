@@ -1,5 +1,6 @@
 package de.htwg.se.balatro.view.guiComponent.guiImpl
 
+import com.google.inject.Inject
 import de.htwg.se.balatro.controller.controllerComponent.ControllerInterface
 import de.htwg.se.balatro.util.*
 import de.htwg.se.balatro.util.Action.*
@@ -19,7 +20,7 @@ import scalafx.stage.{Modality, Stage}
 import scalafx.util.Duration
 
 
-class GUI(controller: ControllerInterface) extends GUIInterface with JFXApp3 with Observer {
+class GUI @Inject()(controller: ControllerInterface) extends GUIInterface with JFXApp3 with Observer {
 
   private var currentThemeUrl: String = getClass.getResource("/styles/default.css").toExternalForm
 

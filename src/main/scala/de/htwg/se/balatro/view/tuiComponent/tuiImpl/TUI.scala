@@ -6,12 +6,13 @@ import de.htwg.se.balatro.util.CardColor.*
 import de.htwg.se.balatro.util.CardSymbol.*
 import de.htwg.se.balatro.util.Phase.*
 import Result.*
+import com.google.inject.Inject
 import de.htwg.se.balatro.view.tuiComponent.TUIInterface
 
 import scala.annotation.tailrec
 import scala.io.StdIn.readLine
 
-class TUI(controller: ControllerInterface) extends TUIInterface with Observer {
+class TUI @Inject()(controller: ControllerInterface) extends TUIInterface with Observer {
 
   controller.add(this)
 
