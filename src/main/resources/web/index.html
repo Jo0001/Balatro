@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#002840">
+  <title>Balatro</title>
+  <link rel="icon" href="/web/icon.png">
+  <link rel="apple-touch-icon" href="/web/icon.png">
+  <link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+
+<!-- suit symbols, drawn as shapes so that phones do not replace them with emojis -->
+<svg class="symbols" aria-hidden="true">
+  <symbol id="HEARTS" viewBox="0 0 24 24"><path d="M12 21C5 15 2 11.5 2 7.8 2 4.9 4.2 3 6.8 3 9 3 11 4.3 12 6.5 13 4.3 15 3 17.2 3 19.8 3 22 4.9 22 7.8 22 11.5 19 15 12 21Z"/></symbol>
+  <symbol id="DIAMONDS" viewBox="0 0 24 24"><path d="M12 2Q15.5 7.5 20 12 15.5 16.5 12 22 8.5 16.5 4 12 8.5 7.5 12 2Z"/></symbol>
+  <symbol id="SPADES" viewBox="0 0 24 24"><path d="M12 2C16 7 21 10 21 14.2 21 17 19 18.5 16.9 18.5 15.2 18.5 13.8 17.7 13 16.3 13.2 18.9 14 20.7 15.8 22H8.2C10 20.7 10.8 18.9 11 16.3 10.2 17.7 8.8 18.5 7.1 18.5 5 18.5 3 17 3 14.2 3 10 8 7 12 2Z"/></symbol>
+  <symbol id="CLUBS" viewBox="0 0 24 24"><path d="M12 2A4.6 4.6 0 0 1 15.7 9.4 4.7 4.7 0 1 1 13 16C13.2 18.8 14 20.7 15.8 22H8.2C10 20.7 10.8 18.8 11 16A4.7 4.7 0 1 1 8.3 9.4 4.6 4.6 0 0 1 12 2Z"/></symbol>
+</svg>
+
+<div id="app" v-cloak>
+  <main v-if="game" class="game" :inert="deckVisible || !!overlay || !connected">
+
+    <section class="panel" aria-label="Game status">
+      <div class="blind" :class="'blind-' + game.blind.toLowerCase()">{{ game.blind }} Blind</div>
+      <stat-tile class="third red big" label="Score at least" :value="game.goal"></stat-tile>
+      <stat-tile class="third yellow" label="Reward" :value="dollars(game.reward)"></stat-tile>
+      <stat-tile class="third wide big" label="Round score" :value="game.score"></stat-tile>
+      <div class="hand-name" aria-live="polite">{{ game.handName }}</div>
+      <div class="calc">
+        <span class="chips">{{ game.chips }}</span>
+        <span class="times">X</span>
+        <span class="mult">{{ game.multiplier }}</span>
+      </div>
+      <stat-tile class="blue" label="Hands" :value="game.hands"></stat-tile>
+      <stat-tile class="red" label="Discards" :value="game.discards"></stat-tile>
+      <stat-tile class="wide yellow money" label="Money" :value="dollars(game.money)"></stat-tile>
+      <stat-tile class="orange" label="Ante" :value="game.ante + ' / ' + game.maxAnte"></stat-tile>
+      <stat-tile class="orange" label="Round" :value="game.round"></stat-tile>
+    </section>
+
+    <section class="table">
+      <div class="hand">
+        <button v-for="(card, index) in game.handCards" :key="card.rank + card.suit"
+                type="button" class="card-button" :class="{ selected: card.selected }"
+                :aria-label="cardName(card)" :aria-pressed="card.selected"
+                @click="select(index + 1)">
+          <playing-card :card="card"></playing-card>
+        </button>
+      </div>
+      <p class="toast" :class="{ visible: toast }" role="status">{{ toast }}</p>
+    </section>
+
+    <section class="actions" aria-label="Actions">
+      <button type="button" class="play" :disabled="!canPlay" @click="send('play')">Play</button>
+      <button type="button" class="discard" :disabled="!canDiscard" @click="send('discard')">Discard</button>
+      <button type="button" class="sort-rank" @click="send('sortRank')">Sort (Rank)</button>
+      <button type="button" class="sort-suit" @click="send('sortSuit')">Sort (Suit)</button>
+      <button type="button" class="view-deck" @click="deckOpen = true">View Deck</button>
+    </section>
+  </main>
+
+  <div v-if="deckVisible" class="deck" role="dialog" aria-modal="true" aria-label="Remaining deck">
+    <div class="deck-suits">
+      <div v-for="suit in deckBySuit" :key="suit[0].suit" class="deck-suit">
+        <playing-card v-for="card in suit" :key="card.rank" :card="card"
+                      :class="{ gone: !card.available }"></playing-card>
+      </div>
+    </div>
+    <button type="button" class="back" autofocus @click="closeDeck">Back</button>
+  </div>
+
+  <div v-if="overlay" class="overlay" role="dialog" aria-modal="true" :aria-label="overlay.title">
+    <h1>{{ overlay.title }}</h1>
+    <p>{{ overlay.text }}</p>
+    <button type="button" autofocus @click="send(overlay.action)">{{ overlay.button }}</button>
+  </div>
+
+  <div v-if="!connected" class="overlay" role="status">
+    <h1>Connecting…</h1>
+    <p v-if="game">The connection was lost. Trying again.</p>
+  </div>
+</div>
+
+<template id="playing-card">
+  <span class="card" :class="'suit-' + card.color.toLowerCase()">
+    <span class="rank">{{ rank }}</span>
+    <svg class="suit" aria-hidden="true"><use :href="'#' + card.suit"></use></svg>
+    <span class="rank bottom">{{ rank }}</span>
+  </span>
+</template>
+
+<template id="stat-tile">
+  <div class="tile"><span class="caption">{{ label }}</span><span class="value">{{ value }}</span></div>
+</template>
+
+<script src="/web/vue.global.prod.js"></script>
+<script src="/web/app.js"></script>
+</body>
+</html>
