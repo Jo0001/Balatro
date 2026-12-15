@@ -21,10 +21,7 @@ import net.codingwell.scalaguice.ScalaModule
 
 class BalatroModul extends AbstractModule with ScalaModule {
   override def configure(): Unit = {
-    bind(classOf[ControllerInterface]).to(classOf[Controller]).in(classOf[Singleton])
-    bind(classOf[GameStorageStrategyInterface]).toInstance(new FileGameStorageStrategy())
-    bind(classOf[GameInterface]).toInstance(model.gameComponent.gameImpl.Game.start(new HandEvaluator))
-    bind(classOf[GameStateInterface]).to(classOf[controller.stateComponent.stateImpl.PlayingState])
+    install(new BalatroModulServer)
     bind(classOf[TUIInterface]).to(classOf[TUI])
     bind(classOf[GUIInterface]).to(classOf[GUI])
     bind(classOf[DiscordPresenceInterface]).to(classOf[DiscordPresence])
