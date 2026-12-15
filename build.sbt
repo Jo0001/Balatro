@@ -30,6 +30,8 @@ lazy val root = rootProject
 
     libraryDependencies += "org.scalamock" %% "scalamock-scalatest" % "7.6.3" % Test,
 
+    libraryDependencies += "com.lihaoyi" %% "cask" % "0.11.3",
+
     libraryDependencies ++= {
       for {
         m <- Seq("base", "graphics", "controls")
@@ -49,6 +51,7 @@ lazy val root = rootProject
         "de\\.htwg\\.se\\.balatro\\.controller\\.storageComponent\\.fileStorageImpl\\.FileGameStorageStrategy;" +
         "de\\.htwg\\.se\\.balatro\\.util\\.Exit;" +
         "de\\.htwg\\.se\\.balatro\\.view\\.discordPresenceComponent\\..*;" +
-        "de\\.htwg\\.se\\.balatro\\.view\\.guiComponent\\..*",
+        "de\\.htwg\\.se\\.balatro\\.view\\.guiComponent\\..*;" +
+        "de\\.htwg\\.se\\.balatro\\.view\\.webServerComponent\\..*",
     coverageExcludedFiles := ".*Main;.*BalatroModul",
   )
