@@ -1,5 +1,6 @@
 package de.htwg.se.balatro.controller.storageComponent.memoryStorageImpl
 
+import de.htwg.se.balatro.controller.storageComponent.impl.MemoryGameStorageStrategy
 import de.htwg.se.balatro.model.gameComponent.GameInterface
 import org.scalamock.scalatest.MockFactory
 import org.scalatest.matchers.should.Matchers

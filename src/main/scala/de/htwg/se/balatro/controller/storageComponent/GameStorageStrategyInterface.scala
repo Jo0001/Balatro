@@ -9,3 +9,7 @@ trait GameStorageStrategyInterface {
 
   def load(): Try[GameInterface]
 }
+
+object GameStorageStrategyInterface {
+  def apply(): GameStorageStrategyInterface = new impl.FileGameStorageStrategy()
+}

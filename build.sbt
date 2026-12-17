@@ -6,6 +6,7 @@ lazy val javafxVersion = "27"
 lazy val root = rootProject
   .settings(
     name := "Balatro",
+    exportJars := false,
     assembly / mainClass := Some("de.htwg.se.balatro.Main"),
     assembly / assemblyMergeStrategy := {
       case PathList("META-INF", "services", _*) => MergeStrategy.concat
@@ -48,7 +49,7 @@ lazy val root = rootProject
     ),
     coverageExcludedPackages :=
       "de\\.htwg\\.se\\.balatro\\.legacy\\..*;" +
-        "de\\.htwg\\.se\\.balatro\\.controller\\.storageComponent\\.fileStorageImpl\\.FileGameStorageStrategy;" +
+        "de\\.htwg\\.se\\.balatro\\.controller\\.storageComponent\\.impl\\.FileGameStorageStrategy;" +
         "de\\.htwg\\.se\\.balatro\\.util\\.Exit;" +
         "de\\.htwg\\.se\\.balatro\\.view\\.discordPresenceComponent\\..*;" +
         "de\\.htwg\\.se\\.balatro\\.view\\.guiComponent\\..*;" +

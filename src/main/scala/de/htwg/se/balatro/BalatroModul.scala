@@ -1,14 +1,6 @@
 package de.htwg.se.balatro
 
 import com.google.inject.AbstractModule
-import com.google.inject.Singleton
-import de.htwg.se.balatro.controller.controllerComponent.ControllerInterface
-import de.htwg.se.balatro.controller.controllerComponent.controllerImpl.Controller
-import de.htwg.se.balatro.controller.stateComponent.GameStateInterface
-import de.htwg.se.balatro.controller.storageComponent.GameStorageStrategyInterface
-import de.htwg.se.balatro.controller.storageComponent.fileStorageImpl.FileGameStorageStrategy
-import de.htwg.se.balatro.model.gameComponent.GameInterface
-import de.htwg.se.balatro.model.handComponent.handImpl.HandEvaluator
 import de.htwg.se.balatro.view.discordPresenceComponent.DiscordPresenceInterface
 import de.htwg.se.balatro.view.discordPresenceComponent.discordPresenceImpl.DiscordPresence
 import de.htwg.se.balatro.view.guiComponent.GUIInterface
