@@ -35,6 +35,25 @@ class ArchitectureSpec extends AnyWordSpec, ArcSpec {
     "only allow stateComponent itself to use its impl" in {
       verify(classes.in(pkg"..stateComponent.impl..") should onlyBeDependedOnBy(pkg"..stateComponent.."))
     }
+    "only allow storageComponent itself to use its impl" in {
+      verify(classes.in(pkg"..storageComponent.impl..") should onlyBeDependedOnBy(pkg"..storageComponent.."))
+    }
+    "only allow controllerComponent itself to use its impl" in {
+      verify(classes.in(pkg"..controllerComponent.impl..") should onlyBeDependedOnBy(pkg"..controllerComponent.."))
+    }
+    "only allow discordPresenceComponent itself to use its impl" in {
+      verify(classes.in(pkg"..discordPresenceComponent.impl..") should onlyBeDependedOnBy(pkg"..discordPresenceComponent.."))
+    }
+    "only allow guiComponent itself to use its impl" in {
+      verify(classes.in(pkg"..guiComponent.impl..") should onlyBeDependedOnBy(pkg"..guiComponent.."))
+    }
+    "only allow tuiComponent itself to use its impl" in {
+      verify(classes.in(pkg"..tuiComponent.impl..") should onlyBeDependedOnBy(pkg"..tuiComponent.."))
+    }
+    "only allow webServerComponent itself to use its impl" in {
+      verify(classes.in(pkg"..webServerComponent.impl..") should onlyBeDependedOnBy(pkg"..webServerComponent.."))
+    }
+
     "respect the layers" in {
       verify(layered(view, controller, model).consideringOnlyDependenciesInLayers
         .where(view).mayNotBeAccessedByAnyLayer

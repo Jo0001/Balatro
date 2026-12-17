@@ -1,7 +1,7 @@
 package de.htwg.se.balatro.util
 
-import de.htwg.se.balatro.view.tuiComponent.tuiImpl.Result
-import de.htwg.se.balatro.view.tuiComponent.tuiImpl.Result.*
+import de.htwg.se.balatro.view.tuiComponent.impl.Result
+import de.htwg.se.balatro.view.tuiComponent.impl.Result.*
 import org.scalatest.matchers.should.Matchers.*
 import org.scalatest.wordspec.AnyWordSpec
 
