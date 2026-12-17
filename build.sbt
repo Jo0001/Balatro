@@ -1,4 +1,4 @@
-scalaVersion := "3.9.0"
+scalaVersion := "3.10.1"
 
 // must match the JavaFX version ScalaFX 27.0.0-R39 depends on
 lazy val javafxVersion = "27"
