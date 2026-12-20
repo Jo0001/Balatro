@@ -1,14 +1,16 @@
 package de.htwg.se.balatro.controller.storageComponent.impl
 
 import de.htwg.se.balatro.controller.storageComponent.impl.MemoryGameStorage
-import de.htwg.se.balatro.model.gameComponent.GameInterface
+import de.htwg.se.balatro.util.{GameSnapshot, Phase}
 import org.scalamock.scalatest.MockFactory
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 
 import scala.util.{Failure, Success}
 
-class MemoryGameStorageStrategySpec extends AnyWordSpec with Matchers with MockFactory {
+class MemoryGameStorageSpec extends AnyWordSpec with Matchers with MockFactory {
+
+  val snapshot = GameSnapshot("Small", 0, 100, 3, 1, 8, 1, 4, 4, 0, 0, 0, "", List(), Phase.Playing, None, 0, List())
 
   "A MockGameStorageStrategy" when {
 
@@ -24,7 +26,7 @@ class MemoryGameStorageStrategySpec extends AnyWordSpec with Matchers with MockF
 
     "created with an initial game" should {
       "load that game" in {
-        val game = mock[GameInterface]
+        val game = snapshot
         val storage = new MemoryGameStorage(Some(game))
         storage.load() shouldBe Success(game)
       }
@@ -32,19 +34,19 @@ class MemoryGameStorageStrategySpec extends AnyWordSpec with Matchers with MockF
 
     "save is called" should {
       "return Success" in {
-        val game = mock[GameInterface]
+        val game = snapshot
         val storage = new MemoryGameStorage()
         storage.save(game) shouldBe Success(())
       }
       "make the game loadable" in {
-        val game = mock[GameInterface]
+        val game = snapshot
         val storage = new MemoryGameStorage()
         storage.save(game)
         storage.load() shouldBe Success(game)
       }
       "overwrite a previously stored game" in {
-        val game1 = mock[GameInterface]
-        val game2 = mock[GameInterface]
+        val game1 = snapshot
+        val game2 = snapshot.copy(score = 50)
         val storage = new MemoryGameStorage(Some(game1))
         storage.save(game2)
         storage.load() shouldBe Success(game2)

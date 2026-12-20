@@ -10,8 +10,7 @@ import org.scalatest.wordspec.AnyWordSpec
 import de.htwg.se.balatro.util.Observer
 import de.htwg.se.balatro.model.card.{Card, CardRank}
 import de.htwg.se.balatro.model.gameComponent.{BlindType, GameInterface}
-import de.htwg.se.balatro.model.handComponent.{PokerHandTypes, PokerHandsInterface}
-
+import de.htwg.se.balatro.model.handComponent.{HandEvaluatorInterface, PokerHandTypes, PokerHandsInterface}
 
 import scala.util.{Failure, Success, Try}
 
@@ -32,17 +31,34 @@ class ControllerSpec extends AnyWordSpec with Matchers with MockFactory {
       controller.currentState shouldBe state
     }
 
-    "use the saved game if something is saved" in {
+    "use the restored game and the saved phase if something is saved" in {
       val startGame = mock[GameInterface]
-      val savedGame = mock[GameInterface]
+      val restoredGame = mock[GameInterface]
       val storage = mock[GameStorageInterface]
       val state = mock[GameStateInterface]
+      val snapshot = GameSnapshot("Small", 0, 100, 3, 1, 8, 1, 4, 4, 0, 0, 0, "", List(), Phase.RoundWon, None, 0, List())
 
-      (storage.load _).expects().returning(Success(savedGame))
+      (storage.load _).expects().returning(Success(snapshot))
+      (startGame.restore _).expects(snapshot).returning(Success(restoredGame))
 
       val controller = new Controller(startGame, storage, state)
 
-      controller.currentGame shouldBe savedGame
+      controller.currentGame shouldBe restoredGame
+      controller.currentState.phase() shouldBe Phase.RoundWon
+    }
+
+    "use the start game if restoring the saved game fails" in {
+      val startGame = mock[GameInterface]
+      val storage = mock[GameStorageInterface]
+      val state = mock[GameStateInterface]
+      val snapshot = GameSnapshot("Small", 0, 100, 3, 1, 8, 1, 4, 4, 0, 0, 0, "", List(), Phase.RoundWon, None, 0, List())
+
+      (storage.load _).expects().returning(Success(snapshot))
+      (startGame.restore _).expects(snapshot).returning(Failure(new Exception("broken")))
+
+      val controller = new Controller(startGame, storage, state)
+
+      controller.currentGame shouldBe startGame
       controller.currentState shouldBe state
     }
 
@@ -144,37 +160,37 @@ class ControllerSpec extends AnyWordSpec with Matchers with MockFactory {
     }
 
     "save the current game on exit" in {
-      val game = mock[GameInterface]
+      val game = GameInterface(HandEvaluatorInterface())
       val storage = mock[GameStorageInterface]
-      val state = mock[GameStateInterface]
+      val state = GameStateInterface()
 
       (storage.load _).expects().returning(Failure(new Exception("none")))
       val controller = new Controller(game, storage, state)
 
-      (storage.save _).expects(game).returning(Success(()))
+      (storage.save _).expects(controller.gameSnapshot()).returning(Success(()))
 
       controller.exit(true)
     }
 
     "call exit (false) when Action.Exit is handled" in {
-    val game = mock[GameInterface]
-    val storage = mock[GameStorageInterface]
-    val state = mock[GameStateInterface]
+      val game = mock[GameInterface]
+      val storage = mock[GameStorageInterface]
+      val state = mock[GameStateInterface]
 
-    (storage.load _).expects().returning(Failure(new Exception("none")))
+      (storage.load _).expects().returning(Failure(new Exception("none")))
 
-    val exitCalls = scala.collection.mutable.ListBuffer.empty[Boolean]
-    val controller = new Controller(game, storage, state) {
-      override def exit(fake: Boolean): Unit = {
-        exitCalls += fake
-        ()
+      val exitCalls = scala.collection.mutable.ListBuffer.empty[Boolean]
+      val controller = new Controller(game, storage, state) {
+        override def exit(fake: Boolean): Unit = {
+          exitCalls += fake
+          ()
+        }
       }
+
+      controller.handle(Action.Exit)
+
+      exitCalls.toList shouldBe List(false)
     }
-
-    controller.handle(Action.Exit)
-
-    exitCalls.toList shouldBe List(false)
-  }
 
     "clear the undo history on Restart" in {
       val game = mock[GameInterface]

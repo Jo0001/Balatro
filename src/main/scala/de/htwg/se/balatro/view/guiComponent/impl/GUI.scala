@@ -144,6 +144,9 @@ class GUI @Inject()(controller: ControllerInterface) extends GUIInterface with J
     stage = new PrimaryStage {
       title = "Balatro"
       resizable = false
+      onCloseRequest = event => {
+        controller.handle(Action.Exit)
+      }
       icons += new Image(getClass.getResourceAsStream("/icon.jpeg"))
       scene = new Scene(1220, 450) {
         stylesheets += getClass.getResource("/styles/style.css").toExternalForm
