@@ -12,6 +12,12 @@ class GameStateInterfaceSpec extends AnyWordSpec with Matchers {
       val state = GameStateInterface()
       state.phase() shouldBe Phase.Playing
     }
+
+    "create the matching state for every phase" in {
+      Phase.values.foreach { phase =>
+        GameStateInterface.fromPhase(phase).phase() shouldBe phase
+      }
+    }
   }
 
 }

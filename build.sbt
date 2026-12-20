@@ -52,7 +52,9 @@ lazy val root = rootProject
     ),
     coverageExcludedPackages :=
       "de\\.htwg\\.se\\.balatro\\.legacy\\..*;" +
-        "de\\.htwg\\.se\\.balatro\\.controller\\.storageComponent\\.impl\\.FileGameStorageStrategy;" +
+        "de\\.htwg\\.se\\.balatro\\.controller\\.storageComponent\\.impl\\.FileGameStorage;" +
+        "de\\.htwg\\.se\\.balatro\\.controller\\.storageComponent\\.impl\\.JsonGameStorage;" +
+        "de\\.htwg\\.se\\.balatro\\.controller\\.storageComponent\\.impl\\.XmlGameStorage;" +
         "de\\.htwg\\.se\\.balatro\\.util\\.Exit;" +
         "de\\.htwg\\.se\\.balatro\\.view\\.discordPresenceComponent\\..*;" +
         "de\\.htwg\\.se\\.balatro\\.view\\.guiComponent\\..*;" +

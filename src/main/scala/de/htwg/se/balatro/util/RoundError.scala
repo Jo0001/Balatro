@@ -9,5 +9,5 @@ enum RoundError(message: String) extends Exception(message):
   case NoDiscardsRemaining extends RoundError("No discards left")
 
 object RoundError:
-  given Writes[RoundError] = Writes(e => JsString(e.toString))
+  given Writes[RoundError] = Writes(e => JsString(e.productPrefix))
   given Reads[RoundError] = Reads.of[String].map(RoundError.valueOf)
