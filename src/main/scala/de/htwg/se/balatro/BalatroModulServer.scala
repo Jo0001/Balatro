@@ -9,9 +9,9 @@ import de.htwg.se.balatro.model.handComponent.HandEvaluatorInterface
 import de.htwg.se.balatro.view.webServerComponent.WebServerInterface
 import net.codingwell.scalaguice.ScalaModule
 
-class BalatroModulServer extends AbstractModule with ScalaModule {
+class BalatroModulServer(storage: GameStorageInterface = GameStorageInterface.jsonFile()) extends AbstractModule with ScalaModule {
   override def configure(): Unit = {
-    bind(classOf[GameStorageInterface]).toInstance(GameStorageInterface.jsonFile())
+    bind(classOf[GameStorageInterface]).toInstance(storage)
     bind(classOf[GameInterface]).toInstance(GameInterface(HandEvaluatorInterface()))
     bind(classOf[GameStateInterface]).toInstance(GameStateInterface())
   }
