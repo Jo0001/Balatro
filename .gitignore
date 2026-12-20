@@ -1,4 +1,6 @@
 *.ser
+*.json
+*.xml
 
 target/
 !.mvn/wrapper/maven-wrapper.jar

@@ -2,7 +2,7 @@ package de.htwg.se.balatro.controller.controllerComponent.impl
 
 import de.htwg.se.balatro.controller.controllerComponent.impl.Controller
 import de.htwg.se.balatro.controller.stateComponent.GameStateInterface
-import de.htwg.se.balatro.controller.storageComponent.GameStorageStrategyInterface
+import de.htwg.se.balatro.controller.storageComponent.GameStorageInterface
 import de.htwg.se.balatro.util.*
 import org.scalamock.scalatest.MockFactory
 import org.scalatest.matchers.should.Matchers
@@ -21,7 +21,7 @@ class ControllerSpec extends AnyWordSpec with Matchers with MockFactory {
 
     "use the start game if nothing is saved" in {
       val startGame = mock[GameInterface]
-      val storage = mock[GameStorageStrategyInterface]
+      val storage = mock[GameStorageInterface]
       val state = mock[GameStateInterface]
 
       (storage.load _).expects().returning(Failure(new Exception("no gamestate")))
@@ -35,7 +35,7 @@ class ControllerSpec extends AnyWordSpec with Matchers with MockFactory {
     "use the saved game if something is saved" in {
       val startGame = mock[GameInterface]
       val savedGame = mock[GameInterface]
-      val storage = mock[GameStorageStrategyInterface]
+      val storage = mock[GameStorageInterface]
       val state = mock[GameStateInterface]
 
       (storage.load _).expects().returning(Success(savedGame))
@@ -49,7 +49,7 @@ class ControllerSpec extends AnyWordSpec with Matchers with MockFactory {
     "apply the new game and state returned by the state" in {
       val game = mock[GameInterface]
       val newGame = mock[GameInterface]
-      val storage = mock[GameStorageStrategyInterface]
+      val storage = mock[GameStorageInterface]
       val state = mock[GameStateInterface]
       val newState = mock[GameStateInterface]
 
@@ -68,7 +68,7 @@ class ControllerSpec extends AnyWordSpec with Matchers with MockFactory {
 
     "store a RoundError from the state in lastError" in {
       val game = mock[GameInterface]
-      val storage = mock[GameStorageStrategyInterface]
+      val storage = mock[GameStorageInterface]
       val state = mock[GameStateInterface]
 
       (storage.load _).expects().returning(Failure(new Exception("none")))
@@ -86,7 +86,7 @@ class ControllerSpec extends AnyWordSpec with Matchers with MockFactory {
 
     "rethrow errors that are not a RoundError" in {
       val game = mock[GameInterface]
-      val storage = mock[GameStorageStrategyInterface]
+      val storage = mock[GameStorageInterface]
       val state = mock[GameStateInterface]
 
       (storage.load _).expects().returning(Failure(new Exception("none")))
@@ -102,7 +102,7 @@ class ControllerSpec extends AnyWordSpec with Matchers with MockFactory {
     "undo and redo a Discard" in {
       val game = mock[GameInterface]
       val newGame = mock[GameInterface]
-      val storage = mock[GameStorageStrategyInterface]
+      val storage = mock[GameStorageInterface]
       val state = mock[GameStateInterface]
       val newState = mock[GameStateInterface]
 
@@ -127,7 +127,7 @@ class ControllerSpec extends AnyWordSpec with Matchers with MockFactory {
 
     "notify observers after handle" in {
       val game = mock[GameInterface]
-      val storage = mock[GameStorageStrategyInterface]
+      val storage = mock[GameStorageInterface]
       val state = mock[GameStateInterface]
       val observer = mock[Observer]
 
@@ -145,7 +145,7 @@ class ControllerSpec extends AnyWordSpec with Matchers with MockFactory {
 
     "save the current game on exit" in {
       val game = mock[GameInterface]
-      val storage = mock[GameStorageStrategyInterface]
+      val storage = mock[GameStorageInterface]
       val state = mock[GameStateInterface]
 
       (storage.load _).expects().returning(Failure(new Exception("none")))
@@ -158,7 +158,7 @@ class ControllerSpec extends AnyWordSpec with Matchers with MockFactory {
 
     "call exit (false) when Action.Exit is handled" in {
     val game = mock[GameInterface]
-    val storage = mock[GameStorageStrategyInterface]
+    val storage = mock[GameStorageInterface]
     val state = mock[GameStateInterface]
 
     (storage.load _).expects().returning(Failure(new Exception("none")))
@@ -180,7 +180,7 @@ class ControllerSpec extends AnyWordSpec with Matchers with MockFactory {
       val game = mock[GameInterface]
       val newGame = mock[GameInterface]
       val freshGame = mock[GameInterface]
-      val storage = mock[GameStorageStrategyInterface]
+      val storage = mock[GameStorageInterface]
       val state = mock[GameStateInterface]
       val newState = mock[GameStateInterface]
       val freshState = mock[GameStateInterface]
@@ -203,7 +203,7 @@ class ControllerSpec extends AnyWordSpec with Matchers with MockFactory {
 
     "store a RoundError from a Play and keep game and state" in {
       val game = mock[GameInterface]
-      val storage = mock[GameStorageStrategyInterface]
+      val storage = mock[GameStorageInterface]
       val state = mock[GameStateInterface]
 
       (storage.load _).expects().returning(Failure(new Exception("none")))
@@ -222,7 +222,7 @@ class ControllerSpec extends AnyWordSpec with Matchers with MockFactory {
     "build a GameSnapshot from the current game" in {
       val game = mock[GameInterface]
       val hand = mock[PokerHandsInterface]
-      val storage = mock[GameStorageStrategyInterface]
+      val storage = mock[GameStorageInterface]
       val state = mock[GameStateInterface]
 
       (storage.load _).expects().returning(Failure(new Exception("none")))
@@ -268,7 +268,7 @@ class ControllerSpec extends AnyWordSpec with Matchers with MockFactory {
     "return an empty hand name for EMPTY" in {
       val game = mock[GameInterface]
       val hand = mock[PokerHandsInterface]
-      val storage = mock[GameStorageStrategyInterface]
+      val storage = mock[GameStorageInterface]
       val state = mock[GameStateInterface]
 
       (storage.load _).expects().returning(Failure(new Exception("none")))

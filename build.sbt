@@ -33,6 +33,9 @@ lazy val root = rootProject
 
     libraryDependencies += "com.lihaoyi" %% "cask" % "0.11.3",
 
+    libraryDependencies += "org.scala-lang.modules" %% "scala-xml" % "2.5.0",
+    libraryDependencies += "org.playframework" %% "play-json" % "3.0.6",
+
     libraryDependencies ++= {
       for {
         m <- Seq("base", "graphics", "controls")

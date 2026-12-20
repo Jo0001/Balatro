@@ -1,7 +1,7 @@
 package de.htwg.se.balatro.controller.controllerComponent.impl
 
 import de.htwg.se.balatro.controller.stateComponent.GameStateInterface
-import de.htwg.se.balatro.controller.storageComponent.GameStorageStrategyInterface
+import de.htwg.se.balatro.controller.storageComponent.GameStorageInterface
 import de.htwg.se.balatro.model.gameComponent.GameInterface
 import de.htwg.se.balatro.util.{Action, RoundError}
 import org.scalamock.scalatest.MockFactory
@@ -13,7 +13,7 @@ import scala.util.{Failure, Success}
 class HandleCommandSpec extends AnyWordSpec with Matchers with MockFactory {
 
   private def controllerWith(game: GameInterface, state: GameStateInterface): Controller = {
-    val storage = mock[GameStorageStrategyInterface]
+    val storage = mock[GameStorageInterface]
     (storage.load _).expects().returning(Failure(new Exception("none")))
     new Controller(game, storage, state)
   }

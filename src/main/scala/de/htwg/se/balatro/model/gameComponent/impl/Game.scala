@@ -1,10 +1,10 @@
 package de.htwg.se.balatro.model.gameComponent.impl
 
-import de.htwg.se.balatro.model.card.Card
+import de.htwg.se.balatro.model.card.{Card, CardRank}
 import de.htwg.se.balatro.model.gameComponent.BlindType.*
 import de.htwg.se.balatro.model.gameComponent.{BlindType, GameInterface}
 import de.htwg.se.balatro.model.handComponent.{HandEvaluatorInterface, PokerHandsInterface}
-import de.htwg.se.balatro.util.CardSnapshot
+import de.htwg.se.balatro.util.{CardSnapshot, GameSnapshot}
 
 import scala.util.{Random, Try}
 
@@ -80,6 +80,29 @@ case class Game(player: Player = Player(0),
   def score(): Int = currentRound.score
 
   def selected(): List[Int] = currentRound.selected
+
+  def restore(s: GameSnapshot): Try[Game] = Try {
+    def toCard(c: CardSnapshot): Card = Card(c.symbol, CardRank.valueOf(c.rank))
+
+    val hand = s.handcards.map(toCard)
+    val selectedIdx = s.handcards.zipWithIndex.collect { case (c, i) if c.selected => i }
+    val available = s.deckView.collect { case (c, 1) => toCard(c) }
+
+    val blind = Blind(BlindType.valueOf(s.blindName), s.reward, s.goal, s.ante)
+
+    val round = currentRound.copy(
+      handcards = hand,
+      discardCounter = currentRound.maxDiscards - s.discards,
+      handCounter = currentRound.maxPlays - s.hands,
+      selected = selectedIdx,
+      deck = Deck(olddeck = Some(available)),
+      score = s.score,
+      blind = blind,
+      isSortedRank = hand == hand.sortBy(c => (c.rank.ordinal, c.symbol.ordinal))
+    )
+
+    Game(Player(s.money), round, s.roundCounter)
+  }
 }
 
 object Game:

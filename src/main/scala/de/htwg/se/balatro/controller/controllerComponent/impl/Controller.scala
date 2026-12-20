@@ -3,17 +3,20 @@ package de.htwg.se.balatro.controller.controllerComponent.impl
 import com.google.inject.Inject
 import de.htwg.se.balatro.controller.controllerComponent.ControllerInterface
 import de.htwg.se.balatro.controller.stateComponent.GameStateInterface
-import de.htwg.se.balatro.controller.storageComponent.GameStorageStrategyInterface
+import de.htwg.se.balatro.controller.storageComponent.GameStorageInterface
 import de.htwg.se.balatro.model.gameComponent.GameInterface
 import de.htwg.se.balatro.util.*
 
 import scala.util.{Failure, Success}
 
-class Controller  @Inject()(startGame: GameInterface,
-                 gameStorage: GameStorageStrategyInterface,
-                 startState: GameStateInterface) extends Observable with ControllerInterface {
-  var currentGame: GameInterface = gameStorage.load().getOrElse(startGame)
-  var currentState: GameStateInterface = startState
+class Controller @Inject()(startGame: GameInterface,
+                           gameStorage: GameStorageInterface,
+                           startState: GameStateInterface) extends Observable with ControllerInterface {
+  private val (initialGame, initialState) = gameStorage.load().flatMap(s => startGame.restore(s).
+    map(g => (g, GameStateInterface.fromPhase(s.phase)))).getOrElse((startGame, startState))
+
+  var currentGame: GameInterface = initialGame
+  var currentState: GameStateInterface = initialState
   var lastError: Option[RoundError] = None
   private val undoManager = UndoManager()
 
@@ -82,7 +85,7 @@ class Controller  @Inject()(startGame: GameInterface,
   }
 
   def exit(fake: Boolean): Unit = {
-    gameStorage.save(currentGame)
+    gameStorage.save(gameSnapshot())
     Exit.exit(fake)
   }
 

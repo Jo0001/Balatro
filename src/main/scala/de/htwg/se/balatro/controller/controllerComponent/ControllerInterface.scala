@@ -2,7 +2,7 @@ package de.htwg.se.balatro.controller.controllerComponent
 
 import de.htwg.se.balatro.util.{Action, GameSnapshot, Observer}
 import de.htwg.se.balatro.controller.stateComponent.GameStateInterface
-import de.htwg.se.balatro.controller.storageComponent.GameStorageStrategyInterface
+import de.htwg.se.balatro.controller.storageComponent.GameStorageInterface
 import de.htwg.se.balatro.model.gameComponent.GameInterface
 
 trait ControllerInterface {
@@ -15,7 +15,7 @@ trait ControllerInterface {
 
 object ControllerInterface {
   def apply(game: GameInterface,
-            storage: GameStorageStrategyInterface,
+            storage: GameStorageInterface,
             state: GameStateInterface): ControllerInterface =
     new impl.Controller(game, storage, state)
 }
