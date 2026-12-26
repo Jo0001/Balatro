@@ -58,6 +58,7 @@ class Controller @Inject()(startGame: GameInterface,
         undoManager.doStep(new HandleCommand(this, action))
     }
     notifyObservers()
+    gameStorage.save(gameSnapshot())
   }
 
   private def applyDirectly(action: Action): Unit = {
