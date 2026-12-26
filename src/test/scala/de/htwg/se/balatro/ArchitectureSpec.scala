@@ -53,6 +53,9 @@ class ArchitectureSpec extends AnyWordSpec, ArcSpec {
     "only allow webServerComponent itself to use its impl" in {
       verify(classes.in(pkg"..webServerComponent.impl..") should onlyBeDependedOnBy(pkg"..webServerComponent.."))
     }
+    "only allow controllerMasterComponent itself to use its impl" in {
+      verify(classes.in(pkg"..controllerMasterComponent.impl..") should onlyBeDependedOnBy(pkg"..controllerMasterComponent.."))
+    }
 
     "respect the layers" in {
       verify(layered(view, controller, model).consideringOnlyDependenciesInLayers

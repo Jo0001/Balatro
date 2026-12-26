@@ -2,7 +2,7 @@ package de.htwg.se.balatro.util
 
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
-import play.api.libs.json.Json
+import play.api.libs.json.{JsError, Json}
 
 class ActionJsonSpec extends AnyWordSpec with Matchers {
 
@@ -19,6 +19,13 @@ class ActionJsonSpec extends AnyWordSpec with Matchers {
 
     "reject an unknown action" in {
       Json.parse("""{"action": "fly"}""").validate[Action].isError shouldBe true
+    }
+
+    "name the unknown action in the error message" in {
+      Json.parse("""{"action": "fly"}""").validate[Action] match {
+        case JsError(errors) => errors.flatMap(_._2).map(_.message) should contain("Unknown action 'fly'")
+        case other => fail(s"expected an error, got $other")
+      }
     }
 
     "reject a select without indices" in {

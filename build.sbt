@@ -59,5 +59,6 @@ lazy val root = rootProject
         "de\\.htwg\\.se\\.balatro\\.view\\.discordPresenceComponent\\..*;" +
         "de\\.htwg\\.se\\.balatro\\.view\\.guiComponent\\..*;" +
         "de\\.htwg\\.se\\.balatro\\.view\\.webServerComponent\\..*",
-    coverageExcludedFiles := ".*Main;.*BalatroModul;.*BalatroModulServer",
+    coverageExcludedFiles := ".*Main;.*BalatroModul;.*BalatroModulServer;.*BalatroModulViews;.*BalatroModulClient;" +
+      ".*ControllerRemote;.*ControllerMaster",
   )

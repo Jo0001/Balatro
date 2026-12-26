@@ -16,6 +16,41 @@ import scala.util.{Failure, Success, Try}
 
 class ControllerSpec extends AnyWordSpec with Matchers with MockFactory {
 
+  // handle() saves a snapshot after every action. A mock answers nothing it was not told about,
+  // so the snapshot reads and the save have to be allowed here
+  private def allowSnapshot(games: Seq[GameInterface], states: Seq[GameStateInterface]): Unit = {
+    games.foreach { game =>
+      val hand = mock[PokerHandsInterface]
+      (game.blindType _).expects().returning(BlindType.Small).anyNumberOfTimes()
+      (game.score _).expects().returning(0).anyNumberOfTimes()
+      (game.goal _).expects().returning(0).anyNumberOfTimes()
+      (game.reward _).expects().returning(0).anyNumberOfTimes()
+      (game.blindAnte _).expects().returning(1).anyNumberOfTimes()
+      (game.maxAnte _).expects().returning(8).anyNumberOfTimes()
+      (game.roundCounter _).expects().returning(1).anyNumberOfTimes()
+      (game.remainingPlays _).expects().returning(4).anyNumberOfTimes()
+      (game.remainingDiscards _).expects().returning(3).anyNumberOfTimes()
+      (game.money _).expects().returning(0).anyNumberOfTimes()
+      (game.selected _).expects().returning(List()).anyNumberOfTimes()
+      (game.handCards _).expects().returning(List()).anyNumberOfTimes()
+      (game.cardAvailable _).expects().returning(List()).anyNumberOfTimes()
+      (game.currentHand _).expects().returning(hand).anyNumberOfTimes()
+      (hand.hand _).expects().returning(PokerHandTypes.EMPTY).anyNumberOfTimes()
+      (hand.chips _).expects().returning(0).anyNumberOfTimes()
+      (hand.mult _).expects().returning(0).anyNumberOfTimes()
+      (hand.chipsTotal _).expects().returning(0).anyNumberOfTimes()
+    }
+    states.foreach(state => (state.phase _).expects().returning(Phase.Playing).anyNumberOfTimes())
+  }
+
+  private def allowSave(storage: GameStorageInterface,
+                        games: Seq[GameInterface],
+                        states: Seq[GameStateInterface]): Unit = {
+    allowSnapshot(games, states)
+    (storage.save _).expects(*).returning(Success(())).anyNumberOfTimes()
+  }
+
+
   "Controller" should {
 
     "use the start game if nothing is saved" in {
@@ -71,6 +106,7 @@ class ControllerSpec extends AnyWordSpec with Matchers with MockFactory {
 
       (storage.load _).expects().returning(Failure(new Exception("none")))
       val controller = new Controller(game, storage, state)
+      allowSave(storage, Seq(game, newGame), Seq(state, newState))
 
       (state.handle _).expects(Action.Select(List(0)), game).returning(Success((newGame, newState)))
 
@@ -89,6 +125,7 @@ class ControllerSpec extends AnyWordSpec with Matchers with MockFactory {
 
       (storage.load _).expects().returning(Failure(new Exception("none")))
       val controller = new Controller(game, storage, state)
+      allowSave(storage, Seq(game), Seq(state))
 
       (state.handle _).expects(Action.Select(List(0)), game).returning(Failure(RoundError.NoCardsSelected))
 
@@ -124,6 +161,7 @@ class ControllerSpec extends AnyWordSpec with Matchers with MockFactory {
 
       (storage.load _).expects().returning(Failure(new Exception("none")))
       val controller = new Controller(game, storage, state)
+      allowSave(storage, Seq(game, newGame), Seq(state, newState))
 
       (state.handle _).expects(Action.Discard, game)
         .returning(Success((newGame, newState)))
@@ -149,6 +187,7 @@ class ControllerSpec extends AnyWordSpec with Matchers with MockFactory {
 
       (storage.load _).expects().returning(Failure(new Exception("none")))
       val controller = new Controller(game, storage, state)
+      allowSave(storage, Seq(game), Seq(state))
 
       controller.add(observer)
 
@@ -187,6 +226,8 @@ class ControllerSpec extends AnyWordSpec with Matchers with MockFactory {
         }
       }
 
+      allowSave(storage, Seq(game), Seq(state))
+
       controller.handle(Action.Exit)
 
       exitCalls.toList shouldBe List(false)
@@ -203,6 +244,7 @@ class ControllerSpec extends AnyWordSpec with Matchers with MockFactory {
 
       (storage.load _).expects().returning(Failure(new Exception("none")))
       val controller = new Controller(game, storage, state)
+      allowSave(storage, Seq(game, newGame, freshGame), Seq(state, newState, freshState))
 
       (state.handle _).expects(Action.Discard, game)
         .returning(Success((newGame, newState)))
@@ -224,6 +266,7 @@ class ControllerSpec extends AnyWordSpec with Matchers with MockFactory {
 
       (storage.load _).expects().returning(Failure(new Exception("none")))
       val controller = new Controller(game, storage, state)
+      allowSave(storage, Seq(game), Seq(state))
 
       (state.handle _).expects(Action.Play, game)
         .returning(Failure(RoundError.NoCardsSelected))
@@ -233,6 +276,21 @@ class ControllerSpec extends AnyWordSpec with Matchers with MockFactory {
       controller.currentGame shouldBe game
       controller.currentState shouldBe state
       controller.lastError shouldBe Some(RoundError.NoCardsSelected)
+    }
+
+    "save the game after handling an action" in {
+      val game = mock[GameInterface]
+      val storage = mock[GameStorageInterface]
+      val state = mock[GameStateInterface]
+
+      (storage.load _).expects().returning(Failure(new Exception("none")))
+      val controller = new Controller(game, storage, state)
+
+      allowSnapshot(Seq(game), Seq(state))
+      (state.handle _).expects(Action.Select(List(0)), game).returning(Success((game, state)))
+      (storage.save _).expects(*).returning(Success(())).once()
+
+      controller.handle(Action.Select(List(0)))
     }
 
     "build a GameSnapshot from the current game" in {
